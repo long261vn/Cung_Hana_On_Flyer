@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -112,16 +112,29 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
   const [selectedCells, setSelectedCells] = useState<{ r: number; c: number }[]>([]);
   const [foundIds, setFoundIds] = useState<string[]>([]);
   const [hintCellKey, setHintCellKey] = useState<string | null>(null);
-  const [statusMsg, setStatusMsg] = useState<string>('Chạm lần lượt các chữ cái theo hàng ngang hoặc cột dọc để ghép từ kho báu!');
+  const [statusMsg, setStatusMsg] = useState<string>('Vuốt ngón tay liền mạch (hoặc chạm từng chữ) theo hàng ngang/cột dọc để săn từ!');
   const [finished, setFinished] = useState(false);
 
+  const isDraggingRef = useRef(false);
+  const dragStartRef = useRef<{ r: number; c: number } | null>(null);
+  const dragMovedRef = useRef(false);
+  const selectedCellsRef = useRef<{ r: number; c: number }[]>([]);
+
+  const updateSelection = (cells: { r: number; c: number }[]) => {
+    selectedCellsRef.current = cells;
+    setSelectedCells(cells);
+  };
+
   const resetGame = (nextLevel: LevelFilter = level) => {
+    isDraggingRef.current = false;
+    dragStartRef.current = null;
+    dragMovedRef.current = false;
     setLevel(nextLevel);
     setBoard(buildWordSearchBoard(nextLevel));
-    setSelectedCells([]);
+    updateSelection([]);
     setFoundIds([]);
     setHintCellKey(null);
-    setStatusMsg('Chạm lần lượt các chữ cái theo hàng ngang hoặc cột dọc để ghép từ kho báu!');
+    setStatusMsg('Vuốt ngón tay liền mạch (hoặc chạm từng chữ) theo hàng ngang/cột dọc để săn từ!');
     setFinished(false);
   };
 
@@ -135,57 +148,128 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
     return set;
   }, [board.placed, foundIds]);
 
-  const handleCellClick = (r: number, c: number) => {
+  const tryMatchCells = (cells: { r: number; c: number }[]): boolean => {
+    const formed = cells.map((cell) => board.grid[cell.r][cell.c]).join('');
+    const matched = board.placed.find(
+      (p) => !foundIds.includes(p.wordObj.id) && p.cleanWord === formed,
+    );
+    if (!matched) return false;
+
+    const nextFound = [...foundIds, matched.wordObj.id];
+    setFoundIds(nextFound);
+    updateSelection([]);
+    setHintCellKey(null);
+    playSfx('correct', progress.muted);
+    speakText(matched.wordObj.word, { rate: progress.speechRate, muted: progress.muted });
+    setStatusMsg(
+      `Tìm thấy kho báu "${matched.wordObj.word}" (${matched.wordObj.meaningVi})! +30 điểm`,
+    );
+
+    if (nextFound.length === board.placed.length) {
+      const finalScore = board.placed.length * 30;
+      setFinished(true);
+      playSfx('victory', progress.muted);
+      onFinish(finalScore, 14);
+    }
+    return true;
+  };
+
+  const handleCellTap = (r: number, c: number) => {
     if (finished) return;
-    const key = `${r}-${c}`;
-    const alreadyIdx = selectedCells.findIndex((cell) => cell.r === r && cell.c === c);
+    const current = selectedCellsRef.current;
+    const alreadyIdx = current.findIndex((cell) => cell.r === r && cell.c === c);
 
     let nextSelected: { r: number; c: number }[];
     if (alreadyIdx !== -1) {
-      nextSelected = selectedCells.slice(0, alreadyIdx);
+      nextSelected = current.slice(0, alreadyIdx);
+    } else if (current.length === 0) {
+      nextSelected = [{ r, c }];
     } else {
-      // Allow only straight contiguous line (horizontal or vertical) or start fresh
-      if (selectedCells.length === 0) {
-        nextSelected = [{ r, c }];
+      const first = current[0];
+      const last = current[current.length - 1];
+      const isNextRight = r === first.r && c === last.c + 1 && (current.length === 1 || last.r === first.r);
+      const isNextDown = c === first.c && r === last.r + 1 && (current.length === 1 || last.c === first.c);
+      if (isNextRight || isNextDown) {
+        nextSelected = [...current, { r, c }];
       } else {
-        const first = selectedCells[0];
-        const last = selectedCells[selectedCells.length - 1];
-        const isNextRight = r === first.r && c === last.c + 1 && (selectedCells.length === 1 || last.r === first.r);
-        const isNextDown = c === first.c && r === last.r + 1 && (selectedCells.length === 1 || last.c === first.c);
-        if (isNextRight || isNextDown) {
-          nextSelected = [...selectedCells, { r, c }];
-        } else {
-          nextSelected = [{ r, c }];
-        }
+        nextSelected = [{ r, c }];
       }
     }
 
     playSfx('click', progress.muted);
-    setSelectedCells(nextSelected);
+    updateSelection(nextSelected);
+    tryMatchCells(nextSelected);
+  };
 
-    // Check if nextSelected matches any unfound word
-    const formed = nextSelected.map((cell) => board.grid[cell.r][cell.c]).join('');
-    const matched = board.placed.find(
-      (p) => !foundIds.includes(p.wordObj.id) && p.cleanWord === formed,
-    );
+  const handleCellPointerDown = (r: number, c: number, e: React.PointerEvent) => {
+    if (finished) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDraggingRef.current = true;
+    dragStartRef.current = { r, c };
+    dragMovedRef.current = false;
+  };
 
-    if (matched) {
-      const nextFound = [...foundIds, matched.wordObj.id];
-      setFoundIds(nextFound);
-      setSelectedCells([]);
-      if (hintCellKey === key) setHintCellKey(null);
-      playSfx('correct', progress.muted);
-      speakText(matched.wordObj.word, { rate: progress.speechRate, muted: progress.muted });
-      setStatusMsg(
-        `Tìm thấy kho báu "${matched.wordObj.word}" (${matched.wordObj.meaningVi})! +30 điểm`,
-      );
+  const handleGridPointerMove = (e: React.PointerEvent) => {
+    if (!isDraggingRef.current || !dragStartRef.current || finished) return;
+    const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-cell-r]') as HTMLElement | null;
+    if (!target) return;
+    const r = Number(target.dataset.cellR);
+    const c = Number(target.dataset.cellC);
+    if (Number.isNaN(r) || Number.isNaN(c)) return;
 
-      if (nextFound.length === board.placed.length) {
-        const finalScore = board.placed.length * 30;
-        setFinished(true);
-        playSfx('victory', progress.muted);
-        onFinish(finalScore, 14);
+    const start = dragStartRef.current;
+    if (r === start.r && c === start.c) {
+      if (dragMovedRef.current) {
+        updateSelection([start]);
       }
+      return;
+    }
+
+    const dr = r - start.r;
+    const dc = c - start.c;
+    const path: { r: number; c: number }[] = [];
+
+    if (Math.abs(dc) >= Math.abs(dr)) {
+      const step = dc >= 0 ? 1 : -1;
+      for (let col = start.c; step > 0 ? col <= c : col >= c; col += step) {
+        path.push({ r: start.r, c: col });
+      }
+    } else {
+      const step = dr >= 0 ? 1 : -1;
+      for (let row = start.r; step > 0 ? row <= r : row >= r; row += step) {
+        path.push({ r: row, c: start.c });
+      }
+    }
+
+    if (path.length > 1) {
+      dragMovedRef.current = true;
+      const prev = selectedCellsRef.current;
+      const changed =
+        prev.length !== path.length ||
+        prev[prev.length - 1]?.r !== path[path.length - 1]?.r ||
+        prev[prev.length - 1]?.c !== path[path.length - 1]?.c;
+      if (changed) {
+        updateSelection(path);
+        tryMatchCells(path);
+      }
+    }
+  };
+
+  const handleGridPointerEnd = () => {
+    if (!isDraggingRef.current) return;
+    const start = dragStartRef.current;
+    const wasDrag = dragMovedRef.current;
+    isDraggingRef.current = false;
+    dragStartRef.current = null;
+    dragMovedRef.current = false;
+
+    if (wasDrag) {
+      const matched = tryMatchCells(selectedCellsRef.current);
+      if (!matched) {
+        updateSelection([]);
+      }
+    } else if (start) {
+      handleCellTap(start.r, start.c);
     }
   };
 
@@ -194,7 +278,7 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
     if (!remaining) return;
     const firstCell = remaining.cells[0];
     setHintCellKey(`${firstCell.r}-${firstCell.c}`);
-    setSelectedCells([firstCell]);
+    updateSelection([firstCell]);
     playSfx('flip', progress.muted);
     setStatusMsg(`Gợi ý: Từ "${remaining.wordObj.meaningVi}" bắt đầu tại ô sáng vàng!`);
   };
@@ -208,31 +292,31 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">Thợ Lặn Tìm Từ Ẩn</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Săn 6 từ vựng tiếng Anh ẩn trong bảng chữ cái đại dương</p>
+            <p className="hidden sm:block text-sm text-slate-500">Săn 6 từ vựng tiếng Anh ẩn trong bảng chữ cái đại dương</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-sm font-semibold text-slate-700">
             <span className="font-mono font-bold text-sky-700 tabular-nums">{foundIds.length}/{board.placed.length}</span> từ
           </span>
-          <span className="text-xs sm:text-sm font-bold text-amber-700">
+          <span className="text-sm font-bold text-amber-700">
             <span className="font-mono tabular-nums">{score}</span> đ
           </span>
           <button
             type="button"
             onClick={() => resetGame(level)}
             aria-label="Tạo bảng mới"
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Bảng mới</span>
           </button>
         </div>
@@ -244,7 +328,7 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
           aria-label="Chọn cấp độ tìm từ"
           value={level}
           onChange={(e) => resetGame(e.target.value as LevelFilter)}
-          className="sm:hidden px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer"
+          className="sm:hidden min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-bold text-slate-700 cursor-pointer"
         >
           <option value="all">Tất cả 3 cấp</option>
           <option value="starters">⭐ Starters</option>
@@ -265,7 +349,7 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
               key={lv.id}
               type="button"
               onClick={() => resetGame(lv.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
                 level === lv.id ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
               }`}
             >
@@ -278,9 +362,9 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
           <button
             type="button"
             onClick={handleHint}
-            className="px-3 py-1.5 sm:py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-sm font-bold text-amber-900 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Lightbulb className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <Lightbulb className="w-4 h-4" aria-hidden="true" />
             <span>Gợi ý chữ đầu</span>
           </button>
         )}
@@ -319,11 +403,16 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
           {/* 9x9 Interactive Ocean Letter Grid */}
           <div className="lg:col-span-7 storybook-card p-3 sm:p-5 bg-gradient-to-b from-sky-50/70 to-white space-y-2.5 sm:space-y-3">
-            <p className="text-[11px] sm:text-xs font-semibold text-sky-800 flex items-center gap-1.5 leading-snug">
-              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+            <p className="text-sm font-semibold text-sky-800 flex items-center gap-1.5 leading-snug">
+              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{statusMsg}</span>
             </p>
-            <div className="grid grid-cols-9 gap-1 sm:gap-1.5 max-w-[440px] mx-auto">
+            <div
+              onPointerMove={handleGridPointerMove}
+              onPointerUp={handleGridPointerEnd}
+              onPointerCancel={handleGridPointerEnd}
+              className="grid grid-cols-9 gap-1 sm:gap-1.5 max-w-[440px] mx-auto touch-none select-none"
+            >
               {board.grid.map((row, r) =>
                 row.map((letter, c) => {
                   const key = `${r}-${c}`;
@@ -335,9 +424,11 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
                     <button
                       key={key}
                       type="button"
-                      onClick={() => handleCellClick(r, c)}
+                      data-cell-r={r}
+                      data-cell-c={c}
+                      onPointerDown={(e) => handleCellPointerDown(r, c, e)}
                       aria-label={`Ô hàng ${r + 1} cột ${c + 1} chữ ${letter}`}
-                      className={`aspect-square rounded-md sm:rounded-lg border sm:border-2 font-mono text-xs sm:text-base font-bold transition-all cursor-pointer flex items-center justify-center ${
+                      className={`aspect-square rounded-md sm:rounded-lg border sm:border-2 font-mono text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center justify-center touch-none select-none ${
                         isSelected
                           ? 'bg-sky-600 border-sky-700 text-white scale-105'
                           : isFound
@@ -378,13 +469,13 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
                       </span>
                       <div className="min-w-0">
                         <p
-                          className={`font-display text-sm font-bold ${
+                          className={`font-display text-base font-bold ${
                             isFound ? 'text-emerald-900 line-through' : 'text-slate-900'
                           }`}
                         >
                           {item.wordObj.word}
                         </p>
-                        <p className="text-xs text-slate-600 truncate">{item.wordObj.meaningVi}</p>
+                        <p className="text-sm text-slate-600 truncate">{item.wordObj.meaningVi}</p>
                       </div>
                     </div>
 
@@ -398,9 +489,9 @@ export function WordSearchTreasureGame({ progress, onFinish, onBack }: MiniGameP
                             muted: progress.muted,
                           })
                         }
-                        className="p-1.5 rounded-lg bg-white border border-slate-200 text-sky-700 hover:bg-sky-50 cursor-pointer"
+                        className="min-h-[40px] min-w-[40px] p-2 rounded-xl bg-white border border-slate-200 text-sky-700 hover:bg-sky-50 flex items-center justify-center cursor-pointer"
                       >
-                        <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Volume2 className="w-4 h-4" aria-hidden="true" />
                       </button>
                       {isFound && (
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
@@ -525,14 +616,14 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">Tên Lửa Từ Vựng</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Nghe phát âm & xem tranh gợi ý để nạp nhiên liệu đưa Hana bay tới Hành tinh Khiên Vàng</p>
+            <p className="hidden sm:block text-sm text-slate-500">Nghe phát âm & xem tranh gợi ý để nạp nhiên liệu đưa tên lửa của bạn bay tới Hành tinh Khiên Vàng</p>
           </div>
         </div>
 
@@ -547,12 +638,12 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
             ))}
           </div>
           {combo >= 2 && (
-            <span className="text-xs font-bold text-orange-600 inline-flex items-center gap-0.5">
-              <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="text-sm font-bold text-orange-600 inline-flex items-center gap-0.5">
+              <Flame className="w-4 h-4" aria-hidden="true" />
               <span className="font-mono tabular-nums">×{combo}</span>
             </span>
           )}
-          <span className="text-xs sm:text-sm font-bold text-indigo-700">
+          <span className="text-sm font-bold text-indigo-700">
             <span className="font-mono tabular-nums">{score}</span> đ
           </span>
         </div>
@@ -564,7 +655,7 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
           aria-label="Chọn cấp độ tên lửa"
           value={level}
           onChange={(e) => resetRace(e.target.value as LevelFilter)}
-          className="sm:hidden px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer"
+          className="sm:hidden min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-bold text-slate-700 cursor-pointer"
         >
           <option value="all">Tất cả 3 cấp</option>
           <option value="starters">⭐ Starters</option>
@@ -585,7 +676,7 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
               key={lv.id}
               type="button"
               onClick={() => resetRace(lv.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
                 level === lv.id ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
               }`}
             >
@@ -594,7 +685,7 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
           ))}
         </div>
 
-        <span className="sm:hidden text-xs font-bold text-indigo-700">
+        <span className="sm:hidden text-sm font-bold text-indigo-700">
           Trạm <span className="font-mono tabular-nums">{idx + 1}/{TOTAL_PLANETS}</span>
         </span>
       </div>
@@ -606,7 +697,7 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
           </div>
           <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
             {altitude >= 8
-              ? 'Tên lửa Hana đã hạ cánh trên Hành tinh Khiên Vàng!'
+              ? 'Tên lửa của bạn đã hạ cánh trên Hành tinh Khiên Vàng!'
               : 'Chuyến bay rất tuyệt — Lần sau bay cao hơn nhé!'}
           </h3>
           <p className="text-sm text-slate-600">
@@ -676,14 +767,14 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
                 style={{ bottom: `calc(${Math.min(82, Math.max(4, rocketPct - 8))}%)` }}
               >
                 <span className="text-4xl drop-shadow-md" aria-hidden="true">🚀</span>
-                <span className="text-[11px] font-bold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full mt-1">
+                <span className="text-xs font-bold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full mt-1">
                   Trạm {altitude}/{TOTAL_PLANETS}
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-sky-100 text-center relative z-10 flex items-center justify-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+            <p className="text-sm text-sky-100 text-center relative z-10 flex items-center justify-center gap-1">
+              <Sparkles className="w-4 h-4 text-amber-300" aria-hidden="true" />
               <span>Trả lời đúng để bật động cơ tăng tốc!</span>
             </p>
           </div>
@@ -691,13 +782,13 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
           {/* Question Console */}
           <div className="lg:col-span-8 storybook-card p-4 sm:p-6 space-y-4 sm:space-y-5 flex flex-col justify-between">
             <div className="text-center space-y-2 sm:space-y-3">
-              <p className="hidden sm:block text-xs font-semibold text-indigo-700">
+              <p className="hidden sm:block text-sm font-semibold text-indigo-700">
                 Trạm {idx + 1}/{TOTAL_PLANETS} · Nghe phát âm và chọn từ đúng
               </p>
               <div className="inline-flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-amber-50 border-2 border-amber-200 text-3xl sm:text-5xl mx-auto">
                 <span aria-hidden="true">{current.target.emoji}</span>
               </div>
-              <h3 className="font-display text-lg sm:text-2xl font-bold text-slate-900">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
                 {current.target.meaningVi}
               </h3>
               <button
@@ -708,7 +799,7 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
                     muted: progress.muted,
                   })
                 }
-                className="px-3.5 sm:px-4 py-1.5 sm:py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[42px] px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" aria-hidden="true" />
                 <span>Nghe phát âm</span>
@@ -730,10 +821,10 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
                     type="button"
                     disabled={Boolean(feedback)}
                     onClick={() => handleChoose(ch)}
-                    className={`p-3 sm:p-4 rounded-xl border-2 text-left transition-colors cursor-pointer ${cls}`}
+                    className={`min-h-[58px] p-3.5 sm:p-4 rounded-xl border-2 text-left transition-colors cursor-pointer ${cls}`}
                   >
                     <p className="font-display text-base sm:text-lg font-bold leading-snug break-words">{ch.word}</p>
-                    <p className="text-xs font-mono text-slate-500 truncate">{ch.ipa}</p>
+                    <p className="text-sm font-mono text-slate-500 truncate">{ch.ipa}</p>
                   </button>
                 );
               })}

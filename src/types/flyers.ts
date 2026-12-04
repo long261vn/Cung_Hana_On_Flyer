@@ -22,6 +22,7 @@ export interface VocabWord {
   exampleBlank: string;
   stageId: string;
   emoji: string;
+  pronunciationTipVi?: string;
 }
 
 export interface VocabStage {
@@ -56,6 +57,7 @@ export interface GrammarUnit {
   signalWords?: string[];
   examples: { en: string; vi: string }[];
   tipVi: string;
+  irregularTable?: { v1: string; v2: string; v3: string; vi: string }[];
   questions: GrammarQuestion[];
 }
 
@@ -121,6 +123,7 @@ export interface Part7AnalysisResult {
 export interface MockTestRecord {
   id: string;
   dateIso: string;
+  testTitle?: string;
   listeningShields: number;
   rwShields: number;
   speakingShields: number;
@@ -159,9 +162,19 @@ export interface DrivePdfFile {
   category: PdfCategoryId;
 }
 
+export type SpeechAccent = 'en-GB' | 'en-US';
+
+export interface DailyStudyStats {
+  date: string;
+  wordsMastered: number;
+  grammarDone: number;
+  gamesPlayed: number;
+}
+
 export interface HanaProgress {
   masteredWordIds: string[];
   mistakeWordIds: string[];
+  mistakeGrammarQuestionIds: string[];
   vocabStageScores: Record<string, number>;
   grammarUnitScores: Record<string, number>;
   practicePartScores: Record<string, number>;
@@ -170,6 +183,9 @@ export interface HanaProgress {
   stars: number;
   streakDays: number;
   lastStudyDate: string | null;
+  dailyStats: DailyStudyStats;
   muted: boolean;
   speechRate: 'normal' | 'slow';
+  speechAccent: SpeechAccent;
+  largeText: boolean;
 }

@@ -106,9 +106,9 @@ const EXAM_PAPERS = [
     bg: 'bg-amber-50 border-amber-200',
     iconColor: 'text-amber-700',
     details: [
-      'Part 1: Tìm và mô tả 6 điểm khác biệt giữa tranh của giám khảo và tranh của bé.',
+      'Part 1: Tìm và mô tả 6 điểm khác biệt giữa tranh của giám khảo và tranh của bạn.',
       'Part 2: Trao đổi thông tin 2 chiều — trả lời câu hỏi và tự đặt câu hỏi dựa trên thẻ gợi ý.',
-      'Part 3: Nghe giám khảo kể bức tranh 1, sau đó bé kể tiếp câu chuyện qua 4 bức tranh còn lại.',
+      'Part 3: Nghe giám khảo kể bức tranh 1, sau đó bạn kể tiếp câu chuyện qua 4 bức tranh còn lại.',
       'Part 4: Trò chuyện tự nhiên về bản thân, gia đình, trường học và sở thích.',
     ],
   },
@@ -232,23 +232,23 @@ function FlyersExamInfoView() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="font-display text-base sm:text-lg font-bold text-slate-900">{paper.name}</h3>
-                    <p className="text-xs font-semibold text-slate-600 mt-0.5">
+                    <p className="text-sm font-semibold text-slate-600 mt-0.5">
                       {paper.time} · {paper.parts}
                     </p>
                   </div>
                   <Icon className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${paper.iconColor}`} aria-hidden="true" />
                 </div>
 
-                <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
                   {paper.details.map((line, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${paper.iconColor}`} aria-hidden="true" />
+                      <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${paper.iconColor}`} aria-hidden="true" />
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="pt-2 border-t border-slate-200/70 text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <p className="pt-2 border-t border-slate-200/70 text-sm font-bold text-slate-800 flex items-center gap-1.5">
                   <Shield className="w-4 h-4 text-amber-500 fill-amber-400" aria-hidden="true" />
                   <span>Điểm tối đa: {paper.maxShields}</span>
                 </p>
@@ -265,11 +265,11 @@ function FlyersExamInfoView() {
             <Shield className="w-5 h-5 text-amber-500 fill-amber-400 shrink-0" aria-hidden="true" />
             <span>Cách tính điểm Khiên (Không có Đậu / Rớt)</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Mọi thí sinh tham gia kỳ thi Cambridge A2 Flyers đều nhận được Chứng chỉ có in hình{' '}
             <strong>Khiên (Shields)</strong> — tối đa 5 khiên mỗi kỹ năng, tổng cộng <strong>15 Khiên</strong>:
           </p>
-          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
+          <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed">
             <li>• <strong>13 – 15 Khiên:</strong> Xuất sắc, sẵn sàng tiến lên A2 Key (KET).</li>
             <li>• <strong>10 – 12 Khiên:</strong> Đạt ngưỡng tự tin, nắm chắc nền tảng A2 Flyers.</li>
             <li>• <strong>Dưới 10 Khiên:</strong> Nên củng cố thêm từ vựng, nghe đánh vần và viết truyện Part 7.</li>
@@ -281,11 +281,11 @@ function FlyersExamInfoView() {
             <Sparkles className="w-5 h-5 text-sky-600 shrink-0" aria-hidden="true" />
             <span>4 Mẹo vàng giúp bạn ghi trọn điểm ngày thi</span>
           </h2>
-          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
+          <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed">
             <li>• <strong>Bút chì màu:</strong> Mang đầy đủ bút chì màu (đỏ, xanh dương, xanh lá, vàng, tím, cam, hồng, nâu) cho Listening Part 5.</li>
             <li>• <strong>Băng nghe 2 lần:</strong> Mỗi bài Listening đều được phát 2 lần — lần 1 làm chắc, lần 2 kiểm tra kỹ chính tả.</li>
             <li>• <strong>Chép đúng chính tả:</strong> Ở R&W Part 1, chép đúng từng chữ cái (kể cả số nhiều <em>-s</em> hoặc mạo từ nếu khung từ có).</li>
-            <li>• <strong>Viết đủ 3 tranh ở Part 7:</strong> Viết ít nhất 20 từ (đẹp nhất 35–55 từ) bằng thì Quá khứ đơn hoặc Quá khứ tiếp diễn.</li>
+            <li>• <strong>Viết đủ 3 tranh ở Part 7:</strong> Viết ít nhất 20 từ (đẹp nhất 35–55 từ) bằng thì Quá khứ đơn, Quá khứ tiếp diễn hoặc Hiện tại tiếp diễn.</li>
           </ul>
         </section>
       </div>
@@ -296,8 +296,8 @@ function FlyersExamInfoView() {
           <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
             Liên kết chính thức từ Cambridge English
           </h2>
-          <p className="text-xs text-slate-600">
-            Ba mẹ và bé có thể xem thêm thông tin cập nhật mới nhất trực tiếp từ trang chủ Hội đồng Khảo thí Cambridge:
+          <p className="text-sm text-slate-600 mt-0.5">
+            Ba mẹ và bạn có thể xem thêm thông tin cập nhật mới nhất trực tiếp từ trang chủ Hội đồng Khảo thí Cambridge:
           </p>
         </div>
 
@@ -308,17 +308,17 @@ function FlyersExamInfoView() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 transition-colors flex flex-col justify-between gap-2.5 group"
+              className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 transition-colors flex flex-col justify-between gap-2.5 group"
             >
               <div className="space-y-1">
-                <p className="font-display text-sm font-bold text-slate-900 group-hover:text-sky-800">
+                <p className="font-display text-base font-bold text-slate-900 group-hover:text-sky-800">
                   {link.title}
                 </p>
-                <p className="text-xs text-slate-600 leading-relaxed">{link.desc}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{link.desc}</p>
               </div>
-              <span className="text-xs font-bold text-sky-700 inline-flex items-center gap-1">
+              <span className="text-sm font-bold text-sky-700 inline-flex items-center gap-1">
                 <span>Mở trang Cambridge</span>
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </span>
             </a>
           ))}
@@ -563,22 +563,18 @@ function DriveFolderExplorerView() {
     <div className="space-y-4">
       <section className="storybook-card overflow-hidden border-2 border-slate-200">
         {/* Explorer Top Bar */}
-        <div className="px-3 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-sky-50 via-white to-amber-50 border-b border-slate-200 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <FolderOpen className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
+        <div className="px-3 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-sky-50 via-white to-amber-50 border-b border-slate-200 space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <FolderOpen className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              </div>
               <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 truncate">
                 Kho PDF<span className="hidden sm:inline"> Flyers</span>
               </h2>
-              <p className="hidden sm:block text-xs text-slate-500">
-                Bấm thư mục để mở · Bấm tệp PDF để đọc trực tiếp
-              </p>
             </div>
-          </div>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <div
               className="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200"
               role="group"
@@ -589,13 +585,13 @@ function DriveFolderExplorerView() {
                 onClick={() => setViewMode('list')}
                 aria-pressed={viewMode === 'list'}
                 title="Danh sách"
-                className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-md text-sm font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                   viewMode === 'list'
                     ? 'bg-white text-sky-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <List className="w-3.5 h-3.5" aria-hidden="true" />
+                <List className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Danh sách</span>
               </button>
               <button
@@ -603,13 +599,13 @@ function DriveFolderExplorerView() {
                 onClick={() => setViewMode('grid')}
                 aria-pressed={viewMode === 'grid'}
                 title="Lưới"
-                className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-md text-sm font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                   viewMode === 'grid'
                     ? 'bg-white text-sky-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+                <LayoutGrid className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Lưới</span>
               </button>
             </div>
@@ -619,13 +615,13 @@ function DriveFolderExplorerView() {
               onClick={() => setShowUrlBar((prev) => !prev)}
               aria-expanded={showUrlBar}
               title="Đổi link thư mục Google Drive"
-              className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+              className={`min-h-[40px] px-2.5 py-1.5 rounded-lg border text-sm font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 showUrlBar || rootFolderId !== DEFAULT_DRIVE_FOLDER_ID
                   ? 'border-sky-300 bg-sky-50 text-sky-800'
                   : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
               }`}
             >
-              <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <Link2 className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Đổi link</span>
             </button>
 
@@ -634,9 +630,9 @@ function DriveFolderExplorerView() {
               onClick={() => fetchFolderItems(currentFolder.id, true)}
               disabled={loading}
               title="Làm mới thư mục hiện tại"
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+              className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span className="hidden sm:inline">Làm mới</span>
             </button>
 
@@ -644,22 +640,26 @@ function DriveFolderExplorerView() {
               href={directDriveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2 sm:px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-1 whitespace-nowrap"
+              className="min-h-[40px] px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold inline-flex items-center gap-1 whitespace-nowrap"
             >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Mở trên Drive</span>
               <span className="sm:hidden">Drive</span>
             </a>
+            </div>
           </div>
+          <p className="text-sm text-slate-600 leading-snug">
+            Chạm tên thư mục để mở · Chạm sách PDF để đọc ngay
+          </p>
         </div>
 
         {/* Collapsible Custom Drive Folder Address Bar */}
         {(showUrlBar || rootFolderId !== DEFAULT_DRIVE_FOLDER_ID) && (
           <form
             onSubmit={handleLoadCustomFolder}
-            className="px-3 sm:px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2"
+            className="px-3 sm:px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2"
           >
-            <label htmlFor="drive-folder-explorer-url" className="text-xs font-bold text-slate-600 shrink-0">
+            <label htmlFor="drive-folder-explorer-url" className="text-sm font-bold text-slate-600 shrink-0">
               Link Drive:
             </label>
             <input
@@ -668,12 +668,12 @@ function DriveFolderExplorerView() {
               value={folderInput}
               onChange={(e) => setFolderInput(e.target.value)}
               placeholder="Dán link thư mục Google Drive công khai..."
-              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono text-slate-700 focus:border-sky-500 focus:outline-none"
+              className="flex-1 min-w-0 min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-base font-mono text-slate-700 focus:border-sky-500 focus:outline-none"
             />
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="submit"
-                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold cursor-pointer"
               >
                 Mở
               </button>
@@ -682,9 +682,9 @@ function DriveFolderExplorerView() {
                   type="button"
                   onClick={handleResetDefault}
                   title="Quay lại thư mục mặc định"
-                  className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
                   <span>Mặc định</span>
                 </button>
               )}
@@ -693,36 +693,36 @@ function DriveFolderExplorerView() {
         )}
 
         {/* Breadcrumb Navigation + Search Filter */}
-        <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-white border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="px-3 sm:px-4 py-2.5 bg-white border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
             {breadcrumbs.length > 1 && (
               <button
                 type="button"
                 onClick={handleGoBack}
-                className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 mr-1"
+                className="min-h-[38px] px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-sm font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 mr-1"
               >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Quay lại</span>
               </button>
             )}
 
-            <nav aria-label="Đường dẫn thư mục" className="flex items-center flex-wrap gap-1 text-xs min-w-0">
+            <nav aria-label="Đường dẫn thư mục" className="flex items-center flex-wrap gap-1 text-sm min-w-0">
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
                 return (
                   <React.Fragment key={`${crumb.id}-${idx}`}>
                     {idx > 0 && (
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                     )}
                     {isLast ? (
-                      <span className="font-bold text-slate-900 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200/80 truncate max-w-[180px] sm:max-w-[260px]">
+                      <span className="font-bold text-slate-900 px-2 py-0.5 rounded bg-amber-50 border border-amber-200/80 truncate max-w-[180px] sm:max-w-[260px]">
                         {crumb.name}
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleBreadcrumbClick(idx)}
-                        className="font-semibold text-sky-700 hover:text-sky-900 hover:underline px-1 py-0.5 rounded cursor-pointer truncate max-w-[140px] sm:max-w-[200px]"
+                        className="font-semibold text-sky-700 hover:text-sky-900 hover:underline px-1.5 py-0.5 rounded cursor-pointer truncate max-w-[140px] sm:max-w-[200px]"
                       >
                         {crumb.name}
                       </button>
@@ -736,7 +736,7 @@ function DriveFolderExplorerView() {
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative flex-1 sm:w-56">
               <Search
-                className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -745,7 +745,7 @@ function DriveFolderExplorerView() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm trong thư mục..."
                 aria-label="Tìm tệp hoặc thư mục con"
-                className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-sky-400 focus:outline-none text-xs text-slate-800"
+                className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-sky-400 focus:outline-none text-base text-slate-800"
               />
             </div>
             {!loading && !error && !fallbackEmbedFolderId && (

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -21,7 +22,11 @@ import {
 import type { AppSection, HanaProgress, PracticeSkill } from '../types/flyers';
 import { ALL_LEVEL_VOCAB_STAGES, ALL_LEVEL_VOCAB_WORDS } from '../data/startersMoversVocab';
 import { ALL_LEVEL_GRAMMAR_UNITS } from '../data/startersMoversGrammar';
-import { exportProgressJson, parseImportedProgress } from '../utils/storage';
+import {
+  exportProgressJson,
+  getEffectiveDailyStats,
+  parseImportedProgress,
+} from '../utils/storage';
 import { getHanaRank } from '../utils/driveCategorizer';
 
 import hanaMascotImg from '../assets/images/hana_mascot_hero_1796270376377.jpg';
@@ -37,7 +42,9 @@ interface HomeDashboardProps {
   onNavigate: (section: AppSection) => void;
   onOpenPracticeSkill: (skill: PracticeSkill) => void;
   onOpenInfoTab: (tab: 'guide' | 'pdf') => void;
-  onUpdateSettings: (patch: Partial<Pick<HanaProgress, 'muted' | 'speechRate'>>) => void;
+  onUpdateSettings: (
+    patch: Partial<Pick<HanaProgress, 'muted' | 'speechRate' | 'speechAccent' | 'largeText'>>,
+  ) => void;
   onImportProgress: (imported: HanaProgress) => void;
 }
 
@@ -52,6 +59,7 @@ export default function HomeDashboard({
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [failedLandIds, setFailedLandIds] = useState<Record<string, boolean>>({});
   const [showSettings, setShowSettings] = useState(false);
+  const [showBadgesParent, setShowBadgesParent] = useState(false);
   const [backupMessage, setBackupMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -64,29 +72,62 @@ export default function HomeDashboard({
   ).length;
   const masteredCount = progress.masteredWordIds.length;
   const gamesPlayedCount = Object.values(progress.gameHighScores).filter((s) => s > 0).length;
+  const practicePartsDone = Object.values(progress.practicePartScores).filter((s) => s > 0).length;
 
   const rankInfo = getHanaRank(progress.stars);
+
+  const badges = [
+    { id: 'b-start', emoji: '🌱', title: 'Khởi hành', req: 'Mở ứng dụng học tập', unlocked: progress.streakDays >= 1 },
+    { id: 'b-vocab', emoji: '📘', title: '10 từ đầu tiên', req: 'Thuộc 10 từ vựng', unlocked: masteredCount >= 10 },
+    { id: 'b-grammar', emoji: '🧩', title: 'Chắc ngữ pháp', req: 'Đạt ≥75% ở 3 bài', unlocked: completedGrammar >= 3 },
+    { id: 'b-game', emoji: '🎮', title: 'Tay chơi Game', req: 'Chơi 2 trò chơi', unlocked: gamesPlayedCount >= 2 },
+    { id: 'b-practice', emoji: '🎧', title: 'Luyện đa kỹ năng', req: 'Hoàn thành 3 phần thi', unlocked: practicePartsDone >= 3 },
+    { id: 'b-mock', emoji: '🛡️', title: 'Thi thử đầu tay', req: 'Làm 1 đề thi thử', unlocked: progress.mockHistory.length >= 1 },
+    { id: 'b-streak', emoji: '🔥', title: 'Bền bỉ 3 ngày', req: 'Chuỗi học 3 ngày liền', unlocked: progress.streakDays >= 3 },
+    {
+      id: 'b-crown',
+      emoji: '👑',
+      title: 'Siêu sao Flyers',
+      req: 'Đạt ≥12 Khiên hoặc 100 Sao',
+      unlocked: (latestMock?.totalShields ?? 0) >= 12 || progress.stars >= 100,
+    },
+  ];
+  const unlockedBadgesCount = badges.filter((b) => b.unlocked).length;
+
+  const totalMistakes = progress.mistakeWordIds.length + progress.mistakeGrammarQuestionIds.length;
+  const parentNextTip =
+    totalMistakes > 0
+      ? `Nên dành 2 phút ôn ngay ${totalMistakes} câu trong Sổ lỗi sai trước khi học bài mới.`
+      : masteredCount < 15
+        ? 'Bắt đầu với Chặng 1 Từ vựng (bước 1: Thẻ từ → bước 2–4) để tạo đà phản xạ.'
+        : completedGrammar < 3
+          ? 'Ôn thêm các bài Thì Hiện tại đơn & Quá khứ đơn ở mục Ngữ pháp 3 cấp.'
+          : progress.mockHistory.length === 0
+            ? 'Bé đã có nền tảng tốt — hãy thử làm Đề Thi Thử số 1 (20 phút) để đo số Khiên đầu tiên!'
+            : 'Tiếp tục luyện viết truyện 3 tranh (R&W Part 7) và kể truyện 5 tranh (Speaking Part 3) để bứt phá lên 14–15 Khiên.';
+
+  const todayStats = getEffectiveDailyStats(progress);
 
   const dailyQuests = [
     {
       id: 'q-vocab',
-      title: '5 từ mới',
-      done: masteredCount >= 5,
-      progressText: `${Math.min(masteredCount, 5)}/5`,
+      title: '5 từ mới hôm nay',
+      done: todayStats.wordsMastered >= 5,
+      progressText: `${Math.min(todayStats.wordsMastered, 5)}/5`,
       action: () => onNavigate('vocabulary'),
     },
     {
       id: 'q-grammar',
-      title: '1 ngữ pháp',
-      done: completedGrammar >= 1,
-      progressText: `${Math.min(completedGrammar, 1)}/1`,
+      title: '1 bài ngữ pháp hôm nay',
+      done: todayStats.grammarDone >= 1,
+      progressText: `${Math.min(todayStats.grammarDone, 1)}/1`,
       action: () => onNavigate('grammar'),
     },
     {
       id: 'q-game',
-      title: '1 trò chơi',
-      done: gamesPlayedCount >= 1,
-      progressText: `${Math.min(gamesPlayedCount, 1)}/1`,
+      title: '1 trò chơi hôm nay',
+      done: todayStats.gamesPlayed >= 1,
+      progressText: `${Math.min(todayStats.gamesPlayed, 1)}/1`,
       action: () => onNavigate('games'),
     },
   ];
@@ -97,7 +138,7 @@ export default function HomeDashboard({
     {
       id: 'vocab',
       title: 'Từ vựng',
-      subtitle: `${masteredCount}/${ALL_LEVEL_VOCAB_WORDS.length} từ · ${completedStages}/18 chặng`,
+      subtitle: `${masteredCount}/${ALL_LEVEL_VOCAB_WORDS.length} từ · ${completedStages}/${ALL_LEVEL_VOCAB_STAGES.length} chặng`,
       mobileSubtitle: `${masteredCount}/${ALL_LEVEL_VOCAB_WORDS.length} từ`,
       image: vocabIslandImg,
       imageAlt: 'Đảo từ vựng với sách tranh và chú cú dễ thương',
@@ -426,6 +467,131 @@ export default function HomeDashboard({
             </button>
           ))}
         </div>
+
+        {(progress.mistakeWordIds.length > 0 || progress.mistakeGrammarQuestionIds.length > 0) && (
+          <div className="pt-2 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-bold text-rose-800">
+              Sổ lỗi sai cần ôn nhanh:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {progress.mistakeWordIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('vocabulary')}
+                  className="min-h-[40px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-sm font-bold cursor-pointer"
+                >
+                  {progress.mistakeWordIds.length} từ vựng sai
+                </button>
+              )}
+              {progress.mistakeGrammarQuestionIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('grammar')}
+                  className="min-h-[40px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-sm font-bold cursor-pointer"
+                >
+                  {progress.mistakeGrammarQuestionIds.length} câu ngữ pháp sai
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Collapsible Explorer Badges & Parent Progress Corner */}
+      <section className="storybook-card p-3.5 sm:p-4 border-2 border-sky-200/80 bg-gradient-to-br from-white via-[#FFFDF7] to-sky-50/60 space-y-3">
+        <button
+          type="button"
+          onClick={() => setShowBadgesParent((prev) => !prev)}
+          aria-expanded={showBadgesParent}
+          className="w-full min-h-[44px] flex items-center justify-between gap-2 text-left cursor-pointer"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <Award className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
+            <div className="min-w-0">
+              <span className="font-display text-base font-extrabold text-slate-900">
+                Huy hiệu ({unlockedBadgesCount}/{badges.length}) & Góc Phụ huynh
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="text-base tracking-tight" aria-hidden="true">
+              {badges
+                .filter((b) => b.unlocked)
+                .slice(0, 4)
+                .map((b) => b.emoji)
+                .join('')}
+            </span>
+            {showBadgesParent ? (
+              <ChevronUp className="w-4 h-4 text-slate-500" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-500" aria-hidden="true" />
+            )}
+          </div>
+        </button>
+
+        {showBadgesParent && (
+          <div className="pt-2.5 border-t border-sky-100 space-y-4">
+            {/* 8 Milestone Badges Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {badges.map((b) => (
+                <div
+                  key={b.id}
+                  className={`p-2.5 rounded-xl border text-center space-y-0.5 transition-colors ${
+                    b.unlocked
+                      ? 'bg-amber-50/90 border-amber-300 text-slate-900'
+                      : 'bg-slate-50/70 border-slate-200 text-slate-400 opacity-75'
+                  }`}
+                >
+                  <div className={`text-2xl leading-none ${b.unlocked ? '' : 'grayscale'}`} aria-hidden="true">
+                    {b.emoji}
+                  </div>
+                  <p className="text-[13px] font-bold leading-snug pt-0.5">{b.title}</p>
+                  <p className="text-xs leading-tight">{b.req}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Parent Progress Snapshot */}
+            <div className="p-3.5 rounded-xl bg-white border border-sky-200 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-display text-sm font-extrabold text-sky-950">
+                  Tóm tắt tiến độ cho Phụ huynh
+                </p>
+                <span className="text-xs font-bold text-slate-500 whitespace-nowrap shrink-0">
+                  {progress.mockHistory.length} lượt thi thử
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[13px]">
+                <div className="p-2 rounded-lg bg-sky-50/80 border border-sky-100">
+                  <span className="text-slate-600 block">Từ vựng</span>
+                  <strong className="font-mono text-sky-800">
+                    {masteredCount}/{ALL_LEVEL_VOCAB_WORDS.length} từ
+                  </strong>
+                </div>
+                <div className="p-2 rounded-lg bg-emerald-50/80 border border-emerald-100">
+                  <span className="text-slate-600 block">Ngữ pháp</span>
+                  <strong className="font-mono text-emerald-800">
+                    {completedGrammar}/{ALL_LEVEL_GRAMMAR_UNITS.length} bài
+                  </strong>
+                </div>
+                <div className="p-2 rounded-lg bg-violet-50/80 border border-violet-100">
+                  <span className="text-slate-600 block">Luyện thi</span>
+                  <strong className="font-mono text-violet-800">{practicePartsDone}/16 phần</strong>
+                </div>
+                <div className="p-2 rounded-lg bg-amber-50/80 border border-amber-100">
+                  <span className="text-slate-600 block">Thi thử gần nhất</span>
+                  <strong className="font-mono text-amber-800">
+                    {latestMock ? `${latestMock.totalShields}/15 Khiên` : 'Chưa thi'}
+                  </strong>
+                </div>
+              </div>
+              <p className="text-[13px] text-slate-700 leading-relaxed bg-amber-50/70 border border-amber-200/80 rounded-lg p-2.5">
+                <strong className="text-amber-900">Gợi ý bước tiếp theo: </strong>
+                {parentNextTip}
+              </p>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Footer Quick Links & Collapsible Settings */}
@@ -497,6 +663,31 @@ export default function HomeDashboard({
                 className="min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
               >
                 Tốc độ đọc: {progress.speechRate === 'slow' ? 'Chậm (0.8×)' : 'Bình thường'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  onUpdateSettings({
+                    speechAccent: progress.speechAccent === 'en-GB' ? 'en-US' : 'en-GB',
+                  })
+                }
+                className="min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
+              >
+                Giọng đọc: {progress.speechAccent === 'en-GB' ? '🇬🇧 Anh–Anh (UK)' : '🇺🇸 Anh–Mỹ (US)'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onUpdateSettings({ largeText: !progress.largeText })}
+                aria-pressed={progress.largeText}
+                className={`min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border cursor-pointer transition-colors ${
+                  progress.largeText
+                    ? 'border-sky-500 bg-sky-50 text-sky-800'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                }`}
+              >
+                Cỡ chữ: {progress.largeText ? 'Lớn (Dễ đọc)' : 'Vừa'}
               </button>
 
               <button

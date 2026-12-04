@@ -41,7 +41,7 @@ const GAME_CATALOG: GameCatalogItem[] = [
     title: '1. Tên Lửa Từ Vựng Vũ Trụ',
     subtitle: 'Vocab Rocket Space Race',
     skillMeta: 'MỚI · Nghe & Tranh · Starters – Flyers',
-    desc: 'Nghe phát âm tiếng Anh và xem hình gợi ý để nạp nhiên liệu đưa tên lửa Hana bay tới Hành tinh Khiên Vàng!',
+    desc: 'Nghe phát âm tiếng Anh và xem hình gợi ý để nạp nhiên liệu đưa tên lửa của bạn bay tới Hành tinh Khiên Vàng!',
     emoji: '🚀',
     headerBg: 'bg-gradient-to-r from-indigo-100 via-sky-100 to-cyan-50',
     accentText: 'text-indigo-700',
@@ -64,7 +64,7 @@ const GAME_CATALOG: GameCatalogItem[] = [
     id: 'memory-flip',
     title: '3. Lật Thẻ Trí Nhớ',
     subtitle: 'Memory Flip Cards',
-    skillMeta: 'Từ vựng · 18 chặng · 4×3 & 4×4',
+    skillMeta: 'Từ vựng · 20 chặng · 4×3 & 4×4',
     desc: 'Lật tìm các cặp thẻ tiếng Anh khớp với nghĩa tiếng Việt và nghe phát âm chuẩn mỗi khi mở thẻ.',
     emoji: '🃏',
     headerBg: 'bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-50',
@@ -88,7 +88,7 @@ const GAME_CATALOG: GameCatalogItem[] = [
     id: 'balloon-pop',
     title: '5. Bắn Bóng Bay Ngữ Pháp',
     subtitle: 'Balloon Pop Sky',
-    skillMeta: 'Phản xạ · 3 trái tim · Phím 1–4',
+    skillMeta: 'Phản xạ · 3 trái tim · Ngữ pháp',
     desc: 'Chạm vào quả bóng bay mang từ ngữ pháp đúng đang trôi lên bầu trời để ghi điểm combo liên tiếp.',
     emoji: '🎈',
     headerBg: 'bg-gradient-to-r from-rose-100 via-pink-100 to-orange-50',
@@ -266,11 +266,11 @@ export default function GameArcade({ progress, onRecordGameScore }: GameArcadePr
                       {cleanTitle}
                     </h2>
                   </div>
-                  <p className={`text-[13px] font-semibold leading-snug ${game.accentText}`}>
+                  <p className={`text-sm font-semibold leading-snug ${game.accentText}`}>
                     {game.skillMeta}
                   </p>
                   {best > 0 && (
-                    <p className="text-[13px] font-mono font-bold text-slate-600">
+                    <p className="text-sm font-mono font-bold text-slate-600">
                       Kỷ lục: {best}đ
                     </p>
                   )}

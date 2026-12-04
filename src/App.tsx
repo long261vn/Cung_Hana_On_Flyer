@@ -6,13 +6,14 @@
 import React, { useEffect, useState } from 'react';
 import type { AppSection, GameId, HanaProgress, MockTestRecord, PracticeSkill } from './types/flyers';
 import {
+  bumpDailyStat,
   loadProgress,
   recordGameHighScore,
   recordMockTestResult,
   saveProgress,
   touchStudyActivity,
 } from './utils/storage';
-import { stopSpeaking } from './utils/audio';
+import { setDefaultSpeechAccent, stopSpeaking } from './utils/audio';
 import LayoutShell from './components/LayoutShell';
 import HomeDashboard from './components/HomeDashboard';
 import VocabularySection from './components/VocabularySection';
@@ -56,15 +57,32 @@ export default function App() {
   const [practiceSkill, setPracticeSkill] = useState<PracticeSkill>('listening');
   const [infoTab, setInfoTab] = useState<'guide' | 'pdf'>(readInitialInfoTab);
   const [progress, setProgress] = useState<HanaProgress>(() => loadProgress());
+  const [isMockTestRunning, setIsMockTestRunning] = useState(false);
+  const [pendingNavSection, setPendingNavSection] = useState<AppSection | null>(null);
 
   useEffect(() => {
     saveProgress(progress);
+    setDefaultSpeechAccent(progress.speechAccent);
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('large-text', progress.largeText);
+    }
   }, [progress]);
 
-  const handleNavigate = (section: AppSection) => {
+  const executeNavigate = (section: AppSection) => {
     stopSpeaking();
+    setIsMockTestRunning(false);
+    setPendingNavSection(null);
     setActiveSection(section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigate = (section: AppSection) => {
+    if (section === activeSection) return;
+    if (activeSection === 'mock-test' && isMockTestRunning) {
+      setPendingNavSection(section);
+      return;
+    }
+    executeNavigate(section);
   };
 
   const handleOpenPracticeSkill = (skill: PracticeSkill) => {
@@ -90,7 +108,7 @@ export default function App() {
       const mistakeWordIds = exists
         ? prev.mistakeWordIds
         : prev.mistakeWordIds.filter((id) => id !== wordId);
-      return touchStudyActivity(
+      const next = touchStudyActivity(
         {
           ...prev,
           masteredWordIds,
@@ -98,6 +116,7 @@ export default function App() {
         },
         exists ? 0 : 2,
       );
+      return exists ? next : bumpDailyStat(next, 'wordsMastered', 1);
     });
   };
 
@@ -109,6 +128,27 @@ export default function App() {
       }
       if (!isMistake && has) {
         return { ...prev, mistakeWordIds: prev.mistakeWordIds.filter((id) => id !== wordId) };
+      }
+      return prev;
+    });
+  };
+
+  const handleMarkGrammarMistake = (questionId: string, isMistake: boolean) => {
+    setProgress((prev) => {
+      const has = prev.mistakeGrammarQuestionIds.includes(questionId);
+      if (isMistake && !has) {
+        return {
+          ...prev,
+          mistakeGrammarQuestionIds: [...prev.mistakeGrammarQuestionIds, questionId],
+        };
+      }
+      if (!isMistake && has) {
+        return {
+          ...prev,
+          mistakeGrammarQuestionIds: prev.mistakeGrammarQuestionIds.filter(
+            (id) => id !== questionId,
+          ),
+        };
       }
       return prev;
     });
@@ -135,7 +175,7 @@ export default function App() {
     setProgress((prev) => {
       const best = Math.max(prev.grammarUnitScores[unitId] ?? 0, scorePercent);
       const starsEarned = scorePercent >= 75 ? 10 : 5;
-      return touchStudyActivity(
+      const next = touchStudyActivity(
         {
           ...prev,
           grammarUnitScores: {
@@ -145,6 +185,7 @@ export default function App() {
         },
         starsEarned,
       );
+      return scorePercent >= 50 ? bumpDailyStat(next, 'grammarDone', 1) : next;
     });
   };
 
@@ -173,7 +214,9 @@ export default function App() {
     setProgress((prev) => recordMockTestResult(prev, record));
   };
 
-  const handleUpdateSettings = (patch: Partial<Pick<HanaProgress, 'muted' | 'speechRate'>>) => {
+  const handleUpdateSettings = (
+    patch: Partial<Pick<HanaProgress, 'muted' | 'speechRate' | 'speechAccent' | 'largeText'>>,
+  ) => {
     setProgress((prev) => ({
       ...prev,
       ...patch,
@@ -207,7 +250,11 @@ export default function App() {
       )}
 
       {activeSection === 'grammar' && (
-        <GrammarSection progress={progress} onCompleteUnit={handleCompleteGrammarUnit} />
+        <GrammarSection
+          progress={progress}
+          onCompleteUnit={handleCompleteGrammarUnit}
+          onMarkGrammarMistake={handleMarkGrammarMistake}
+        />
       )}
 
       {activeSection === 'practice' && (
@@ -223,10 +270,48 @@ export default function App() {
       )}
 
       {activeSection === 'mock-test' && (
-        <MockTestSection progress={progress} onSaveMockResult={handleSaveMockResult} />
+        <MockTestSection
+          progress={progress}
+          onSaveMockResult={handleSaveMockResult}
+          onRunningChange={setIsMockTestRunning}
+        />
       )}
 
       {activeSection === 'info' && <InfoAndLibrarySection key={infoTab} initialTab={infoTab} />}
+
+      {pendingNavSection && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mock-exit-title"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="storybook-card bg-white max-w-sm w-full p-5 sm:p-6 space-y-4 shadow-xl">
+            <h2 id="mock-exit-title" className="font-display text-xl font-extrabold text-slate-900">
+              Bạn đang làm bài thi thử!
+            </h2>
+            <p className="text-[15px] text-slate-600 leading-relaxed">
+              Nếu rời khỏi phòng thi ngay lúc này, các câu trả lời bạn vừa chọn sẽ bị mất. Bạn có muốn ở lại làm tiếp không?
+            </p>
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingNavSection(null)}
+                className="min-h-[46px] px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-[15px] font-bold cursor-pointer"
+              >
+                Ở lại làm tiếp
+              </button>
+              <button
+                type="button"
+                onClick={() => executeNavigate(pendingNavSection)}
+                className="min-h-[46px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-[15px] font-bold cursor-pointer"
+              >
+                Thoát bài thi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </LayoutShell>
   );
 }

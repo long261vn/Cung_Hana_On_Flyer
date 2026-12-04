@@ -249,6 +249,63 @@ export const STARTERS_GRAMMAR_UNITS: GrammarUnit[] = [
       },
     ],
   },
+  {
+    id: 'st-g6',
+    level: 'starters',
+    number: 6,
+    titleEn: 'Present Simple (Routines & Facts)',
+    titleVi: 'Thì Hiện tại đơn (Thói quen & Sự thật)',
+    category: 'Thì động từ',
+    summaryVi: 'Nền tảng cốt lõi nối từ Starters lên Movers và Flyers: dùng để nói thói quen hằng ngày, sở thích và sự thật hiển nhiên.',
+    formulas: [
+      'I / You / We / They + V nguyên mẫu (don’t + V)',
+      'He / She / It + V-s / V-es (doesn’t + V nguyên mẫu)',
+      'Câu hỏi: Do + I/you/we/they + V? · Does + he/she/it + V?',
+    ],
+    signalWords: ['every day', 'always', 'usually', 'on Mondays', 'in the morning'],
+    examples: [
+      { en: 'My sister plays the piano every afternoon.', vi: 'Chị gái mình chơi đàn piano mỗi buổi chiều.' },
+      { en: 'Does your friend walk to school? — No, he doesn’t.', vi: 'Bạn của bạn có đi bộ tới trường không? — Không.' },
+    ],
+    tipVi: 'Mẹo sư phạm Cambridge: Khi đã có "does" hoặc "doesn’t" trong câu hỏi/phủ định, động từ chính PHẢI trả về nguyên mẫu (không thêm -s/-es nữa: "Does she like...?", KHÔNG viết "Does she likes?").',
+    questions: [
+      {
+        id: 'stg6-q1',
+        prompt: 'Tom ___ to school by bus every morning.',
+        options: ['go', 'goes', 'going', 'is go'],
+        correctIndex: 1,
+        explanationVi: 'Chủ ngữ số ít "Tom" + thói quen "every morning" → thêm -es thành "goes".',
+      },
+      {
+        id: 'stg6-q2',
+        prompt: 'We ___ football in the park on Sundays.',
+        options: ['plays', 'playing', 'play', 'played'],
+        correctIndex: 2,
+        explanationVi: 'Chủ ngữ số nhiều "We" ở Hiện tại đơn dùng động từ nguyên mẫu "play".',
+      },
+      {
+        id: 'stg6-q3',
+        prompt: '___ your brother like chocolate ice cream?',
+        options: ['Do', 'Is', 'Does', 'Are'],
+        correctIndex: 2,
+        explanationVi: 'Hỏi với động từ thường "like" và chủ ngữ số ít "your brother" → dùng trợ động từ "Does".',
+      },
+      {
+        id: 'stg6-q4',
+        prompt: 'My cat ___ eat bananas. It prefers fish!',
+        options: ['don’t', 'doesn’t', 'isn’t', 'aren’t'],
+        correctIndex: 1,
+        explanationVi: 'Phủ định động từ thường "eat" với chủ ngữ số ít "My cat" dùng "doesn’t".',
+      },
+      {
+        id: 'stg6-q5',
+        prompt: 'Does Emma ___ a yellow bicycle?',
+        options: ['has', 'having', 'have', 'had'],
+        correctIndex: 2,
+        explanationVi: 'Sau trợ động từ "Does", động từ chính luôn ở dạng nguyên mẫu → "have".',
+      },
+    ],
+  },
 ];
 
 export const MOVERS_GRAMMAR_UNITS: GrammarUnit[] = [

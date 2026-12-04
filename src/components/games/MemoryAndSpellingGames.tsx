@@ -130,31 +130,31 @@ export function MemoryFlipGame({ progress, onFinish, onBack }: MiniGameProps) {
           <button
             type="button"
             onClick={onBack}
-            className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Kho trò chơi
           </button>
           <div>
             <h2 className="font-display text-lg font-bold text-slate-900">Lật Thẻ Trí Nhớ</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Ghép cặp từ tiếng Anh với nghĩa tiếng Việt tương ứng</p>
+            <p className="hidden sm:block text-sm text-slate-500">Ghép cặp từ tiếng Anh với nghĩa tiếng Việt tương ứng</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-sm font-semibold text-slate-700">
             <span className="font-mono tabular-nums">{matchedPairIds.length}/{pairCount}</span> cặp
           </span>
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-sm font-semibold text-slate-700">
             <span className="font-mono tabular-nums">{moves}</span> lượt
           </span>
           <button
             type="button"
             onClick={() => buildDeck(stageId, pairCount)}
             aria-label="Chơi lại"
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Chơi lại</span>
           </button>
         </div>
@@ -167,7 +167,7 @@ export function MemoryFlipGame({ progress, onFinish, onBack }: MiniGameProps) {
           aria-label="Chọn chủ đề lật thẻ"
           value={stageId}
           onChange={(e) => setStageId(e.target.value)}
-          className="flex-1 min-w-[160px] max-w-full sm:max-w-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 truncate"
+          className="flex-1 min-w-[180px] max-w-full sm:max-w-sm min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-semibold text-slate-800 truncate"
         >
           {ALL_LEVEL_VOCAB_STAGES.map((st) => {
             const prefix =
@@ -190,7 +190,7 @@ export function MemoryFlipGame({ progress, onFinish, onBack }: MiniGameProps) {
               key={sz}
               type="button"
               onClick={() => setPairCount(sz)}
-              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
                 pairCount === sz ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
               }`}
             >
@@ -260,13 +260,13 @@ export function MemoryFlipGame({ progress, onFinish, onBack }: MiniGameProps) {
                       {card.label}
                     </span>
                     {card.sublabel && (
-                      <span className="text-[11px] font-mono text-slate-500">{card.sublabel}</span>
+                      <span className="text-xs font-mono text-slate-500">{card.sublabel}</span>
                     )}
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-5 h-5 text-sky-500" aria-hidden="true" />
-                    <span className="font-mono text-xs font-semibold text-sky-700">#{idx + 1}</span>
+                    <span className="font-mono text-sm font-semibold text-sky-700">#{idx + 1}</span>
                   </>
                 )}
               </button>
@@ -402,10 +402,10 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
   const wordLen = currentWord?.word.length ?? 5;
   const slotSizeClass =
     wordLen >= 9
-      ? 'w-7 h-9 sm:w-10 sm:h-12 text-sm sm:text-xl rounded-lg sm:rounded-xl'
+      ? 'w-8 h-10 sm:w-10 sm:h-12 text-base sm:text-xl rounded-lg sm:rounded-xl'
       : wordLen >= 7
-        ? 'w-8 h-10 sm:w-11 sm:h-12 text-base sm:text-xl rounded-lg sm:rounded-xl'
-        : 'w-10 h-11 sm:w-12 sm:h-12 text-lg sm:text-xl rounded-xl';
+        ? 'w-9 h-11 sm:w-11 sm:h-12 text-base sm:text-xl rounded-lg sm:rounded-xl'
+        : 'w-11 h-12 sm:w-12 sm:h-12 text-lg sm:text-xl rounded-xl';
   const tileCols = tiles.length <= 5 ? Math.max(1, tiles.length) : Math.ceil(tiles.length / 2);
 
   return (
@@ -415,14 +415,14 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">Ong Thợ Đánh Vần</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Nghe phát âm và chạm các ô chữ để đánh vần chính xác từ Starters – Flyers</p>
+            <p className="hidden sm:block text-sm text-slate-500">Nghe phát âm và chạm các ô chữ để đánh vần chính xác từ Starters – Flyers</p>
           </div>
         </div>
 
@@ -431,17 +431,17 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
             aria-label="Chọn cấp độ từ vựng"
             value={levelFilter}
             onChange={(e) => startWithLevel(e.target.value as SpellingLevelFilter)}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer"
+            className="min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-base font-semibold text-slate-700 cursor-pointer"
           >
             <option value="all">3 cấp độ</option>
             <option value="starters">⭐ Starters</option>
             <option value="movers">🚀 Movers</option>
             <option value="flyers">🛡️ Flyers</option>
           </select>
-          <span className="font-mono text-xs font-semibold text-slate-700 tabular-nums">
+          <span className="font-mono text-sm font-semibold text-slate-700 tabular-nums">
             {Math.min(roundIdx + 1, ROUND_TOTAL)}/{ROUND_TOTAL}
           </span>
-          <span className="text-xs sm:text-sm font-bold text-amber-700">
+          <span className="text-sm font-bold text-amber-700">
             <span className="font-mono tabular-nums">{score}</span> đ
           </span>
         </div>
@@ -480,14 +480,14 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
             <span className="text-4xl sm:text-5xl block leading-none" aria-hidden="true">
               {currentWord.emoji}
             </span>
-            <p className="font-display text-lg sm:text-xl font-bold text-slate-900">{currentWord.meaningVi}</p>
-            <p className="text-xs sm:text-sm text-slate-600 italic leading-snug">“{currentWord.definitionEn}”</p>
+            <p className="font-display text-xl font-bold text-slate-900">{currentWord.meaningVi}</p>
+            <p className="text-sm sm:text-base text-slate-600 italic leading-snug">“{currentWord.definitionEn}”</p>
             <button
               type="button"
               onClick={() =>
                 speakText(currentWord.word, { rate: progress.speechRate, muted: progress.muted })
               }
-              className="px-3.5 sm:px-4 py-1.5 sm:py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[42px] px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
               Nghe phát âm ({currentWord.ipa})
@@ -535,7 +535,7 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
               data-testid="spelling-letter-tiles"
               className="grid gap-2 sm:gap-2.5 justify-items-center"
               style={{
-                gridTemplateColumns: `repeat(${tileCols}, minmax(40px, 48px))`,
+                gridTemplateColumns: `repeat(${tileCols}, minmax(44px, 50px))`,
               }}
             >
               {tiles.map((t) => {
@@ -546,7 +546,7 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
                     type="button"
                     disabled={used || feedback !== 'idle'}
                     onClick={() => handleTilePick(t.id)}
-                    className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 font-mono text-base sm:text-lg font-bold uppercase transition-all cursor-pointer ${
+                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border-2 font-mono text-lg font-bold uppercase transition-all cursor-pointer ${
                       used
                         ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-default'
                         : 'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100 hover:border-amber-500'
@@ -562,7 +562,7 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
           {/* Feedback & Actions */}
           {feedback !== 'idle' && (
             <div
-              className={`p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3 ${
+              className={`p-3.5 sm:p-4 rounded-xl text-sm flex flex-wrap items-center justify-between gap-3 ${
                 feedback === 'correct'
                   ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
                   : 'bg-rose-50 text-rose-900 border border-rose-200'
@@ -579,7 +579,7 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
               <button
                 type="button"
                 onClick={handleNext}
-                className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold cursor-pointer shrink-0"
+                className="min-h-[42px] px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-semibold cursor-pointer shrink-0"
               >
                 {roundIdx + 1 >= words.length ? 'Xem kết quả' : 'Từ tiếp theo'}
               </button>
@@ -592,24 +592,24 @@ export function SpellingBeeGame({ progress, onFinish, onBack }: MiniGameProps) {
                 type="button"
                 onClick={handleBackspace}
                 disabled={pickedIds.length === 0}
-                className="px-2.5 sm:px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700 inline-flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[44px] px-3 sm:px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-sm font-semibold text-slate-700 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Delete className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+                <Delete className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Xóa</span>
               </button>
               <button
                 type="button"
                 onClick={handleHint}
-                className="px-2.5 sm:px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-800 inline-flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[44px] px-3 sm:px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-sm font-semibold text-amber-800 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Lightbulb className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Gợi ý</span>
               </button>
               <button
                 type="button"
                 onClick={handleCheck}
                 disabled={pickedIds.length < currentWord.word.length}
-                className="px-3 sm:px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-xs font-bold cursor-pointer"
+                className="min-h-[44px] px-3.5 sm:px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
               >
                 Kiểm tra
               </button>

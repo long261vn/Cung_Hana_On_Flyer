@@ -147,7 +147,7 @@ export default function VocabularySection({
     const title =
       overrideTitle ??
       (ids.length === ALL_LEVEL_VOCAB_STAGES.length
-        ? 'Ôn tập toàn bộ 18 chặng (Starters – Movers – Flyers)'
+        ? `Ôn tập toàn bộ ${ALL_LEVEL_VOCAB_STAGES.length} chặng (Starters – Movers – Flyers)`
         : ids.length === 1
           ? `Ôn tập: ${ALL_LEVEL_VOCAB_STAGES.find((s) => s.id === ids[0])?.titleVi ?? '1 chặng'}`
           : `Ôn tập tổng hợp ${ids.length} chặng đã chọn`);
@@ -270,7 +270,7 @@ export default function VocabularySection({
                 <Sparkles className="w-5 h-5 text-amber-500 shrink-0" aria-hidden="true" />
                 <span>Tạo bài ôn tập từ vựng theo ý bạn</span>
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5">
+              <p className="text-sm text-slate-600 mt-0.5">
                 Tích chọn 1 chặng, ghép nhiều chặng bất kỳ hoặc chọn cả 3 cấp độ để hệ thống trộn câu hỏi thông minh.
               </p>
             </div>
@@ -278,35 +278,35 @@ export default function VocabularySection({
               <button
                 type="button"
                 onClick={() => applyPreset('starters')}
-                className="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-sm font-bold cursor-pointer"
               >
                 ⭐ Tất cả Starters
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('movers')}
-                className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-sm font-bold cursor-pointer"
               >
                 🚀 Tất cả Movers
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('flyers')}
-                className="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-sm font-bold cursor-pointer"
               >
                 🛡️ Tất cả Flyers
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('all')}
-                className="px-3 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-900 text-xs font-bold cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-900 text-sm font-bold cursor-pointer"
               >
                 🌟 Toàn bộ {ALL_LEVEL_VOCAB_WORDS.length} từ
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('clear')}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer"
               >
                 Bỏ chọn
               </button>
@@ -320,30 +320,30 @@ export default function VocabularySection({
               const stages = ALL_LEVEL_VOCAB_STAGES.filter((s) => (s.level ?? 'flyers') === lvl);
               return (
                 <div key={lvl} className="rounded-xl border border-slate-200 p-3.5 space-y-2 bg-slate-50/60">
-                  <p className={`text-xs font-bold ${meta.accentText}`}>
+                  <p className={`text-sm font-bold ${meta.accentText}`}>
                     {meta.emoji} {meta.fullLabel}
                   </p>
-                  <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                  <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
                     {stages.map((st) => {
                       const checked = pickedStageIds.includes(st.id);
                       return (
                         <label
                           key={st.id}
-                          className={`flex items-start gap-2 p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
+                          className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-sm cursor-pointer transition-colors ${
                             checked
                               ? 'bg-white border-sky-400 text-slate-900 font-semibold shadow-xs'
-                              : 'bg-white/70 border-slate-200 text-slate-600 hover:bg-white'
+                              : 'bg-white/70 border-slate-200 text-slate-700 hover:bg-white'
                           }`}
                         >
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => togglePickedStage(st.id)}
-                            className="mt-0.5 accent-sky-600 cursor-pointer"
+                            className="mt-1 w-4 h-4 accent-sky-600 cursor-pointer shrink-0"
                           />
                           <span className="leading-snug">
                             Chặng {st.number}: {st.titleVi}{' '}
-                            <span className="font-mono text-[11px] text-slate-400">({st.words.length})</span>
+                            <span className="font-mono text-xs text-slate-500">({st.words.length})</span>
                           </span>
                         </label>
                       );
@@ -358,14 +358,14 @@ export default function VocabularySection({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-slate-200">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
-                <label htmlFor="quiz-mode-select" className="text-xs font-bold text-slate-700">
+                <label htmlFor="quiz-mode-select" className="text-sm font-bold text-slate-700">
                   Dạng bài:
                 </label>
                 <select
                   id="quiz-mode-select"
                   value={quizMode}
                   onChange={(e) => setQuizMode(e.target.value as CustomQuizMode)}
-                  className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-sm font-semibold text-slate-800 cursor-pointer"
                 >
                   <option value="mixed">Hỗn hợp 4 dạng (Khuyên dùng)</option>
                   <option value="vi">Dịch nghĩa Anh – Việt</option>
@@ -376,14 +376,14 @@ export default function VocabularySection({
               </div>
 
               <div className="flex items-center gap-2">
-                <label htmlFor="quiz-count-select" className="text-xs font-bold text-slate-700">
+                <label htmlFor="quiz-count-select" className="text-sm font-bold text-slate-700">
                   Số câu hỏi:
                 </label>
                 <select
                   id="quiz-count-select"
                   value={quizCount}
                   onChange={(e) => setQuizCount(Number(e.target.value))}
-                  className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-sm font-semibold text-slate-800 cursor-pointer"
                 >
                   <option value={10}>10 câu nhanh</option>
                   <option value={15}>15 câu tiêu chuẩn</option>
@@ -394,7 +394,7 @@ export default function VocabularySection({
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold text-slate-600">
+              <span className="text-sm font-semibold text-slate-600">
                 Đã chọn <strong className="font-mono text-sky-700">{pickedStageIds.length}</strong> chặng (
                 <strong className="font-mono text-sky-700">{selectedPoolWords.length}</strong> từ)
               </span>
@@ -402,7 +402,7 @@ export default function VocabularySection({
                 type="button"
                 disabled={selectedPoolWords.length === 0}
                 onClick={() => launchCustomQuiz()}
-                className="btn-3d px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white rounded-xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+                className="btn-3d min-h-[44px] px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white rounded-xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
               >
                 <Play className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Bắt đầu ôn tập ngay</span>
@@ -964,8 +964,8 @@ function StageWorkspace({
   const isMastered = currentWord ? progress.masteredWordIds.includes(currentWord.id) : false;
   const levelMeta = LEVEL_META[stage.level ?? 'flyers'];
 
-  const speakWord = (text: string) => {
-    speakText(text, { rate: progress.speechRate, muted: progress.muted });
+  const speakWord = (text: string, rateOverride?: 'normal' | 'slow') => {
+    speakText(text, { rate: rateOverride ?? progress.speechRate, muted: progress.muted });
   };
 
   if (stage.words.length === 0) {
@@ -997,27 +997,28 @@ function StageWorkspace({
           <span>Quay lại danh sách chặng</span>
         </button>
 
-        {/* Interactive Mode Tabs */}
+        {/* Guided Step-by-Step Mode Tabs (1 -> 4) */}
         <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl">
           {(
             [
-              { id: 'flashcards', label: 'Thẻ từ' },
-              { id: 'tier1-vi', label: 'Cấp 1' },
-              { id: 'tier2-def', label: 'Cấp 2' },
-              { id: 'tier3-context', label: 'Cấp 3' },
+              { id: 'flashcards', mobile: '1. Thẻ', desktop: '1. Học thẻ từ' },
+              { id: 'tier1-vi', mobile: '2. Nghĩa', desktop: '2. Trắc nghiệm' },
+              { id: 'tier2-def', mobile: '3. Anh–Anh', desktop: '3. Định nghĩa' },
+              { id: 'tier3-context', mobile: '4. Điền câu', desktop: '4. Điền câu' },
             ] as const
           ).map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setMode(tab.id)}
-              className={`min-h-[40px] px-2 sm:px-3.5 py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
+              className={`min-h-[42px] px-1.5 sm:px-3.5 py-2 text-[13px] sm:text-sm font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
                 mode === tab.id
                   ? 'bg-white text-sky-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              {tab.label}
+              <span className="sm:hidden">{tab.mobile}</span>
+              <span className="hidden sm:inline">{tab.desktop}</span>
             </button>
           ))}
         </div>
@@ -1031,7 +1032,9 @@ function StageWorkspace({
           {stage.number > 0 ? `Chặng ${stage.number}: ` : ''}
           {stage.titleVi}
         </h1>
-        <p className="text-sm font-medium text-slate-600 mt-0.5">{stage.titleEn}</p>
+        <p className="text-sm font-medium text-slate-600 mt-0.5">
+          {stage.titleEn} · Mẹo: Học Bước 1 (Thẻ từ) trước rồi làm Bước 2 → 4!
+        </p>
       </div>
 
       {/* Special 12 Official Flyers Names Strip for Flyers Stage 1 */}
@@ -1089,14 +1092,22 @@ function StageWorkspace({
                     {currentWord.word}
                   </h2>
                   <p className="font-mono text-base text-slate-600">{currentWord.ipa}</p>
-                  <div className="flex items-center justify-center gap-3 pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
                     <button
                       type="button"
-                      onClick={() => speakWord(currentWord.word)}
-                      className="btn-3d min-h-[46px] px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-[15px] font-bold inline-flex items-center gap-2 cursor-pointer"
+                      onClick={() => speakWord(currentWord.word, 'normal')}
+                      className="btn-3d min-h-[46px] px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-[15px] font-bold inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Volume2 className="w-5 h-5" aria-hidden="true" />
                       <span>Nghe đọc</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => speakWord(currentWord.word, 'slow')}
+                      className="min-h-[46px] px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-xl text-[15px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span aria-hidden="true">🐢</span>
+                      <span>Nghe chậm</span>
                     </button>
                     <button
                       type="button"
@@ -1104,7 +1115,7 @@ function StageWorkspace({
                         playSfx('flip', progress.muted);
                         setFlipped(true);
                       }}
-                      className="min-h-[46px] px-5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 rounded-xl text-[15px] font-bold cursor-pointer"
+                      className="min-h-[46px] px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 rounded-xl text-[15px] font-bold cursor-pointer"
                     >
                       Lật thẻ
                     </button>
@@ -1116,14 +1127,25 @@ function StageWorkspace({
                     <h2 className="font-display text-2xl font-bold text-slate-900">
                       {currentWord.word} — <span className="text-sky-700">{currentWord.meaningVi}</span>
                     </h2>
-                    <button
-                      type="button"
-                      aria-label={`Nghe phát âm ${currentWord.word}`}
-                      onClick={() => speakWord(currentWord.word)}
-                      className="min-h-[42px] min-w-[42px] p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center cursor-pointer"
-                    >
-                      <Volume2 className="w-5 h-5" aria-hidden="true" />
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        aria-label={`Nghe phát âm ${currentWord.word}`}
+                        onClick={() => speakWord(currentWord.word, 'normal')}
+                        className="min-h-[42px] min-w-[42px] p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center cursor-pointer"
+                      >
+                        <Volume2 className="w-5 h-5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Nghe chậm ${currentWord.word}`}
+                        onClick={() => speakWord(currentWord.word, 'slow')}
+                        className="min-h-[42px] px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-bold flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <span aria-hidden="true">🐢</span>
+                        <span className="hidden sm:inline">Chậm</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl space-y-1">
@@ -1136,19 +1158,40 @@ function StageWorkspace({
                   </div>
 
                   <div className="p-4 bg-amber-50/70 rounded-xl space-y-1.5">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-amber-900">Câu ví dụ</p>
-                      <button
-                        type="button"
-                        onClick={() => speakWord(currentWord.exampleEn)}
-                        className="text-sm font-bold text-amber-900 hover:underline inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <Volume2 className="w-4 h-4" aria-hidden="true" />
-                        Nghe câu
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => speakWord(currentWord.exampleEn, 'normal')}
+                          className="text-sm font-bold text-amber-900 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Volume2 className="w-4 h-4" aria-hidden="true" />
+                          Nghe câu
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => speakWord(currentWord.exampleEn, 'slow')}
+                          className="text-sm font-bold text-emerald-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <span aria-hidden="true">🐢</span>
+                          Chậm
+                        </button>
+                      </div>
                     </div>
                     <p className="text-base text-slate-900 leading-relaxed">{currentWord.exampleEn}</p>
                   </div>
+
+                  {currentWord.pronunciationTipVi && (
+                    <div className="p-3.5 bg-indigo-50/80 border border-indigo-200 rounded-xl space-y-1">
+                      <p className="text-sm font-bold text-indigo-900">
+                        🗣️ Mẹo phát âm chuẩn Cambridge
+                      </p>
+                      <p className="text-sm text-indigo-950 leading-relaxed">
+                        {currentWord.pronunciationTipVi}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1325,7 +1368,7 @@ function VocabChoicePractice({
               ? 'Cấp 1: Chọn từ tiếng Anh đúng với nghĩa tiếng Việt'
               : 'Cấp 2: Chọn từ đúng với định nghĩa Anh–Anh (Luyện thẳng R&W Part 1)'}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-600 mt-0.5">
             Hoàn thành {Object.keys(answers).length}/{questions.length} câu
           </p>
         </div>
@@ -1337,9 +1380,9 @@ function VocabChoicePractice({
             <button
               type="button"
               onClick={handleReset}
-              className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[42px] px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-bold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Làm lượt mới
             </button>
           </div>
@@ -1456,7 +1499,7 @@ function VocabContextPractice({
         <h2 className="font-display text-lg font-bold text-slate-900">
           Cấp 3: Điền từ đúng chính tả vào câu ngữ cảnh (Luyện R&W Part 3)
         </h2>
-        <p className="text-xs text-slate-600">
+        <p className="text-sm text-slate-600">
           Chọn hoặc tự gõ chính xác từng từ trong hộp gợi ý bên dưới vào ô trống của mỗi câu:
         </p>
         <div className="flex flex-wrap gap-2 pt-1">

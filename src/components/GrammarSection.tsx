@@ -7,6 +7,7 @@ import { playSfx, speakText } from '../utils/audio';
 interface GrammarSectionProps {
   progress: HanaProgress;
   onCompleteUnit: (unitId: string, scorePercent: number) => void;
+  onMarkGrammarMistake: (questionId: string, isMistake: boolean) => void;
 }
 
 const CATEGORIES = [
@@ -23,15 +24,33 @@ const LEVEL_META: Record<CambridgeLevel, { label: string; emoji: string; textCla
   flyers: { label: 'A2 Flyers', emoji: '🛡️', textClass: 'text-sky-700', barClass: 'bg-sky-600' },
 };
 
-export default function GrammarSection({ progress, onCompleteUnit }: GrammarSectionProps) {
+export default function GrammarSection({
+  progress,
+  onCompleteUnit,
+  onMarkGrammarMistake,
+}: GrammarSectionProps) {
   const [selectedLevel, setSelectedLevel] = useState<'all' | CambridgeLevel>('all');
   const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('Tất cả');
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null);
+  const [showMistakesMode, setShowMistakesMode] = useState(false);
 
   const activeUnit = useMemo(
     () => ALL_LEVEL_GRAMMAR_UNITS.find((u) => u.id === activeUnitId) ?? null,
     [activeUnitId],
   );
+
+  const mistakeEntries = useMemo(() => {
+    const idSet = new Set(progress.mistakeGrammarQuestionIds);
+    const items: { unit: GrammarUnit; question: GrammarUnit['questions'][number] }[] = [];
+    for (const unit of ALL_LEVEL_GRAMMAR_UNITS) {
+      for (const question of unit.questions) {
+        if (idSet.has(question.id)) {
+          items.push({ unit, question });
+        }
+      }
+    }
+    return items;
+  }, [progress.mistakeGrammarQuestionIds]);
 
   const filteredUnits = useMemo(
     () =>
@@ -43,6 +62,17 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
     [selectedLevel, selectedCategory],
   );
 
+  if (showMistakesMode) {
+    return (
+      <GrammarMistakeReviewView
+        entries={mistakeEntries}
+        muted={progress.muted}
+        onClearMistake={(qId) => onMarkGrammarMistake(qId, false)}
+        onBack={() => setShowMistakesMode(false)}
+      />
+    );
+  }
+
   if (activeUnit) {
     return (
       <GrammarUnitView
@@ -50,19 +80,32 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
         progress={progress}
         onBack={() => setActiveUnitId(null)}
         onComplete={(pct) => onCompleteUnit(activeUnit.id, pct)}
+        onMarkGrammarMistake={onMarkGrammarMistake}
       />
     );
   }
 
   return (
     <div className="space-y-3.5 sm:space-y-5">
-      <div className="flex items-baseline justify-between gap-2">
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Ngữ pháp 3 cấp
-        </h1>
-        <span className="text-sm font-bold text-emerald-700 shrink-0">
-          28 bài học
-        </span>
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Ngữ pháp 3 cấp
+          </h1>
+          <p className="text-sm font-semibold text-emerald-700">
+            {ALL_LEVEL_GRAMMAR_UNITS.length} bài học
+          </p>
+        </div>
+
+        {mistakeEntries.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowMistakesMode(true)}
+            className="min-h-[44px] px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            Ôn {mistakeEntries.length} câu sai
+          </button>
+        )}
       </div>
 
       {/* Crisp Single-Row Level Switcher + Scrollable Category Filter */}
@@ -70,7 +113,11 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
         <div className="grid grid-cols-4 sm:flex items-center gap-1 p-1 bg-amber-100/80 rounded-xl">
           {(
             [
-              { id: 'all', mobileLabel: 'Tất cả', desktopLabel: 'Tất cả (28)' },
+              {
+                id: 'all',
+                mobileLabel: 'Tất cả',
+                desktopLabel: `Tất cả (${ALL_LEVEL_GRAMMAR_UNITS.length})`,
+              },
               { id: 'starters', mobileLabel: 'Starters', desktopLabel: '⭐ Starters' },
               { id: 'movers', mobileLabel: 'Movers', desktopLabel: '🚀 Movers' },
               { id: 'flyers', mobileLabel: 'Flyers', desktopLabel: '🛡️ Flyers' },
@@ -171,9 +218,16 @@ interface GrammarUnitViewProps {
   progress: HanaProgress;
   onBack: () => void;
   onComplete: (scorePercent: number) => void;
+  onMarkGrammarMistake: (questionId: string, isMistake: boolean) => void;
 }
 
-function GrammarUnitView({ unit, progress, onBack, onComplete }: GrammarUnitViewProps) {
+function GrammarUnitView({
+  unit,
+  progress,
+  onBack,
+  onComplete,
+  onMarkGrammarMistake,
+}: GrammarUnitViewProps) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -182,6 +236,10 @@ function GrammarUnitView({ unit, progress, onBack, onComplete }: GrammarUnitView
 
   const handleSubmit = () => {
     setSubmitted(true);
+    unit.questions.forEach((q) => {
+      const ok = answers[q.id] === q.correctIndex;
+      onMarkGrammarMistake(q.id, !ok);
+    });
     const pct = Math.round((correctCount / unit.questions.length) * 100);
     playSfx(pct >= 75 ? 'victory' : 'correct', progress.muted);
     onComplete(pct);
@@ -195,7 +253,7 @@ function GrammarUnitView({ unit, progress, onBack, onComplete }: GrammarUnitView
         className="inline-flex items-center gap-1.5 text-[15px] font-bold text-slate-700 hover:text-sky-700 cursor-pointer py-1"
       >
         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        <span>Quay lại 28 bài ngữ pháp</span>
+        <span>Quay lại {ALL_LEVEL_GRAMMAR_UNITS.length} bài ngữ pháp</span>
       </button>
 
       <div>
@@ -253,6 +311,42 @@ function GrammarUnitView({ unit, progress, onBack, onComplete }: GrammarUnitView
               ))}
             </div>
           </div>
+
+          {unit.irregularTable && unit.irregularTable.length > 0 && (
+            <div className="space-y-2">
+              <h2 className="font-display text-lg font-bold text-slate-900">
+                Bảng tra 12 động từ hay ra thi (chạm để nghe)
+              </h2>
+              <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                <div className="grid grid-cols-4 gap-1 px-3 py-2 bg-sky-50 border-b border-slate-200 text-xs font-extrabold text-sky-900">
+                  <span>V1</span>
+                  <span>V2</span>
+                  <span>V3</span>
+                  <span>Nghĩa</span>
+                </div>
+                <div className="divide-y divide-slate-100">
+                  {unit.irregularTable.map((row) => (
+                    <button
+                      key={row.v1}
+                      type="button"
+                      onClick={() =>
+                        speakText(`${row.v1}, ${row.v2}, ${row.v3}`, {
+                          rate: progress.speechRate,
+                          muted: progress.muted,
+                        })
+                      }
+                      className="w-full grid grid-cols-4 gap-1 px-3 py-2 text-left text-[13px] hover:bg-sky-50/60 transition-colors cursor-pointer items-center"
+                    >
+                      <span className="font-mono font-bold text-slate-900">{row.v1}</span>
+                      <span className="font-mono font-bold text-sky-700">{row.v2}</span>
+                      <span className="font-mono font-bold text-emerald-700">{row.v3}</span>
+                      <span className="text-slate-600 truncate">{row.vi}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="p-4 bg-amber-50/80 border border-amber-200/80 rounded-xl flex items-start gap-2.5">
             <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
@@ -368,6 +462,141 @@ function GrammarUnitView({ unit, progress, onBack, onComplete }: GrammarUnitView
           </div>
         </section>
       </div>
+    </div>
+  );
+}
+
+function GrammarMistakeReviewView({
+  entries,
+  muted,
+  onClearMistake,
+  onBack,
+}: {
+  entries: { unit: GrammarUnit; question: GrammarUnit['questions'][number] }[];
+  muted: boolean;
+  onClearMistake: (questionId: string) => void;
+  onBack: () => void;
+}) {
+  const [sessionEntries] = useState(entries);
+  const [pickedMap, setPickedMap] = useState<Record<string, number>>({});
+
+  const fixedCount = sessionEntries.filter(
+    ({ question }) => pickedMap[question.id] === question.correctIndex,
+  ).length;
+
+  return (
+    <div className="space-y-5">
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-1.5 text-[15px] font-bold text-slate-700 hover:text-sky-700 cursor-pointer py-1"
+      >
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+        <span>Quay lại {ALL_LEVEL_GRAMMAR_UNITS.length} bài ngữ pháp</span>
+      </button>
+
+      <div className="storybook-card p-5 bg-rose-50/70 border-2 border-rose-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+            Ôn nhanh câu ngữ pháp từng làm sai
+          </h1>
+          <p className="text-sm text-slate-600 mt-0.5">
+            Trả lời đúng câu nào, câu đó sẽ tự động được gỡ khỏi sổ lỗi sai ngay!
+          </p>
+        </div>
+        <span className="font-mono text-base font-extrabold text-emerald-700 tabular-nums">
+          Đã sửa: {fixedCount}/{sessionEntries.length}
+        </span>
+      </div>
+
+      {sessionEntries.length === 0 ? (
+        <div className="storybook-card p-8 text-center space-y-3">
+          <p className="font-display text-xl font-bold text-emerald-800">
+            Tuyệt vời! Bạn không còn câu ngữ pháp nào làm sai cả!
+          </p>
+          <button
+            type="button"
+            onClick={onBack}
+            className="min-h-[44px] px-5 py-2.5 bg-sky-600 text-white rounded-xl text-[15px] font-bold cursor-pointer"
+          >
+            Quay lại học bài mới
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {sessionEntries.map(({ unit, question }, idx) => {
+            const picked = pickedMap[question.id];
+            const answered = picked !== undefined;
+            const isCorrect = picked === question.correctIndex;
+            return (
+              <div key={question.id} className="storybook-card p-4 sm:p-5 space-y-3">
+                <p className="text-[13px] font-bold text-sky-700">
+                  Bài {unit.number}: {unit.titleVi}
+                </p>
+                <p className="text-base font-bold text-slate-900 leading-snug">
+                  Câu {idx + 1}. {question.prompt}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {question.options.map((opt, optIdx) => {
+                    const isSelected = picked === optIdx;
+                    const isRightOpt = optIdx === question.correctIndex;
+                    let cls = 'bg-white border-slate-200 text-slate-800 hover:border-sky-300';
+                    if (answered) {
+                      if (isRightOpt) {
+                        cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                      } else if (isSelected && !isRightOpt) {
+                        cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={optIdx}
+                        type="button"
+                        disabled={answered}
+                        onClick={() => {
+                          setPickedMap((prev) => ({ ...prev, [question.id]: optIdx }));
+                          if (optIdx === question.correctIndex) {
+                            playSfx('correct', muted);
+                            onClearMistake(question.id);
+                          } else {
+                            playSfx('wrong', muted);
+                          }
+                        }}
+                        className={`min-h-[48px] px-4 py-3 rounded-xl border text-[15px] font-medium text-left flex items-center justify-between gap-2 transition-colors cursor-pointer disabled:cursor-default ${cls}`}
+                      >
+                        <span>
+                          {String.fromCharCode(65 + optIdx)}. {opt}
+                        </span>
+                        {answered && isRightOpt && (
+                          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+                        )}
+                        {answered && isSelected && !isRightOpt && (
+                          <XCircle className="w-5 h-5 text-rose-600 shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {answered && (
+                  <p
+                    className={`text-sm leading-relaxed pt-1 ${
+                      isCorrect ? 'text-emerald-800' : 'text-rose-800'
+                    }`}
+                  >
+                    <strong>
+                      {isCorrect ? 'Chuẩn rồi! Đã gỡ khỏi sổ lỗi sai. ' : 'Chưa đúng rồi: '}
+                    </strong>
+                    {question.explanationVi}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

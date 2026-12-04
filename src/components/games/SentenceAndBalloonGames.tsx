@@ -108,22 +108,22 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">Xếp Câu Siêu Tốc</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Ghép các khối từ thành câu tiếng Anh chuẩn ngữ pháp Flyers</p>
+            <p className="hidden sm:block text-sm text-slate-500">Ghép các khối từ thành câu tiếng Anh chuẩn ngữ pháp Flyers</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-4">
-          <span className="font-mono text-xs font-semibold text-slate-700 tabular-nums">
+          <span className="font-mono text-sm font-semibold text-slate-700 tabular-nums">
             {Math.min(idx + 1, items.length)}/{items.length}
           </span>
-          <span className="text-xs sm:text-sm font-bold text-emerald-700">
+          <span className="text-sm font-bold text-emerald-700">
             <span className="font-mono tabular-nums">{score}</span> đ
           </span>
         </div>
@@ -159,7 +159,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
       ) : current ? (
         <div className="storybook-card p-4 sm:p-8 max-w-3xl mx-auto space-y-4 sm:space-y-6">
           <div className="space-y-1">
-            <p className="text-xs font-bold text-sky-700">Chủ điểm: {current.grammarTopicVi}</p>
+            <p className="text-sm font-bold text-sky-700">Chủ điểm: {current.grammarTopicVi}</p>
             <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">
               “{current.meaningVi}”
             </h3>
@@ -167,7 +167,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
 
           {/* Sentence Construction Tray */}
           <div
-            className={`min-h-[68px] p-3 sm:p-4 rounded-2xl border-2 flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 ${
+            className={`min-h-[76px] p-3 sm:p-4 rounded-2xl border-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 ${
               status === 'correct'
                 ? 'bg-emerald-50 border-emerald-500'
                 : status === 'wrong'
@@ -176,7 +176,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
             }`}
           >
             {pickedIds.length === 0 ? (
-              <span className="text-xs text-slate-400 text-center">
+              <span className="text-sm text-slate-500 text-center">
                 Chạm vào từng khối từ bên dưới để xếp thành câu hoàn chỉnh...
               </span>
             ) : (
@@ -185,7 +185,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
                   key={id}
                   type="button"
                   onClick={() => toggleBlock(id)}
-                  className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white border-2 border-sky-400 text-slate-900 font-bold text-xs sm:text-sm shadow-xs hover:bg-sky-50 cursor-pointer"
+                  className="min-h-[42px] px-3.5 py-2 rounded-xl bg-white border-2 border-sky-400 text-slate-900 font-bold text-sm sm:text-base shadow-xs hover:bg-sky-50 cursor-pointer"
                 >
                   {blockMap.get(id)}
                 </button>
@@ -203,7 +203,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
                   type="button"
                   disabled={isPicked || status !== 'idle'}
                   onClick={() => toggleBlock(b.id)}
-                  className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  className={`min-h-[42px] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 text-sm sm:text-base font-bold transition-all cursor-pointer ${
                     isPicked
                       ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-default'
                       : 'bg-white border-slate-300 text-slate-800 hover:border-sky-500 hover:text-sky-700'
@@ -228,7 +228,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   {status === 'correct' ? 'Tuyệt vời! Câu đúng ngữ pháp 100%.' : 'Chưa đúng trật tự rồi!'}
                 </p>
-                <p className="text-xs">
+                <p className="text-sm">
                   Câu chuẩn: <strong>{current.correctWords.join(' ')}</strong>
                 </p>
               </div>
@@ -241,15 +241,15 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
                       muted: progress.muted,
                     })
                   }
-                  className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Volume2 className="w-4 h-4" aria-hidden="true" />
                   Nghe câu
                 </button>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer"
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold cursor-pointer"
                 >
                   {idx + 1 >= items.length ? 'Xem kết quả' : 'Câu tiếp theo'}
                 </button>
@@ -261,7 +261,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
                 type="button"
                 onClick={() => setPickedIds([])}
                 disabled={pickedIds.length === 0}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-sm font-semibold text-slate-700 cursor-pointer"
               >
                 Xếp lại từ đầu
               </button>
@@ -269,7 +269,7 @@ export function SentenceBuilderGame({ progress, onFinish, onBack }: MiniGameProp
                 type="button"
                 onClick={handleCheck}
                 disabled={pickedIds.length < blocks.length}
-                className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
               >
                 Kiểm tra câu
               </button>
@@ -329,18 +329,19 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
 
       const t = now / 1000;
       const isCompact = window.innerWidth < 640;
-      const maxSway = isCompact ? 2.5 : 8;
-      const resetY = isCompact ? 185 : 230;
+      const maxSway = isCompact ? 2 : 8;
+      const baseSpeed = isCompact ? 13 : 20;
+      const resetY = isCompact ? 200 : 230;
       for (let i = 0; i < 4; i += 1) {
         const el = balloonRefs.current[i];
         if (!el) continue;
-        // Gentle rising loop — resets softly at bottom so game survives idle seconds safely
-        let nextY = yPositionsRef.current[i] - (20 + (i % 2) * 5) * dt;
+        // Gentle rising loop — slower on phones so kids tap accurately
+        let nextY = yPositionsRef.current[i] - (baseSpeed + (i % 2) * 4) * dt;
         if (nextY < 14) {
           nextY = resetY;
         }
         yPositionsRef.current[i] = nextY;
-        const swayX = Math.sin(t * 1.9 + phaseOffsetsRef.current[i]) * maxSway;
+        const swayX = Math.sin(t * 1.7 + phaseOffsetsRef.current[i]) * maxSway;
         el.style.transform = `translate3d(${swayX.toFixed(1)}px, ${nextY.toFixed(1)}px, 0)`;
       }
       rafId = window.requestAnimationFrame(step);
@@ -429,14 +430,14 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">Bắn Bóng Bay</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Chạm quả bóng bay mang đáp án đúng (hoặc nhấn phím 1–4)</p>
+            <p className="hidden sm:block text-sm text-slate-500">Chạm quả bóng bay mang đáp án đúng trước khi bay lên cao</p>
           </div>
         </div>
 
@@ -450,10 +451,10 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
               />
             ))}
           </div>
-          <span className="text-xs font-semibold text-slate-700">
+          <span className="text-sm font-semibold text-slate-700">
             <span className="font-mono tabular-nums">{Math.min(qIdx + 1, questions.length)}/{questions.length}</span>
           </span>
-          <span className="text-xs sm:text-sm font-bold text-sky-700">
+          <span className="text-sm font-bold text-sky-700">
             <span className="font-mono tabular-nums">{score}</span> đ {combo >= 2 ? `×${combo}` : ''}
           </span>
           {!finished && (
@@ -461,16 +462,16 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Tiếp tục' : 'Tạm dừng'}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
+              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
             >
               {paused ? (
                 <>
-                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Play className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Tiếp tục</span>
                 </>
               ) : (
                 <>
-                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Pause className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Tạm dừng</span>
                 </>
               )}
@@ -480,9 +481,9 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
             type="button"
             onClick={handleRestart}
             aria-label="Chơi lại"
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Chơi lại</span>
           </button>
         </div>
@@ -520,13 +521,13 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
         <div className="storybook-card overflow-hidden">
           {/* Prompt Banner */}
           <div className="p-3.5 sm:p-5 bg-white border-b border-slate-200 text-center space-y-1">
-            <p className="text-[11px] sm:text-xs font-bold text-sky-700">Chủ điểm: {currentQ.topicVi}</p>
-            <h3 className="font-display text-base sm:text-2xl font-bold text-slate-900 leading-snug">
+            <p className="text-sm font-bold text-sky-700">Chủ điểm: {currentQ.topicVi}</p>
+            <h3 className="font-display text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
               {currentQ.prompt}
             </h3>
             {roundFeedback && (
               <p
-                className={`text-xs font-semibold pt-1 ${
+                className={`text-sm font-semibold pt-1 ${
                   roundFeedback.ok ? 'text-emerald-700' : 'text-rose-700'
                 }`}
               >
@@ -538,7 +539,7 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
           {/* Interactive Sky Arena */}
           <div
             data-testid="balloon-arena"
-            className="relative h-[290px] sm:h-[360px] bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-50 overflow-hidden select-none"
+            className="relative h-[310px] sm:h-[360px] bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-50 overflow-hidden select-none"
           >
             {/* Decorative Soft Clouds (SVG) */}
             <svg
@@ -558,7 +559,7 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
             </svg>
 
             {/* 4 Cleanly Spaced Floating Balloon Lanes */}
-            <div className="relative z-10 grid grid-cols-4 gap-1.5 sm:gap-4 h-full px-1.5 sm:px-8">
+            <div className="relative z-10 grid grid-cols-4 gap-1 sm:gap-4 h-full px-1 sm:px-8">
               {options.map((opt, i) => {
                 const palette = BALLOON_COLORS[i % BALLOON_COLORS.length];
                 return (
@@ -576,10 +577,10 @@ export function BalloonPopGame({ progress, onFinish, onBack }: MiniGameProps) {
                       onClick={() => handlePop(opt)}
                       aria-label={`Bắn bóng bay số ${i + 1}: ${opt}`}
                       style={{ transform: 'translate3d(0px, 165px, 0)' }}
-                      className={`w-[74px] sm:w-28 h-[86px] sm:h-28 rounded-[50%_50%_46%_46%] border-2 text-white font-display font-bold text-xs sm:text-base shadow-md flex flex-col items-center justify-center relative cursor-pointer transition-opacity will-change-transform ${palette.bgClass}`}
+                      className={`w-[84px] max-w-full sm:w-28 h-[96px] sm:h-28 rounded-[50%_50%_46%_46%] border-2 text-white font-display font-bold text-sm sm:text-base shadow-md flex flex-col items-center justify-center relative cursor-pointer transition-opacity will-change-transform ${palette.bgClass}`}
                     >
-                      <span className="text-[10px] font-mono opacity-80 leading-none mb-0.5">{i + 1}</span>
-                      <span className="px-1 sm:px-2 leading-tight text-center break-words">{opt}</span>
+                      <span className="hidden sm:inline text-xs font-mono opacity-80 leading-none mb-0.5">{i + 1}</span>
+                      <span className="px-1.5 sm:px-2 leading-tight text-center break-words">{opt}</span>
                       <span
                         aria-hidden="true"
                         className="absolute -bottom-5 left-1/2 -translate-x-1/2 w-0.5 h-5 bg-slate-500/60"

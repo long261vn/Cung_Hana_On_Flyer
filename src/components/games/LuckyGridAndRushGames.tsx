@@ -201,23 +201,23 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">Ô Số Bí Ẩn (16 ô)</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Mở từng ô số để trả lời câu hỏi Flyers hoặc săn ô quà bất ngờ</p>
+            <p className="hidden sm:block text-sm text-slate-500">Mở từng ô số để trả lời câu hỏi Flyers hoặc săn ô quà bất ngờ</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-1 p-0.5 sm:p-1 bg-slate-100 rounded-xl">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
             <button
               type="button"
               onClick={() => handleRestart('1p')}
-              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
                 mode === '1p' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
               }`}
             >
@@ -226,11 +226,11 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
             <button
               type="button"
               onClick={() => handleRestart('2p')}
-              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center gap-1 ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold cursor-pointer inline-flex items-center gap-1 ${
                 mode === '2p' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
               }`}
             >
-              <Users className="w-3.5 h-3.5" aria-hidden="true" />
+              <Users className="w-4 h-4" aria-hidden="true" />
               2 đội
             </button>
           </div>
@@ -238,9 +238,9 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
             type="button"
             onClick={() => handleRestart(mode)}
             aria-label="Bảng mới"
-            className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800 inline-flex items-center gap-1 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Bảng mới</span>
           </button>
         </div>
@@ -254,13 +254,13 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
           }`}
         >
           <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-slate-500">
+            <p className="text-sm font-semibold text-slate-600">
               {mode === '1p' ? 'Điểm của bạn' : 'Đội 1'}
               {activeTeam === 0 && !finished && mode === '2p' ? ' · Lượt' : ''}
             </p>
             <p className="font-mono text-xl sm:text-2xl font-bold text-sky-700 tabular-nums">{teamScores[0]}</p>
           </div>
-          <span className="text-[11px] sm:text-xs font-mono text-slate-500 tabular-nums">{openedCount}/16</span>
+          <span className="text-sm font-mono text-slate-500 tabular-nums">{openedCount}/16</span>
         </div>
 
         {mode === '2p' && (
@@ -270,21 +270,21 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
             }`}
           >
             <div>
-              <p className="text-[11px] sm:text-xs font-semibold text-slate-500">
+              <p className="text-sm font-semibold text-slate-600">
                 Đội 2 {activeTeam === 1 && !finished ? '· Lượt' : ''}
               </p>
               <p className="font-mono text-xl sm:text-2xl font-bold text-amber-700 tabular-nums">
                 {teamScores[1]}
               </p>
             </div>
-            <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" aria-hidden="true" />
+            <Gift className="w-5 h-5 text-amber-500" aria-hidden="true" />
           </div>
         )}
       </div>
 
       {powerBanner && (
-        <div className="p-3 sm:p-4 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-semibold text-amber-950 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 shrink-0" aria-hidden="true" />
+        <div className="p-3.5 sm:p-4 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-950 flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
           <span>{powerBanner}</span>
         </div>
       )}
@@ -321,16 +321,16 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
           </div>
         </div>
       ) : activeTile ? (
-        <div className="storybook-card p-4 sm:p-7 max-w-2xl mx-auto space-y-3.5 sm:space-y-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-sky-700">
+        <div className="storybook-card p-4 sm:p-7 max-w-2xl mx-auto space-y-4 sm:space-y-5">
+          <div className="flex items-center justify-between text-sm font-semibold text-sky-700">
             <span>
               Ô số {activeTile.tileNumber} · Lượt {teamName(activeTeam)}
             </span>
             <span className="font-mono">+{activeTile.points} đ</span>
           </div>
-          <h3 className="font-display text-base sm:text-xl font-bold text-slate-900 leading-snug">{activeTile.prompt}</h3>
+          <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">{activeTile.prompt}</h3>
 
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             {activeTile.options?.map((opt, oIdx) => {
               const isPicked = pickedOption === oIdx;
               const isCorrect = oIdx === activeTile.correctIndex;
@@ -345,7 +345,7 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
                   type="button"
                   disabled={pickedOption !== null}
                   onClick={() => handleAnswer(oIdx)}
-                  className={`p-2.5 sm:p-3.5 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${cls}`}
+                  className={`min-h-[48px] p-3 sm:p-4 rounded-xl border-2 text-left text-sm sm:text-base font-semibold transition-colors cursor-pointer ${cls}`}
                 >
                   {opt}
                 </button>
@@ -354,12 +354,12 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
           </div>
 
           {pickedOption !== null && (
-            <div className="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-              <p className="text-xs text-slate-700">{activeTile.explainVi}</p>
+            <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-slate-700 leading-relaxed">{activeTile.explainVi}</p>
               <button
                 type="button"
                 onClick={handleCloseQuestion}
-                className="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold cursor-pointer"
+                className="min-h-[42px] px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold cursor-pointer"
               >
                 Quay lại bảng
               </button>
@@ -375,14 +375,14 @@ export function LuckyGridGame({ progress, onFinish, onBack }: MiniGameProps) {
               disabled={tile.opened}
               onClick={() => handleOpenTile(i)}
               aria-label={tile.opened ? `Ô số ${tile.tileNumber} đã mở` : `Mở ô số ${tile.tileNumber}`}
-              className={`min-h-[64px] sm:min-h-[96px] rounded-xl sm:rounded-2xl border-2 font-display text-lg sm:text-2xl font-bold transition-all cursor-pointer flex flex-col items-center justify-center ${
+              className={`min-h-[68px] sm:min-h-[96px] rounded-xl sm:rounded-2xl border-2 font-display text-lg sm:text-2xl font-bold transition-all cursor-pointer flex flex-col items-center justify-center ${
                 tile.opened
                   ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-default'
                   : 'bg-white border-sky-200 hover:border-sky-500 hover:bg-sky-50 text-sky-800 shadow-xs'
               }`}
             >
               <span>{tile.tileNumber}</span>
-              {!tile.opened && <span className="text-[10px] font-sans font-medium text-slate-400">Mở</span>}
+              {!tile.opened && <span className="text-xs font-sans font-medium text-slate-500">Mở</span>}
             </button>
           ))}
         </div>
@@ -518,19 +518,19 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
 
   return (
     <div className="space-y-3 sm:space-y-5" data-game-state={finished ? 'game-over' : 'playing'}>
-      <div className="storybook-card p-2.5 sm:p-4 flex items-center justify-between gap-2">
+      <div className="storybook-card p-3 sm:p-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer shrink-0"
+            className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Trò chơi</span>
           </button>
           <div className="min-w-0">
-            <h2 className="font-display text-sm sm:text-lg font-bold text-slate-900 truncate">Săn Định Nghĩa Tốc Độ</h2>
-            <p className="hidden sm:block text-xs text-slate-500">Đọc định nghĩa Anh–Anh (chuẩn R&W Part 1) và chọn từ thật nhanh</p>
+            <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 truncate">Săn Định Nghĩa Tốc Độ</h2>
+            <p className="hidden sm:block text-sm text-slate-500">Đọc định nghĩa Anh–Anh (chuẩn R&W Part 1) và chọn từ thật nhanh</p>
           </div>
         </div>
 
@@ -539,18 +539,18 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
             {Array.from({ length: 3 }).map((_, i) => (
               <Heart
                 key={i}
-                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${i < hearts ? 'text-rose-500 fill-rose-500' : 'text-slate-200'}`}
+                className={`w-4 h-4 ${i < hearts ? 'text-rose-500 fill-rose-500' : 'text-slate-200'}`}
                 aria-hidden="true"
               />
             ))}
           </div>
           {combo >= 2 && (
-            <span className="font-mono text-xs font-bold text-orange-600 inline-flex items-center gap-0.5 tabular-nums">
-              <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="font-mono text-sm font-bold text-orange-600 inline-flex items-center gap-0.5 tabular-nums">
+              <Flame className="w-4 h-4" aria-hidden="true" />
               ×{combo}
             </span>
           )}
-          <span className="font-mono text-xs sm:text-sm font-bold text-violet-700 tabular-nums">{score} đ</span>
+          <span className="font-mono text-sm font-bold text-violet-700 tabular-nums">{score} đ</span>
         </div>
       </div>
 
@@ -586,7 +586,7 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
         <div className="storybook-card p-3.5 sm:p-7 max-w-2xl mx-auto space-y-3.5 sm:space-y-5">
           {/* Timer bar */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-mono text-slate-600 tabular-nums">
+            <div className="flex items-center justify-between text-sm font-mono text-slate-600 tabular-nums">
               <span>Câu {idx + 1}/{rounds.length}</span>
               <span>{(timeLeftMs / 1000).toFixed(1)}s</span>
             </div>
@@ -601,8 +601,8 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
           </div>
 
           <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-1.5">
-            <p className="text-xs font-semibold text-violet-700">Cambridge Flyers Definition</p>
-            <h3 className="font-display text-base sm:text-xl font-bold text-slate-900 leading-snug">
+            <p className="text-sm font-semibold text-violet-700">Cambridge Flyers Definition</p>
+            <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">
               “{current.target.definitionEn}”
             </h3>
           </div>
@@ -623,13 +623,13 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
                   type="button"
                   disabled={Boolean(answerState)}
                   onClick={() => handlePick(choice)}
-                  className={`min-h-[54px] px-4 py-3 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 sm:gap-3 ${cls}`}
+                  className={`min-h-[56px] px-4 py-3 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 sm:gap-3 ${cls}`}
                 >
                   <div className="min-w-0">
                     <p className="font-display text-base font-bold leading-snug break-words">
                       {choice.word}
                     </p>
-                    <p className="text-xs font-mono text-slate-500 truncate">{choice.ipa}</p>
+                    <p className="text-sm font-mono text-slate-500 truncate">{choice.ipa}</p>
                   </div>
                   <span className="text-2xl shrink-0" aria-hidden="true">
                     {choice.emoji}
@@ -641,7 +641,7 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
 
           {answerState && (
             <div
-              className={`p-2.5 sm:p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+              className={`p-3 sm:p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 ${
                 answerState.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
               }`}
             >

@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Eye, Paintbrush, Play, RotateCcw, Square, Volume2, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, Gauge, Paintbrush, Play, RotateCcw, Square, Volume2, XCircle } from 'lucide-react';
 import type { DialogueLine, HanaProgress } from '../types/flyers';
 import {
   LISTENING_PART1,
-  LISTENING_PART2,
+  LISTENING_PART2_SETS,
   LISTENING_PART3,
-  LISTENING_PART4,
+  LISTENING_PART4_SETS,
   LISTENING_PART5,
 } from '../data/examPractice';
 import { playSfx, speakDialogue, stopSpeaking } from '../utils/audio';
@@ -36,7 +36,7 @@ export default function ListeningPractice({
             key={p}
             type="button"
             onClick={() => setPart(p)}
-            className={`px-1.5 sm:px-3.5 py-2.5 sm:py-2 text-[13px] sm:text-xs font-bold sm:font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
+            className={`min-h-[42px] px-1.5 sm:px-3.5 py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
               part === p ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -92,6 +92,7 @@ function DialoguePlayer({
   const [activeLineIdx, setActiveLineIdx] = useState<number | null>(null);
   const [listenCount, setListenCount] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
+  const [slowMode, setSlowMode] = useState(progress.speechRate === 'slow');
   const cancelRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -110,7 +111,7 @@ function DialoguePlayer({
     setPlaying(true);
     setListenCount((c) => c + 1);
     cancelRef.current = speakDialogue(lines, {
-      rate: progress.speechRate,
+      rate: slowMode ? 'slow' : 'normal',
       muted: progress.muted,
       onLineStart: (idx) => setActiveLineIdx(idx),
       onComplete: () => {
@@ -146,18 +147,33 @@ function DialoguePlayer({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowTranscript((s) => !s)}
-          className="px-3 py-2 min-h-[40px] text-[13px] sm:text-xs font-bold text-sky-800 hover:bg-sky-100 rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-        >
-          <Eye className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
-          <span>{showTranscript ? 'Ẩn lời thoại' : allowTranscript ? 'Xem lời thoại' : 'Xem lời thoại gợi ý'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSlowMode((s) => !s)}
+            className={`px-3 py-2 min-h-[40px] rounded-lg text-[13px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap border transition-colors ${
+              slowMode
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            <Gauge className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+            <span>{slowMode ? 'Đang nghe chậm (0.75x)' : 'Nghe chậm (0.75x)'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowTranscript((s) => !s)}
+            className="px-3 py-2 min-h-[40px] text-[13px] sm:text-xs font-bold text-sky-800 hover:bg-sky-100 rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          >
+            <Eye className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+            <span>{showTranscript ? 'Ẩn lời thoại' : allowTranscript ? 'Xem lời thoại' : 'Xem lời thoại gợi ý'}</span>
+          </button>
+        </div>
       </div>
 
       {showTranscript && (
-        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5 max-h-56 overflow-y-auto text-xs">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5 max-h-60 overflow-y-auto text-sm">
           {lines.map((line, i) => (
             <p
               key={i}
@@ -183,6 +199,8 @@ function Part1View({
 }) {
   const [selectedNames, setSelectedNames] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [showViHints, setShowViHints] = useState(false);
+  const [sceneCollapsed, setSceneCollapsed] = useState(false);
 
   const correctCount = LISTENING_PART1.items.filter(
     (item) => selectedNames[item.targetSlotId] === item.name,
@@ -196,7 +214,7 @@ function Part1View({
   };
 
   return (
-    <div className="storybook-card p-6 space-y-5">
+    <div className="storybook-card p-4 sm:p-6 space-y-4 sm:space-y-5">
       <div>
         <h2 className="font-display text-xl font-bold text-slate-900">{LISTENING_PART1.title}</h2>
         <p className="text-sm text-slate-600 mt-1">{LISTENING_PART1.instructionVi}</p>
@@ -208,8 +226,21 @@ function Part1View({
         allowTranscript={submitted}
       />
 
-      {/* Illustrated Storybook SVG Park Scene with 5 Distinct Children & Non-Overlapping Markers */}
-      <div className="rounded-2xl overflow-hidden border-2 border-sky-200 bg-sky-50">
+      {/* Sticky Collapsible Park Scene on Mobile so kids see numbers 1-5 while scrolling answers */}
+      <div className="sticky top-[62px] sm:static z-20 rounded-2xl overflow-hidden border-2 border-sky-200 bg-sky-50 shadow-sm sm:shadow-none">
+        <div className="sm:hidden px-3 py-1.5 bg-sky-100/90 border-b border-sky-200 flex items-center justify-between gap-2">
+          <span className="text-[13px] font-bold text-sky-900">
+            Tranh công viên (Vị trí 1–5)
+          </span>
+          <button
+            type="button"
+            onClick={() => setSceneCollapsed((c) => !c)}
+            className="text-[13px] font-bold text-sky-700 underline cursor-pointer"
+          >
+            {sceneCollapsed ? 'Mở tranh' : 'Thu gọn'}
+          </button>
+        </div>
+        <div className={sceneCollapsed ? 'hidden sm:block' : 'block'}>
         <svg
           viewBox="0 0 900 420"
           className="w-full h-auto block"
@@ -507,6 +538,35 @@ function Part1View({
             });
           })()}
         </svg>
+        </div>
+      </div>
+
+      {/* Exam Mode vs Vietnamese Hint Mode Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <p className="text-sm font-bold text-slate-800">
+          {showViHints ? 'Chế độ Gợi ý (hiện mô tả tiếng Việt)' : 'Chế độ Thi thật (nhìn tranh & nghe tiếng Anh)'}
+        </p>
+        <button
+          type="button"
+          onClick={() => setShowViHints((h) => !h)}
+          className={`min-h-[40px] px-3.5 py-1.5 rounded-xl border text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
+            showViHints
+              ? 'bg-amber-50 border-amber-300 text-amber-900'
+              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          {showViHints ? (
+            <>
+              <EyeOff className="w-4 h-4" aria-hidden="true" />
+              <span>Ẩn gợi ý (Thi thật)</span>
+            </>
+          ) : (
+            <>
+              <Eye className="w-4 h-4" aria-hidden="true" />
+              <span>Bật gợi ý tiếng Việt</span>
+            </>
+          )}
+        </button>
       </div>
 
       {/* Answer Selectors */}
@@ -518,14 +578,15 @@ function Part1View({
           return (
             <div key={slot.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor={`p1-${slot.id}`} className="text-sm font-semibold text-slate-800">
-                  Vị trí {slot.number}: {slot.labelVi}
+                <label htmlFor={`p1-${slot.id}`} className="text-[15px] font-bold text-slate-800">
+                  Vị trí số {slot.number}
+                  {showViHints ? `: ${slot.labelVi}` : ' trên tranh'}
                 </label>
                 {submitted &&
                   (ok ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-rose-600 shrink-0" aria-hidden="true" />
+                    <XCircle className="w-5 h-5 text-rose-600 shrink-0" aria-hidden="true" />
                   ))}
               </div>
               <select
@@ -535,7 +596,7 @@ function Part1View({
                 onChange={(e) =>
                   setSelectedNames((prev) => ({ ...prev, [slot.id]: e.target.value }))
                 }
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900"
+                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-base font-medium text-slate-900"
               >
                 <option value="">-- Chọn tên nhân vật --</option>
                 {LISTENING_PART1.namesBank.map((name) => (
@@ -545,7 +606,7 @@ function Part1View({
                 ))}
               </select>
               {submitted && !ok && (
-                <p className="text-xs text-emerald-800 font-medium">
+                <p className="text-sm text-emerald-800 font-medium">
                   Đáp án: <strong>{expected.name}</strong> — {expected.clueVi}
                 </p>
               )}
@@ -593,39 +654,71 @@ function Part2View({
   progress: HanaProgress;
   onScore: (pct: number) => void;
 }) {
+  const [setIdx, setSetIdx] = useState(0);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  const correctCount = LISTENING_PART2.items.filter((item) =>
+  const activeSet = LISTENING_PART2_SETS[setIdx] ?? LISTENING_PART2_SETS[0];
+  const correctCount = activeSet.items.filter((item) =>
     isAnswerCorrect(inputs[item.id] ?? '', item.acceptedAnswers),
   ).length;
 
   const handleSubmit = () => {
     setSubmitted(true);
-    const pct = Math.round((correctCount / LISTENING_PART2.items.length) * 100);
+    const pct = Math.round((correctCount / activeSet.items.length) * 100);
     playSfx(pct >= 60 ? 'victory' : 'correct', progress.muted);
     onScore(pct);
   };
 
   return (
-    <div className="storybook-card p-6 space-y-5">
-      <div>
-        <h2 className="font-display text-xl font-bold text-slate-900">{LISTENING_PART2.title}</h2>
-        <p className="text-sm text-slate-600 mt-1">{LISTENING_PART2.instructionVi}</p>
+    <div className="storybook-card p-4 sm:p-6 space-y-5">
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 sm:flex items-center gap-1.5 p-1 bg-amber-100/80 rounded-xl w-full sm:w-fit">
+          {LISTENING_PART2_SETS.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                stopSpeaking();
+                setSetIdx(idx);
+                setInputs({});
+                setSubmitted(false);
+              }}
+              className={`min-h-[42px] px-3 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer text-center ${
+                idx === setIdx ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-700 hover:text-slate-900'
+              }`}
+            >
+              {s.shortLabelVi}
+            </button>
+          ))}
+        </div>
+
+        <div>
+          <h2 className="font-display text-xl font-bold text-slate-900">{activeSet.title}</h2>
+          <p className="text-sm text-slate-600 mt-1">{activeSet.instructionVi}</p>
+        </div>
       </div>
 
       <DialoguePlayer
-        lines={LISTENING_PART2.dialogue}
+        key={activeSet.id}
+        lines={activeSet.dialogue}
         progress={progress}
         allowTranscript={submitted}
       />
 
-      <div className="p-5 bg-amber-50/60 border border-amber-200/80 rounded-2xl space-y-4">
+      <div className="px-4 py-3 rounded-xl bg-amber-50/80 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="font-bold text-amber-900">Ví dụ mẫu chuẩn Cambridge:</span>
+        <span className="font-mono font-extrabold text-slate-900 bg-white px-3 py-1 rounded-lg border border-amber-200">
+          {setIdx === 0 ? 'Science Club Trip' : 'Autumn Zoo Trip'}
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5 bg-amber-50/60 border border-amber-200/80 rounded-2xl space-y-4">
         <h3 className="font-display text-base font-bold text-slate-900">
-          Phiếu ghi chép chuyến đi (Science Club Trip)
+          Phiếu ghi chép chuyến đi ({setIdx === 0 ? 'Science Club Trip' : 'Wild Zoo Trip'})
         </h3>
         <div className="space-y-3">
-          {LISTENING_PART2.items.map((item, idx) => {
+          {activeSet.items.map((item, idx) => {
             const val = inputs[item.id] ?? '';
             const ok = isAnswerCorrect(val, item.acceptedAnswers);
             return (
@@ -633,7 +726,7 @@ function Part2View({
                 key={item.id}
                 className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white p-3.5 rounded-xl border border-slate-200"
               >
-                <label htmlFor={item.id} className="sm:w-56 text-sm font-semibold text-slate-800">
+                <label htmlFor={item.id} className="sm:w-56 text-[15px] font-semibold text-slate-800">
                   {idx + 1}. {item.label}:
                 </label>
                 <div className="flex items-center gap-2 flex-1">
@@ -645,7 +738,7 @@ function Part2View({
                     disabled={submitted}
                     onChange={(e) => setInputs((prev) => ({ ...prev, [item.id]: e.target.value }))}
                     placeholder="Điền từ hoặc số..."
-                    className={`flex-1 max-w-xs px-3 py-2 rounded-lg border text-sm font-semibold ${
+                    className={`flex-1 max-w-xs min-h-[44px] px-3 py-2 rounded-lg border text-base font-semibold ${
                       submitted
                         ? ok
                           ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
@@ -653,11 +746,11 @@ function Part2View({
                         : 'border-slate-300 bg-white'
                     }`}
                   />
-                  {item.suffix && <span className="text-sm text-slate-600">{item.suffix}</span>}
+                  {item.suffix && <span className="text-sm font-medium text-slate-700">{item.suffix}</span>}
                 </div>
                 {submitted && !ok && (
-                  <p className="text-xs font-semibold text-emerald-700">
-                    Đáp án: {item.acceptedAnswers[0]} ({item.hintVi})
+                  <p className="text-sm font-semibold text-emerald-700">
+                    Đáp án: <strong>{item.acceptedAnswers[0]}</strong> ({item.hintVi})
                   </p>
                 )}
               </div>
@@ -666,7 +759,7 @@ function Part2View({
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {submitted ? (
           <>
             <p className="font-mono text-base font-bold text-sky-700 tabular-nums">
@@ -678,7 +771,7 @@ function Part2View({
                 setInputs({});
                 setSubmitted(false);
               }}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Làm lại
@@ -688,7 +781,7 @@ function Part2View({
           <button
             type="button"
             onClick={handleSubmit}
-            className="ml-auto px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold cursor-pointer"
+            className="ml-auto min-h-[44px] px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold cursor-pointer"
           >
             Chấm điểm Part 2
           </button>
@@ -720,7 +813,7 @@ function Part3View({
   };
 
   return (
-    <div className="storybook-card p-6 space-y-5">
+    <div className="storybook-card p-4 sm:p-6 space-y-5">
       <div>
         <h2 className="font-display text-xl font-bold text-slate-900">{LISTENING_PART3.title}</h2>
         <p className="text-sm text-slate-600 mt-1">{LISTENING_PART3.instructionVi}</p>
@@ -734,14 +827,14 @@ function Part3View({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-5 space-y-3">
-          <h3 className="font-display text-sm font-bold text-slate-900">5 người nhận quà</h3>
+          <h3 className="font-display text-base font-bold text-slate-900">5 người nhận quà</h3>
           {LISTENING_PART3.items.map((item) => {
             const picked = answers[item.id] ?? '';
             const ok = picked === item.correctLetter;
             return (
-              <div key={item.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <label htmlFor={item.id} className="text-sm font-semibold text-slate-900">
+              <div key={item.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor={item.id} className="text-[15px] font-semibold text-slate-900">
                     {item.person} <span className="font-normal text-slate-500">({item.role})</span>
                   </label>
                   <select
@@ -749,7 +842,7 @@ function Part3View({
                     value={picked}
                     disabled={submitted}
                     onChange={(e) => setAnswers((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                    className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold"
+                    className="min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-base sm:text-sm font-semibold"
                   >
                     <option value="">Chọn A–H</option>
                     {LISTENING_PART3.options.map((opt) => (
@@ -760,7 +853,7 @@ function Part3View({
                   </select>
                 </div>
                 {submitted && (
-                  <p className={`text-xs font-medium ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>
+                  <p className={`text-sm font-medium ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>
                     {ok ? 'Chính xác!' : `Đáp án đúng: ${item.correctLetter}`} — {item.clueVi}
                   </p>
                 )}
@@ -770,25 +863,25 @@ function Part3View({
         </div>
 
         <div className="lg:col-span-7 space-y-3">
-          <h3 className="font-display text-sm font-bold text-slate-900">8 món quà (A–H)</h3>
+          <h3 className="font-display text-base font-bold text-slate-900">8 món quà (A–H)</h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {LISTENING_PART3.options.map((opt) => (
               <div
                 key={opt.letter}
                 className="p-4 rounded-xl border border-slate-200 bg-white text-center space-y-1.5"
               >
-                <div className="font-mono text-xs font-bold text-sky-700">{opt.letter}</div>
+                <div className="font-mono text-sm font-bold text-sky-700">{opt.letter}</div>
                 <div className="text-3xl" aria-hidden="true">
                   {opt.emoji}
                 </div>
-                <div className="text-xs font-semibold text-slate-800">{opt.label}</div>
+                <div className="text-sm font-semibold text-slate-800">{opt.label}</div>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {submitted ? (
           <>
             <p className="font-mono text-base font-bold text-sky-700 tabular-nums">
@@ -800,7 +893,7 @@ function Part3View({
                 setAnswers({});
                 setSubmitted(false);
               }}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Làm lại
@@ -810,7 +903,7 @@ function Part3View({
           <button
             type="button"
             onClick={handleSubmit}
-            className="ml-auto px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold cursor-pointer"
+            className="ml-auto min-h-[44px] px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold cursor-pointer"
           >
             Chấm điểm Part 3
           </button>
@@ -827,35 +920,56 @@ function Part4View({
   progress: HanaProgress;
   onScore: (pct: number) => void;
 }) {
+  const [setIdx, setSetIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, 'A' | 'B' | 'C'>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  const correctCount = LISTENING_PART4.filter(
+  const activeSet = LISTENING_PART4_SETS[setIdx] ?? LISTENING_PART4_SETS[0];
+  const correctCount = activeSet.questions.filter(
     (q) => answers[q.id] === q.correctLetter,
   ).length;
 
   const handleSubmit = () => {
     setSubmitted(true);
-    const pct = Math.round((correctCount / LISTENING_PART4.length) * 100);
+    const pct = Math.round((correctCount / activeSet.questions.length) * 100);
     playSfx(pct >= 60 ? 'victory' : 'correct', progress.muted);
     onScore(pct);
   };
 
   return (
     <div className="space-y-4">
-      <div className="storybook-card p-5">
-        <h2 className="font-display text-xl font-bold text-slate-900">
-          Listening Part 4 — Short Dialogues (5 questions)
-        </h2>
-        <p className="text-sm text-slate-600 mt-1">
-          Bấm nút Nghe ở từng câu hỏi rồi chọn đúng 1 trong 3 đáp án (A, B hoặc C).
-        </p>
+      <div className="storybook-card p-4 sm:p-5 space-y-3">
+        <div className="grid grid-cols-2 sm:flex items-center gap-1.5 p-1 bg-amber-100/80 rounded-xl w-full sm:w-fit">
+          {LISTENING_PART4_SETS.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                stopSpeaking();
+                setSetIdx(idx);
+                setAnswers({});
+                setSubmitted(false);
+              }}
+              className={`min-h-[42px] px-3 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer text-center ${
+                idx === setIdx ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-700 hover:text-slate-900'
+              }`}
+            >
+              {s.shortLabelVi}
+            </button>
+          ))}
+        </div>
+        <div>
+          <h2 className="font-display text-xl font-bold text-slate-900">{activeSet.title}</h2>
+          <p className="text-sm text-slate-600 mt-1">
+            Bấm nút Nghe ở từng câu hỏi rồi chọn đúng 1 trong 3 đáp án (A, B hoặc C).
+          </p>
+        </div>
       </div>
 
-      {LISTENING_PART4.map((q) => {
+      {activeSet.questions.map((q) => {
         const picked = answers[q.id];
         return (
-          <div key={q.id} className="storybook-card p-5 space-y-4">
+          <div key={q.id} className="storybook-card p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900">{q.question}</h3>
               <button
@@ -866,7 +980,7 @@ function Part4View({
                     muted: progress.muted,
                   })
                 }
-                className="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[42px] px-4 py-2 bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" aria-hidden="true" />
                 <span>Nghe hội thoại</span>
@@ -893,28 +1007,28 @@ function Part4View({
                       playSfx('click', progress.muted);
                       setAnswers((prev) => ({ ...prev, [q.id]: opt.letter }));
                     }}
-                    className={`p-4 rounded-xl border text-center space-y-1.5 transition-colors cursor-pointer disabled:cursor-default ${cls}`}
+                    className={`min-h-[76px] p-4 rounded-xl border text-center space-y-1.5 transition-colors cursor-pointer disabled:cursor-default ${cls}`}
                   >
-                    <div className="font-mono text-xs font-bold text-sky-700">{opt.letter}</div>
+                    <div className="font-mono text-sm font-bold text-sky-700">{opt.letter}</div>
                     <div className="text-3xl" aria-hidden="true">
                       {opt.emoji}
                     </div>
-                    <div className="text-sm font-semibold text-slate-900">{opt.label}</div>
+                    <div className="text-[15px] font-semibold text-slate-900">{opt.label}</div>
                   </button>
                 );
               })}
             </div>
 
             {submitted && (
-              <p className="text-xs text-slate-700 bg-slate-50 p-3 rounded-lg">
-                <strong>Giải thích:</strong> {q.explanationVi}
+              <p className="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+                💡 <strong>Giải thích:</strong> {q.explanationVi}
               </p>
             )}
           </div>
         );
       })}
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {submitted ? (
           <>
             <p className="font-mono text-base font-bold text-sky-700 tabular-nums">
@@ -926,7 +1040,7 @@ function Part4View({
                 setAnswers({});
                 setSubmitted(false);
               }}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Làm lại
@@ -936,7 +1050,7 @@ function Part4View({
           <button
             type="button"
             onClick={handleSubmit}
-            className="ml-auto px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold cursor-pointer"
+            className="ml-auto min-h-[44px] px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold cursor-pointer"
           >
             Chấm điểm Part 4
           </button>
@@ -1002,29 +1116,34 @@ function Part5ColoringView({
 
       {/* Crayon Palette */}
       <div className="flex flex-wrap items-center gap-2.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
-        <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 mr-1">
+        <span className="text-sm font-bold text-slate-700 inline-flex items-center gap-1.5 mr-1 w-full sm:w-auto">
           <Paintbrush className="w-4 h-4 text-sky-600" aria-hidden="true" />
           Chọn bút màu rồi chạm lên tranh:
         </span>
-        {LISTENING_PART5.palette.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            disabled={submitted}
-            onClick={() => setActiveColor(c.id)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 border transition-all cursor-pointer ${
-              activeColor === c.id
-                ? 'border-slate-900 bg-white shadow-sm ring-2 ring-sky-300'
-                : 'border-slate-200 bg-white hover:border-slate-400'
-            }`}
-          >
-            <span
-              className="w-3.5 h-3.5 rounded-full border border-black/15"
-              style={{ backgroundColor: c.hex }}
-            />
-            <span>{c.labelVi}</span>
-          </button>
-        ))}
+        {LISTENING_PART5.palette.map((c) => {
+          const isPicked = activeColor === c.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              disabled={submitted}
+              aria-pressed={isPicked}
+              onClick={() => setActiveColor(c.id)}
+              className={`min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 border-2 transition-all cursor-pointer ${
+                isPicked
+                  ? 'border-slate-900 bg-white shadow-sm ring-2 ring-sky-300'
+                  : 'border-slate-200 bg-white hover:border-slate-400'
+              }`}
+            >
+              <span
+                className="w-4 h-4 rounded-full border border-black/20 shrink-0"
+                style={{ backgroundColor: c.hex }}
+              />
+              <span>{c.labelVi}</span>
+              {isPicked && <span className="text-sky-700 font-black" aria-hidden="true">✓</span>}
+            </button>
+          );
+        })}
       </div>
 
       {/* Interactive SVG Black-and-White Line Art Coloring Scene */}
@@ -1129,7 +1248,7 @@ function Part5ColoringView({
             value={signWord}
             onChange={(e) => setSignWord(e.target.value)}
             placeholder="Nhập 1 từ tiếng Anh..."
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold uppercase"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-base font-semibold uppercase"
           />
         </div>
 
@@ -1144,7 +1263,7 @@ function Part5ColoringView({
             value={bannerWord}
             onChange={(e) => setBannerWord(e.target.value)}
             placeholder="Nhập 1 từ tiếng Anh..."
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold uppercase"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-base font-semibold uppercase"
           />
         </div>
       </div>
@@ -1154,7 +1273,7 @@ function Part5ColoringView({
           <p className="font-mono text-base font-bold text-sky-700 tabular-nums">
             Kết quả Part 5: {correctCount}/5 yêu cầu chính xác
           </p>
-          <ul className="space-y-1.5 text-xs">
+          <ul className="space-y-1.5 text-sm">
             {LISTENING_PART5.tasks.map((t) => {
               const ok = evaluateTask(t);
               return (

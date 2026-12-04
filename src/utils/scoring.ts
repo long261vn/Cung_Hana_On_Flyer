@@ -78,13 +78,13 @@ export function calculateTotalMockShields(params: {
   );
   const totalShields = listeningShields + rwShields + speakingShields;
 
-  let readinessLabelVi = 'Cần ôn thêm từ vựng và làm quen dạng đề từng Part';
+  let readinessLabelVi = 'Cần ôn thêm từ vựng và làm quen dạng đề từng Part để tăng tốc nhé.';
   if (totalShields >= 13) {
-    readinessLabelVi = 'Xuất sắc! Hana rất sẵn sàng chinh phục A2 Flyers và hướng tới A2 Key (KET).';
+    readinessLabelVi = 'Xuất sắc! Bạn đã rất sẵn sàng chinh phục A2 Flyers và hướng tới A2 Key (KET).';
   } else if (totalShields >= 10) {
-    readinessLabelVi = 'Tốt lắm! Hana đã đạt ngưỡng tự tin (10+ khiên) của Cambridge A2 Flyers.';
+    readinessLabelVi = 'Tốt lắm! Bạn đã đạt ngưỡng tự tin (10+ khiên) của Cambridge A2 Flyers.';
   } else if (totalShields >= 7) {
-    readinessLabelVi = 'Khá tốt! Hãy ôn thêm các Part còn mất điểm để vượt mốc 10 khiên nhé.';
+    readinessLabelVi = 'Khá tốt! Hãy xem lại các câu sai bên dưới để sớm vượt mốc 10 khiên nhé.';
   }
 
   return {
@@ -94,6 +94,135 @@ export function calculateTotalMockShields(params: {
     totalShields,
     readinessLabelVi,
   };
+}
+
+const PAST_TENSE_HINTS = [
+  'was',
+  'were',
+  'went',
+  'had',
+  'put',
+  'started',
+  'began',
+  'chased',
+  'jumped',
+  'ran',
+  'sat',
+  'ate',
+  'smiled',
+  'laughed',
+  'shared',
+  'saw',
+  'played',
+  'rained',
+  'appeared',
+  'spread',
+  'found',
+  'enjoyed',
+  'looked',
+  'packed',
+  'built',
+  'watched',
+  'climbed',
+  'fell',
+  'dropped',
+  'helped',
+  'took',
+  'gave',
+  'made',
+  'came',
+  'got',
+  'opened',
+  'closed',
+  'walked',
+  'arrived',
+  'caught',
+  'carried',
+  'decided',
+  'saved',
+  'thanked',
+  'held',
+  'noticed',
+  'baked',
+  'mixed',
+  'decorated',
+  'shouted',
+  'pushed',
+  'pulled',
+  'swam',
+  'sailed',
+  'flew',
+  'rode',
+  'wrote',
+  'read',
+  'drew',
+  'painted',
+  'sang',
+  'danced',
+  'felt',
+  'heard',
+  'tried',
+  'liked',
+  'loved',
+  'wanted',
+  'needed',
+  'brought',
+  'bought',
+  'spent',
+  'wore',
+  'drank',
+  'slept',
+  'woke',
+  'left',
+  'met',
+  'told',
+  'said',
+  'asked',
+  'answered',
+  'showed',
+  'cooked',
+  'cleaned',
+  'washed',
+  'visited',
+  'explored',
+  'discovered',
+  'rescued',
+  'hugged',
+  'waved',
+  'cheered',
+  'clapped',
+  'pointed',
+];
+
+const CONNECTOR_HINTS = [
+  'first',
+  'then',
+  'suddenly',
+  'next',
+  'after',
+  'finally',
+  'while',
+  'when',
+  'because',
+  'and',
+  'but',
+  'so',
+  'now',
+  'later',
+];
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function matchesKeywordWholeWord(text: string, keyword: string): boolean {
+  const normalizedKw = keyword.toLowerCase().trim();
+  if (!normalizedKw) return false;
+  const escaped = escapeRegex(normalizedKw);
+  // Prevent substring false positives (e.g. "ate" in "water", "rain" in "train")
+  const suffix = normalizedKw.length >= 4 ? '(?:s|es|ed|ing)?' : '(?:s)?';
+  const pattern = new RegExp(`(?:^|[^a-z])${escaped}${suffix}(?:$|[^a-z])`, 'i');
+  return pattern.test(text);
 }
 
 export function analyzePart7Story(
@@ -113,16 +242,15 @@ export function analyzePart7Story(
   const meetsMinWords = wordCount >= 20;
 
   const lowerText = ` ${trimmed.toLowerCase().replace(/[^a-z'\s]/g, ' ')} `;
+  const uniqueWords = new Set(words.map((w) => w.toLowerCase().replace(/[^a-z']/g, '')).filter(Boolean));
+  const uniqueRatio = wordCount > 0 ? uniqueWords.size / wordCount : 0;
   const matchedSet = new Set<string>();
 
   const coveredScenes = sceneKeywordGroups.map((group) => {
     let hit = false;
     for (const kw of group) {
       const normalizedKw = kw.toLowerCase().trim();
-      if (normalizedKw && lowerText.includes(` ${normalizedKw} `)) {
-        matchedSet.add(normalizedKw);
-        hit = true;
-      } else if (normalizedKw && lowerText.includes(normalizedKw)) {
+      if (normalizedKw && matchesKeywordWholeWord(lowerText, normalizedKw)) {
         matchedSet.add(normalizedKw);
         hit = true;
       }
@@ -131,6 +259,14 @@ export function analyzePart7Story(
   }) as [boolean, boolean, boolean];
 
   const scenesHitCount = coveredScenes.filter(Boolean).length;
+  const hasPastSimpleVerb =
+    PAST_TENSE_HINTS.some((v) => lowerText.includes(` ${v} `)) ||
+    /\b[a-z]{3,}ed\b/i.test(lowerText);
+  const hasPresentContinuousVerb =
+    /\b(is|are|am|'s|'re|'m|was|were)\s+(?:not\s+)?[a-z]{3,}ing\b/i.test(lowerText);
+  const hasValidStoryTense = hasPastSimpleVerb || hasPresentContinuousVerb;
+  const hasConnector = CONNECTOR_HINTS.some((c) => lowerText.includes(` ${c} `));
+  const hasSentenceStructure = sentenceCount >= 2 && uniqueRatio >= 0.45;
 
   let estimatedMarks = 0;
   if (wordCount === 0) {
@@ -138,12 +274,14 @@ export function analyzePart7Story(
   } else if (wordCount < 10) {
     estimatedMarks = 1;
   } else if (wordCount < 20) {
-    estimatedMarks = scenesHitCount >= 2 ? 2 : 1;
+    estimatedMarks = scenesHitCount >= 2 && hasValidStoryTense ? 2 : 1;
   } else {
-    estimatedMarks = 2;
+    estimatedMarks = hasSentenceStructure ? 2 : 1;
     if (scenesHitCount >= 2) estimatedMarks += 1;
-    if (scenesHitCount === 3) estimatedMarks += 1;
-    if (wordCount >= 30 && sentenceCount >= 3) estimatedMarks += 1;
+    if (scenesHitCount === 3 && hasValidStoryTense) estimatedMarks += 1;
+    if (wordCount >= 30 && sentenceCount >= 3 && hasValidStoryTense && hasConnector && uniqueRatio >= 0.5) {
+      estimatedMarks += 1;
+    }
   }
   estimatedMarks = Math.min(5, estimatedMarks);
 
@@ -163,10 +301,18 @@ export function analyzePart7Story(
   });
 
   if (scenesHitCount === 3) {
-    feedbackVi.push('Tuyệt vời! Câu chuyện của bé đã kể đủ diễn biến của cả 3 bức tranh.');
+    feedbackVi.push('Tuyệt vời! Câu chuyện đã kể đủ diễn biến của cả 3 bức tranh.');
+  }
+  if (wordCount >= 12 && !hasValidStoryTense) {
+    feedbackVi.push(
+      'Mẹo Cambridge: Hãy kể chuyện bằng thì Quá khứ (went, started, ran, ate...) hoặc Hiện tại tiếp diễn (is/are + V-ing) — Cambridge chấp nhận cả hai thì này!',
+    );
   }
   if (sentenceCount < 3 && wordCount >= 15) {
     feedbackVi.push('Hãy tách câu rõ ràng bằng dấu chấm (.) và dùng từ nối như First, Suddenly, Then, Finally.');
+  }
+  if (wordCount >= 15 && uniqueRatio < 0.45) {
+    feedbackVi.push('Bài viết hơi lặp từ — hãy viết thành các câu hoàn chỉnh mô tả hành động thay vì liệt kê từ rời rạc nhé.');
   }
 
   return {

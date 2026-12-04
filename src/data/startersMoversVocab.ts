@@ -201,6 +201,7 @@ export const STARTERS_VOCAB_STAGES: VocabStage[] = [
         exampleBlank: 'Please put the clean cups back inside the kitchen ___.',
         stageId: 'starter-2',
         emoji: '🗄️',
+        pronunciationTipVi: 'Chữ “p” bị câm — đọc gọn là “cắp-bợt” (/ˈkʌb.əd/), không đọc “cúp-boóc”.',
       },
       {
         id: 'st-mirror',
@@ -669,6 +670,7 @@ export const MOVERS_VOCAB_STAGES: VocabStage[] = [
         exampleBlank: 'We sailed in a small boat to visit the quiet green ___.',
         stageId: 'mover-1',
         emoji: '🏝️',
+        pronunciationTipVi: 'Chữ “s” bị câm — đọc là “ai-lần” (/ˈaɪ.lənd/), không đọc âm /s/.',
       },
       {
         id: 'mv-forest',
@@ -863,15 +865,16 @@ export const MOVERS_VOCAB_STAGES: VocabStage[] = [
       },
       {
         id: 'mv-cafe',
-        word: 'cafe',
+        word: 'café',
         ipa: '/ˈkæf.eɪ/',
         partOfSpeech: 'n',
         meaningVi: 'quán cà phê, tiệm bánh nhỏ',
         definitionEn: 'A cosy small place where you can buy tea, hot chocolate, and cakes.',
-        exampleEn: 'We stopped at a sunny cafe for hot chocolate and cookies.',
-        exampleBlank: 'We stopped at a sunny ___ for hot chocolate and cookies.',
+        exampleEn: 'We stopped at a sunny café for hot chocolate and biscuits.',
+        exampleBlank: 'We stopped at a sunny ___ for hot chocolate and biscuits.',
         stageId: 'mover-2',
         emoji: '☕',
+        pronunciationTipVi: 'Đọc là “ca-phây” (/ˈkæf.eɪ/), âm cuối là “ây” không phải “i”.',
       },
       {
         id: 'mv-market',
@@ -1003,6 +1006,7 @@ export const MOVERS_VOCAB_STAGES: VocabStage[] = [
         exampleBlank: 'Warm honey tea helps soothe a sore throat and a ___.',
         stageId: 'mover-3',
         emoji: '😷',
+        pronunciationTipVi: 'Cụm “gh” ở cuối đọc thành âm /f/ — đọc là “co-f” (/kɒf/).',
       },
       {
         id: 'mv-temperature',
@@ -1218,6 +1222,7 @@ export const MOVERS_VOCAB_STAGES: VocabStage[] = [
         exampleBlank: 'Squirrels can ___ straight up tall oak trees in seconds.',
         stageId: 'mover-4',
         emoji: '🧗',
+        pronunciationTipVi: 'Chữ “b” ở cuối bị câm — đọc là “cờ-laim” (/klaɪm/), không đọc âm /b/.',
       },
       {
         id: 'mv-laugh',
@@ -1230,6 +1235,7 @@ export const MOVERS_VOCAB_STAGES: VocabStage[] = [
         exampleBlank: 'The cheeky puppy made all the children ___ out loud.',
         stageId: 'mover-4',
         emoji: '😄',
+        pronunciationTipVi: 'Cụm “gh” ở cuối đọc thành âm /f/ — đọc là “laa-f” (/lɑːf/).',
       },
       {
         id: 'mv-dream',

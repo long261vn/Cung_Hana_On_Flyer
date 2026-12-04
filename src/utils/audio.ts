@@ -74,34 +74,62 @@ export function stopSpeaking(): void {
   }
 }
 
-function pickEnglishVoice(preferFemale = true): SpeechSynthesisVoice | null {
+let defaultSpeechAccent: 'en-GB' | 'en-US' = 'en-GB';
+
+export function setDefaultSpeechAccent(accent: 'en-GB' | 'en-US'): void {
+  defaultSpeechAccent = accent;
+}
+
+function pickEnglishVoice(
+  preferFemale = true,
+  accent: 'en-GB' | 'en-US' = defaultSpeechAccent,
+): SpeechSynthesisVoice | null {
   if (!isSpeechSupported()) return null;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
 
-  const british = voices.filter((v) => v.lang.toLowerCase().startsWith('en-gb'));
+  const targetPrefix = accent.toLowerCase();
+  const preferred = voices.filter((v) => v.lang.toLowerCase().startsWith(targetPrefix));
   const english = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
-  const pool = british.length ? british : english;
+  const pool = preferred.length ? preferred : english;
   if (!pool.length) return null;
 
-  if (!preferFemale && pool.length > 1) {
-    return pool[1];
+  const maleRegex = /\b(daniel|george|oliver|arthur|alex|david|mark|aaron|male|guy|ryan)\b/i;
+  const femaleRegex = /\b(martha|serena|kate|samantha|victoria|karen|zira|susan|female|aria|jenny)\b/i;
+
+  if (preferFemale) {
+    const fem = pool.find((v) => femaleRegex.test(v.name));
+    if (fem) return fem;
+    return pool[0];
   }
-  return pool[0];
+  const male = pool.find((v) => maleRegex.test(v.name));
+  if (male) return male;
+  return pool.length > 1 ? pool[1] : pool[0];
+}
+
+function formatTextForSpeech(text: string): string {
+  // Turn "R - O - C - K - E - T" or "S-I-L-V-E-R" into comma-paused letters so TTS spells clearly
+  return text.replace(/\b([A-Z](?:\s*-\s*[A-Z]){2,})\b/g, (match) =>
+    match
+      .split('-')
+      .map((ch) => ch.trim())
+      .join(', '),
+  );
 }
 
 export function speakText(
   text: string,
-  options?: { rate?: 'normal' | 'slow'; pitch?: number; muted?: boolean },
+  options?: { rate?: 'normal' | 'slow'; pitch?: number; muted?: boolean; accent?: 'en-GB' | 'en-US' },
 ): boolean {
   if (options?.muted || !isSpeechSupported()) return false;
   window.speechSynthesis.cancel();
 
-  const utter = new SpeechSynthesisUtterance(text);
-  const voice = pickEnglishVoice(true);
+  const accent = options?.accent ?? defaultSpeechAccent;
+  const utter = new SpeechSynthesisUtterance(formatTextForSpeech(text));
+  const voice = pickEnglishVoice(true, accent);
   if (voice) utter.voice = voice;
-  utter.lang = voice?.lang || 'en-GB';
-  utter.rate = options?.rate === 'slow' ? 0.78 : 0.94;
+  utter.lang = voice?.lang || accent;
+  utter.rate = options?.rate === 'slow' ? 0.74 : 0.94;
   utter.pitch = options?.pitch ?? 1.02;
 
   window.speechSynthesis.speak(utter);
@@ -113,6 +141,7 @@ export function speakDialogue(
   options: {
     rate?: 'normal' | 'slow';
     muted?: boolean;
+    accent?: 'en-GB' | 'en-US';
     onLineStart?: (index: number) => void;
     onComplete?: () => void;
   },
@@ -124,6 +153,7 @@ export function speakDialogue(
 
   let cancelled = false;
   window.speechSynthesis.cancel();
+  const accent = options.accent ?? defaultSpeechAccent;
 
   const speakNext = (idx: number) => {
     if (cancelled || idx >= lines.length) {
@@ -134,16 +164,16 @@ export function speakDialogue(
     const line = lines[idx];
     options.onLineStart?.(idx);
 
-    const utter = new SpeechSynthesisUtterance(line.text);
-    const voice = pickEnglishVoice(line.speaker === 'A');
+    const utter = new SpeechSynthesisUtterance(formatTextForSpeech(line.text));
+    const voice = pickEnglishVoice(line.speaker === 'A', accent);
     if (voice) utter.voice = voice;
-    utter.lang = voice?.lang || 'en-GB';
-    utter.rate = options.rate === 'slow' ? 0.78 : 0.93;
-    utter.pitch = line.speaker === 'A' ? 1.08 : 0.9;
+    utter.lang = voice?.lang || accent;
+    utter.rate = options.rate === 'slow' ? 0.74 : 0.93;
+    utter.pitch = line.speaker === 'A' ? 1.08 : 0.88;
 
     utter.onend = () => {
       if (!cancelled) {
-        window.setTimeout(() => speakNext(idx + 1), 260);
+        window.setTimeout(() => speakNext(idx + 1), options.rate === 'slow' ? 420 : 280);
       }
     };
     utter.onerror = () => {
