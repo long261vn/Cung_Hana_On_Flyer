@@ -224,25 +224,25 @@ export default function VocabularySection({
   const flyersCount = ALL_LEVEL_VOCAB_STAGES.filter((s) => (s.level ?? 'flyers') === 'flyers').length;
 
   return (
-    <div className="space-y-3 sm:space-y-5">
-      {/* Compact Header */}
+    <div className="space-y-3.5 sm:space-y-5">
+      {/* Crisp Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
             Từ vựng 3 cấp
           </h1>
-          <p className="text-[11px] sm:text-xs font-semibold text-slate-500">
+          <p className="text-sm font-semibold text-slate-600 mt-0.5">
             {ALL_LEVEL_VOCAB_STAGES.length} chặng · {ALL_LEVEL_VOCAB_WORDS.length} từ
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setBuilderOpen((o) => !o)}
-            className="btn-3d px-3 sm:px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="btn-3d min-h-[44px] px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{builderOpen ? 'Đóng' : 'Ôn nhiều bài'}</span>
           </button>
 
@@ -250,7 +250,7 @@ export default function VocabularySection({
             <button
               type="button"
               onClick={() => setShowMistakesOnly(true)}
-              className="px-2.5 sm:px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
             >
               {mistakeWords.length} từ sai
             </button>
@@ -412,19 +412,19 @@ export default function VocabularySection({
         </section>
       )}
 
-      {/* Compact Single-Row Level Tabs + Quick Review */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      {/* Crisp Single-Row Level Tabs + Quick Review */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div
-          className="grid grid-cols-4 sm:flex items-center gap-1 p-1 bg-amber-100/70 rounded-xl"
+          className="grid grid-cols-4 sm:flex items-center gap-1 p-1 bg-amber-100/80 rounded-xl"
           role="tablist"
           aria-label="Lọc từ vựng theo cấp độ"
         >
           {(
             [
               { id: 'all', mobileLabel: 'Tất cả', desktopLabel: `Tất cả (${ALL_LEVEL_VOCAB_STAGES.length})` },
-              { id: 'starters', mobileLabel: '⭐ Starters', desktopLabel: `⭐ Starters (${startersCount})` },
-              { id: 'movers', mobileLabel: '🚀 Movers', desktopLabel: `🚀 Movers (${moversCount})` },
-              { id: 'flyers', mobileLabel: '🛡️ Flyers', desktopLabel: `🛡️ Flyers (${flyersCount})` },
+              { id: 'starters', mobileLabel: 'Starters', desktopLabel: `⭐ Starters (${startersCount})` },
+              { id: 'movers', mobileLabel: 'Movers', desktopLabel: `🚀 Movers (${moversCount})` },
+              { id: 'flyers', mobileLabel: 'Flyers', desktopLabel: `🛡️ Flyers (${flyersCount})` },
             ] as const
           ).map((tab) => {
             const active = levelFilter === tab.id;
@@ -435,7 +435,7 @@ export default function VocabularySection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setLevelFilter(tab.id)}
-                className={`px-1.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap text-center ${
+                className={`min-h-[42px] px-2 sm:px-3.5 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer whitespace-nowrap text-center ${
                   active
                     ? 'bg-white text-sky-800 shadow-xs'
                     : 'text-slate-700 hover:text-slate-900'
@@ -458,17 +458,17 @@ export default function VocabularySection({
                 : `Ôn tổng hợp cấp độ ${LEVEL_META[levelFilter].shortLabel}`;
             launchCustomQuiz(ids, label);
           }}
-          className="px-3 py-1.5 sm:py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+          className="min-h-[44px] px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
         >
-          <Flame className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
+          <Flame className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
           <span>
             Thi nhanh {levelFilter === 'all' ? '3 cấp' : LEVEL_META[levelFilter].shortLabel}
           </span>
         </button>
       </div>
 
-      {/* Compact 2-Column Stage Grid on Mobile */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+      {/* Full-Width Readable Tap Rows on Mobile, 2-3 Column Cards on Tablet/Desktop */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {visibleStages.map((stage) => {
           const level = stage.level ?? 'flyers';
           const meta = LEVEL_META[level];
@@ -477,6 +477,7 @@ export default function VocabularySection({
           ).length;
           const bestScore = progress.vocabStageScores[stage.id] ?? 0;
           const pct = Math.round((masteredInStage / stage.words.length) * 100);
+          const leadEmoji = stage.words[0]?.emoji ?? meta.emoji;
           const previewEmojis = stage.words.slice(0, 3).map((w) => w.emoji).join(' ');
 
           return (
@@ -486,39 +487,84 @@ export default function VocabularySection({
               onClick={() => setSelectedStageId(stage.id)}
               className={`storybook-card overflow-hidden text-left border-2 border-slate-200/90 ${meta.borderHover} transition-all flex flex-col justify-between cursor-pointer group`}
             >
-              <div className={`px-2.5 sm:px-4 py-1.5 sm:py-2 ${meta.headerBg} border-b border-slate-100 flex items-center justify-between gap-1`}>
-                <span className={`text-[10px] sm:text-xs font-bold truncate ${meta.accentText}`}>
-                  {meta.emoji} Chặng {stage.number}
-                </span>
-                <span className="text-xs sm:text-sm tracking-tight shrink-0" aria-hidden="true">
-                  {previewEmojis}
-                </span>
-              </div>
-
-              <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
-                <div className="space-y-0.5">
-                  <h2 className="font-display text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-sky-700 leading-snug line-clamp-2">
-                    {stage.titleVi}
-                  </h2>
-                  <p className="text-[10px] sm:text-xs font-medium text-slate-500 truncate">
-                    {stage.titleEn}
-                  </p>
+              {/* Mobile Compact Horizontal Row */}
+              <div className="sm:hidden p-3.5 flex items-center gap-3">
+                <div
+                  className={`w-12 h-12 rounded-2xl ${meta.headerBg} border border-slate-200/70 flex items-center justify-center text-2xl shrink-0`}
+                  aria-hidden="true"
+                >
+                  {leadEmoji}
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-500">
-                    <span className="font-mono tabular-nums">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`text-[13px] font-bold ${meta.accentText}`}>
+                      {meta.emoji} {meta.shortLabel} · Chặng {stage.number}
+                    </span>
+                    <span className="text-[13px] font-mono font-bold tabular-nums text-sky-700 shrink-0">
                       {masteredInStage}/{stage.words.length} từ
                     </span>
-                    <span className="font-mono tabular-nums font-bold text-sky-700">
-                      {bestScore > 0 ? `${bestScore}đ` : `${pct}%`}
-                    </span>
                   </div>
-                  <div className="h-1.5 sm:h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <h2 className="font-display text-base font-extrabold text-slate-900 group-hover:text-sky-700 leading-snug">
+                    {stage.titleVi}
+                  </h2>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[13px] font-medium text-slate-500 truncate">
+                      {stage.titleEn}
+                    </p>
+                    {bestScore > 0 && (
+                      <span className="text-[13px] font-mono font-bold text-emerald-700 shrink-0">
+                        {bestScore}đ
+                      </span>
+                    )}
+                  </div>
+                  <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden pt-0">
                     <div
                       className={`h-full ${meta.barBg} rounded-full transition-all`}
                       style={{ width: `${pct}%` }}
                     />
+                  </div>
+                </div>
+
+                <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-sky-600 shrink-0" aria-hidden="true" />
+              </div>
+
+              {/* Tablet/Desktop Card */}
+              <div className="hidden sm:flex sm:flex-col sm:flex-1 sm:justify-between">
+                <div className={`px-4 py-2.5 ${meta.headerBg} border-b border-slate-100 flex items-center justify-between gap-2`}>
+                  <span className={`text-sm font-bold truncate ${meta.accentText}`}>
+                    {meta.emoji} {meta.shortLabel} · Chặng {stage.number}
+                  </span>
+                  <span className="text-base tracking-tight shrink-0" aria-hidden="true">
+                    {previewEmojis}
+                  </span>
+                </div>
+
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-1">
+                    <h2 className="font-display text-base font-extrabold text-slate-900 group-hover:text-sky-700 leading-snug">
+                      {stage.titleVi}
+                    </h2>
+                    <p className="text-sm font-medium text-slate-500 truncate">
+                      {stage.titleEn}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-sm text-slate-600">
+                      <span className="font-mono tabular-nums">
+                        {masteredInStage}/{stage.words.length} từ
+                      </span>
+                      <span className="font-mono tabular-nums font-bold text-sky-700">
+                        {bestScore > 0 ? `${bestScore}đ` : `${pct}%`}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full ${meta.barBg} rounded-full transition-all`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -653,23 +699,22 @@ function MultiStageQuizWorkspace({
   const finalPct = Math.round((correctCount / Math.max(1, items.length)) * 100);
 
   return (
-    <div className="space-y-3 sm:space-y-5">
-      {/* Compact Top Quiz HUD */}
-      <div className="storybook-card p-2.5 sm:p-4 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+    <div className="space-y-4 sm:space-y-5">
+      {/* Top Quiz HUD */}
+      <div className="storybook-card p-3 sm:p-4 flex items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 inline-flex items-center gap-1 cursor-pointer shrink-0"
+            className="min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Kho từ vựng</span>
-            <span className="sm:hidden">Kho từ</span>
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kho từ</span>
           </button>
           <div className="min-w-0">
-            <h1 className="font-display text-sm sm:text-lg font-bold text-slate-900 truncate">{title}</h1>
-            <p className="text-[11px] sm:text-xs text-slate-500">
-              Câu <span className="font-mono font-bold text-slate-700">{Math.min(currentIdx + 1, items.length)}/{items.length}</span>
+            <h1 className="font-display text-base sm:text-lg font-bold text-slate-900 truncate">{title}</h1>
+            <p className="text-sm text-slate-600">
+              Câu <span className="font-mono font-bold text-slate-800">{Math.min(currentIdx + 1, items.length)}/{items.length}</span>
               {streak > 0 && (
                 <>
                   {' · '}Chuỗi <span className="font-mono font-bold text-amber-600">{streak}</span>
@@ -679,13 +724,13 @@ function MultiStageQuizWorkspace({
           </div>
         </div>
 
-        <span className="font-mono text-xs sm:text-sm font-bold text-emerald-700 tabular-nums shrink-0">
-          Đúng {correctCount}/{items.length}
+        <span className="font-mono text-sm sm:text-base font-bold text-emerald-700 tabular-nums shrink-0">
+          {correctCount}/{items.length}
         </span>
       </div>
 
-      {/* Slim Progress Bar */}
-      <div className="h-2 sm:h-2.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
+      {/* Progress Bar */}
+      <div className="h-2.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
         <div
           className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300"
           style={{ width: `${Math.round(((finished ? items.length : currentIdx) / Math.max(1, items.length)) * 100)}%` }}
@@ -694,24 +739,24 @@ function MultiStageQuizWorkspace({
 
       {finished ? (
         <div className="storybook-card p-6 sm:p-8 max-w-xl mx-auto text-center space-y-4">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
-            <Trophy className="w-7 h-7 sm:w-8 sm:h-8" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+            <Trophy className="w-8 h-8" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-xl sm:text-3xl font-bold text-slate-900">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
             {finalPct >= 80 ? 'Tuyệt vời quá bạn ơi!' : 'Hoàn thành xuất sắc lượt ôn tập!'}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600">
+          <p className="text-base text-slate-600">
             Bạn trả lời đúng{' '}
             <strong className="font-mono text-sky-700">
               {correctCount}/{items.length} câu ({finalPct}%)
             </strong>
-            . Các từ nhầm đã được tự động thêm vào mục <strong>Từ sai</strong> để ôn lại!
+            . Các từ nhầm đã được tự động lưu vào mục <strong>Từ sai</strong> để ôn lại!
           </p>
-          <div className="flex flex-wrap justify-center gap-2.5 pt-1">
+          <div className="flex flex-wrap justify-center gap-3 pt-1">
             <button
               type="button"
               onClick={handleRestart}
-              className="btn-3d px-4 sm:px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="btn-3d min-h-[44px] px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-[15px] font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Trộn câu hỏi mới
@@ -719,73 +764,73 @@ function MultiStageQuizWorkspace({
             <button
               type="button"
               onClick={onBack}
-              className="px-4 sm:px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-[15px] font-bold cursor-pointer"
             >
               Về danh sách chặng
             </button>
           </div>
         </div>
       ) : current ? (
-        <div className="storybook-card p-3.5 sm:p-7 max-w-2xl mx-auto space-y-3.5 sm:space-y-5">
-          {/* Compact Question Prompt */}
-          <div className="text-center space-y-2 sm:space-y-3">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide text-sky-700">
+        <div className="storybook-card p-4 sm:p-7 max-w-2xl mx-auto space-y-4 sm:space-y-5">
+          {/* Question Prompt */}
+          <div className="text-center space-y-2.5 sm:space-y-3">
+            <p className="text-sm font-bold text-sky-700">
               {current.kind === 'vi'
-                ? 'Dạng 1 · Chọn từ tiếng Anh đúng nghĩa'
+                ? 'Chọn từ tiếng Anh đúng nghĩa'
                 : current.kind === 'def'
-                  ? 'Dạng 2 · Định nghĩa Anh – Anh (R&W Part 1)'
+                  ? 'Định nghĩa Anh – Anh (R&W Part 1)'
                   : current.kind === 'listen'
-                    ? 'Dạng 3 · Nghe phát âm và chọn từ đúng'
-                    : 'Dạng 4 · Điền từ đúng chính tả vào câu'}
+                    ? 'Nghe phát âm và chọn từ đúng'
+                    : 'Điền từ đúng chính tả vào câu'}
             </p>
 
             {current.kind === 'vi' && (
-              <div className="flex items-center justify-center gap-2.5 sm:flex-col sm:gap-2 py-1">
-                <span className="text-3xl sm:text-5xl leading-none shrink-0" aria-hidden="true">
+              <div className="flex items-center justify-center gap-3 sm:flex-col sm:gap-2 py-1">
+                <span className="text-4xl sm:text-5xl leading-none shrink-0" aria-hidden="true">
                   {current.word.emoji}
                 </span>
-                <h2 className="font-display text-lg sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
                   “{current.word.meaningVi}”
                 </h2>
               </div>
             )}
 
             {current.kind === 'def' && (
-              <div className="p-3 sm:p-4 bg-sky-50/80 rounded-xl sm:rounded-2xl border border-sky-200">
-                <p className="font-display text-sm sm:text-xl font-bold text-slate-900 leading-snug">
+              <div className="p-4 bg-sky-50/80 rounded-2xl border border-sky-200">
+                <p className="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">
                   “{current.word.definitionEn}”
                 </p>
               </div>
             )}
 
             {current.kind === 'listen' && (
-              <div className="py-1.5 sm:py-3 space-y-2">
+              <div className="py-2 sm:py-3 space-y-2.5">
                 <button
                   type="button"
                   onClick={() =>
                     speakText(current.word.word, { rate: progress.speechRate, muted: progress.muted })
                   }
-                  className="btn-3d px-4 sm:px-6 py-2.5 sm:py-3.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold inline-flex items-center gap-2 cursor-pointer"
+                  className="btn-3d min-h-[48px] px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl text-base font-bold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Volume2 className="w-5 h-5" aria-hidden="true" />
                   <span>Bấm nghe phát âm</span>
                 </button>
-                <p className="text-[11px] sm:text-xs text-slate-500">
-                  Phiên âm: <span className="font-mono font-semibold text-slate-700">{current.word.ipa}</span>
+                <p className="text-sm text-slate-600">
+                  Phiên âm: <span className="font-mono font-semibold text-slate-800">{current.word.ipa}</span>
                 </p>
               </div>
             )}
 
             {current.kind === 'context' && (
-              <div className="space-y-2.5 text-left p-3.5 sm:p-5 bg-amber-50/70 rounded-xl sm:rounded-2xl border border-amber-200">
-                <p className="text-sm sm:text-lg font-semibold text-slate-900 leading-snug">
+              <div className="space-y-3 text-left p-4 sm:p-5 bg-amber-50/70 rounded-2xl border border-amber-200">
+                <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
                   {current.word.exampleBlank}
                 </p>
-                <p className="text-[11px] sm:text-xs text-amber-900 font-medium">
+                <p className="text-sm text-amber-950 font-medium">
                   Gợi ý: {current.word.emoji} {current.word.meaningVi} ({current.word.word.length} chữ, bắt đầu bằng{' '}
                   <strong className="font-mono uppercase">“{current.word.word[0]}”</strong>)
                 </p>
-                <div className="flex items-center gap-2 pt-0.5">
+                <div className="flex items-center gap-2 pt-1">
                   <input
                     type="text"
                     value={typedInput}
@@ -798,14 +843,14 @@ function MultiStageQuizWorkspace({
                     }}
                     placeholder="Gõ từ tiếng Anh..."
                     aria-label="Gõ từ tiếng Anh vào ô trống"
-                    className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-sky-500 focus:outline-none"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base font-semibold text-slate-900 focus:border-sky-500 focus:outline-none"
                   />
                   {checkedContext === null && (
                     <button
                       type="button"
                       disabled={typedInput.trim().length === 0}
                       onClick={handleCheckContext}
-                      className="btn-3d px-3.5 sm:px-5 py-2 bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                      className="btn-3d min-h-[44px] px-4 sm:px-5 py-2.5 bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-xl text-sm font-bold cursor-pointer shrink-0"
                     >
                       Kiểm tra
                     </button>
@@ -815,9 +860,9 @@ function MultiStageQuizWorkspace({
             )}
           </div>
 
-          {/* Compact 2x2 4-Choice Options so all 4 fit cleanly on 1 phone screen */}
+          {/* Readable 1-col (mobile) / 2-col (sm+) 4-Choice Options */}
           {current.kind !== 'context' && (
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {current.options.map((opt) => {
                 const isSelected = pickedId === opt.id;
                 const isRight = opt.id === current.word.id;
@@ -838,19 +883,19 @@ function MultiStageQuizWorkspace({
                     type="button"
                     disabled={isAnswered}
                     onClick={() => handlePickOption(opt)}
-                    className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 text-left flex items-center justify-between gap-1.5 transition-all cursor-pointer disabled:cursor-default ${cls}`}
+                    className={`min-h-[54px] px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 transition-all cursor-pointer disabled:cursor-default ${cls}`}
                   >
                     <div className="min-w-0">
-                      <p className="font-display text-sm sm:text-lg font-bold leading-snug break-words">
+                      <p className="font-display text-base sm:text-lg font-bold leading-snug break-words">
                         {opt.word}
                       </p>
-                      <p className="font-mono text-[10px] sm:text-xs text-slate-500 truncate">{opt.ipa}</p>
+                      <p className="font-mono text-sm text-slate-500 truncate">{opt.ipa}</p>
                     </div>
                     {isAnswered && isRight && (
-                      <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
                     )}
                     {isAnswered && isSelected && !isRight && (
-                      <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-rose-600 shrink-0" aria-hidden="true" />
+                      <XCircle className="w-5 h-5 text-rose-600 shrink-0" aria-hidden="true" />
                     )}
                   </button>
                 );
@@ -858,27 +903,27 @@ function MultiStageQuizWorkspace({
             </div>
           )}
 
-          {/* Compact Answer Feedback & Next */}
+          {/* Answer Feedback & Next */}
           {isAnswered && (
             <div
-              className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border flex items-center justify-between gap-2.5 ${
+              className={`p-3.5 sm:p-4 rounded-2xl border flex items-center justify-between gap-3 ${
                 isCurrentCorrect
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
                   : 'bg-rose-50 border-rose-200 text-rose-950'
               }`}
             >
               <div className="min-w-0 space-y-0.5">
-                <p className="text-xs sm:text-sm font-bold leading-snug">
+                <p className="text-[15px] font-bold leading-snug">
                   {isCurrentCorrect ? 'Chính xác!' : `Đáp án đúng: ${current.word.word}`}
                 </p>
-                <p className="text-[11px] sm:text-xs opacity-90 truncate">
+                <p className="text-sm opacity-90">
                   {current.word.emoji} <strong>{current.word.word}</strong> = {current.word.meaningVi}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleNext}
-                className="btn-3d px-3.5 sm:px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold cursor-pointer shrink-0 whitespace-nowrap"
+                className="btn-3d min-h-[44px] px-4 sm:px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-bold cursor-pointer shrink-0 whitespace-nowrap"
               >
                 {currentIdx + 1 >= items.length ? 'Tổng kết' : 'Tiếp →'}
               </button>
@@ -941,22 +986,22 @@ function StageWorkspace({
   }
 
   return (
-    <div className="space-y-3.5 sm:space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-sky-700 cursor-pointer self-start"
+          className="inline-flex items-center gap-1.5 text-[15px] font-bold text-slate-700 hover:text-sky-700 cursor-pointer self-start py-1"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Quay lại danh sách chặng</span>
         </button>
 
-        {/* Compact Interactive Mode Tabs */}
+        {/* Interactive Mode Tabs */}
         <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl">
           {(
             [
-              { id: 'flashcards', label: 'Flashcard' },
+              { id: 'flashcards', label: 'Thẻ từ' },
               { id: 'tier1-vi', label: 'Cấp 1' },
               { id: 'tier2-def', label: 'Cấp 2' },
               { id: 'tier3-context', label: 'Cấp 3' },
@@ -966,7 +1011,7 @@ function StageWorkspace({
               key={tab.id}
               type="button"
               onClick={() => setMode(tab.id)}
-              className={`px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
+              className={`min-h-[40px] px-2 sm:px-3.5 py-2 text-sm font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
                 mode === tab.id
                   ? 'bg-white text-sky-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -978,25 +1023,25 @@ function StageWorkspace({
         </div>
       </div>
 
-      <div className={`storybook-card p-3.5 sm:p-5 ${levelMeta.headerBg}`}>
-        <p className={`text-[11px] sm:text-xs font-bold ${levelMeta.accentText}`}>
+      <div className={`storybook-card p-4 sm:p-5 ${levelMeta.headerBg}`}>
+        <p className={`text-sm font-bold ${levelMeta.accentText}`}>
           {levelMeta.emoji} {levelMeta.fullLabel}
         </p>
-        <h1 className="font-display text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 sm:mt-1 leading-snug">
+        <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1 leading-snug">
           {stage.number > 0 ? `Chặng ${stage.number}: ` : ''}
-          {stage.titleEn} — {stage.titleVi}
+          {stage.titleVi}
         </h1>
-        <p className="hidden sm:block text-sm text-slate-600 mt-1">{stage.subtitle}</p>
+        <p className="text-sm font-medium text-slate-600 mt-0.5">{stage.titleEn}</p>
       </div>
 
       {/* Special 12 Official Flyers Names Strip for Flyers Stage 1 */}
       {stage.flyersNames && mode === 'flashcards' && (
-        <section className="storybook-card p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-bold text-slate-900">
-              12 tên riêng quen thuộc trong đề nghe Cambridge A2 Flyers
+        <section className="storybook-card p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
+              12 tên riêng hay gặp trong đề Nghe Flyers
             </h2>
-            <span className="text-xs text-slate-500">Chạm vào từng tên để nghe phát âm</span>
+            <span className="text-sm text-slate-600">Chạm vào tên để nghe</span>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
             {stage.flyersNames.map((name) => (
@@ -1004,9 +1049,9 @@ function StageWorkspace({
                 key={name}
                 type="button"
                 onClick={() => speakWord(name)}
-                className="px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-lg text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="min-h-[42px] px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-xl text-[15px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Volume2 className="w-3.5 h-3.5 text-sky-600 shrink-0" aria-hidden="true" />
+                <Volume2 className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
                 <span>{name}</span>
               </button>
             ))}
@@ -1015,13 +1060,13 @@ function StageWorkspace({
       )}
 
       {mode === 'flashcards' && currentWord && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
           {/* Interactive Flashcard */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="storybook-card p-6 sm:p-8 min-h-[320px] flex flex-col justify-between gap-6">
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-mono tabular-nums">
-                  Thẻ {cardIndex + 1} / {stage.words.length} · ({currentWord.partOfSpeech})
+            <div className="storybook-card p-5 sm:p-8 min-h-[320px] flex flex-col justify-between gap-5">
+              <div className="flex items-center justify-between text-sm text-slate-600">
+                <span className="font-mono font-semibold tabular-nums">
+                  Thẻ {cardIndex + 1}/{stage.words.length} · ({currentWord.partOfSpeech})
                 </span>
                 <button
                   type="button"
@@ -1031,27 +1076,27 @@ function StageWorkspace({
                   }}
                   className="text-sky-700 font-bold hover:underline cursor-pointer"
                 >
-                  {flipped ? 'Xem mặt tiếng Anh' : 'Lật xem nghĩa & ví dụ'}
+                  {flipped ? 'Mặt tiếng Anh' : 'Lật xem nghĩa'}
                 </button>
               </div>
 
               {!flipped ? (
-                <div className="text-center space-y-4 py-4">
-                  <div className="text-5xl" aria-hidden="true">
+                <div className="text-center space-y-4 py-3">
+                  <div className="text-6xl" aria-hidden="true">
                     {currentWord.emoji}
                   </div>
                   <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900">
                     {currentWord.word}
                   </h2>
-                  <p className="font-mono text-sm text-slate-500">{currentWord.ipa}</p>
+                  <p className="font-mono text-base text-slate-600">{currentWord.ipa}</p>
                   <div className="flex items-center justify-center gap-3 pt-2">
                     <button
                       type="button"
                       onClick={() => speakWord(currentWord.word)}
-                      className="btn-3d px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                      className="btn-3d min-h-[46px] px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-[15px] font-bold inline-flex items-center gap-2 cursor-pointer"
                     >
-                      <Volume2 className="w-4 h-4" aria-hidden="true" />
-                      <span>Nghe phát âm</span>
+                      <Volume2 className="w-5 h-5" aria-hidden="true" />
+                      <span>Nghe đọc</span>
                     </button>
                     <button
                       type="button"
@@ -1059,7 +1104,7 @@ function StageWorkspace({
                         playSfx('flip', progress.muted);
                         setFlipped(true);
                       }}
-                      className="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-xl text-sm font-bold cursor-pointer"
+                      className="min-h-[46px] px-5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 rounded-xl text-[15px] font-bold cursor-pointer"
                     >
                       Lật thẻ
                     </button>
@@ -1075,46 +1120,46 @@ function StageWorkspace({
                       type="button"
                       aria-label={`Nghe phát âm ${currentWord.word}`}
                       onClick={() => speakWord(currentWord.word)}
-                      className="p-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 cursor-pointer"
+                      className="min-h-[42px] min-w-[42px] p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center cursor-pointer"
                     >
-                      <Volume2 className="w-4 h-4" aria-hidden="true" />
+                      <Volume2 className="w-5 h-5" aria-hidden="true" />
                     </button>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl space-y-1">
-                    <p className="text-xs font-semibold text-slate-500">
+                    <p className="text-sm font-semibold text-slate-500">
                       Định nghĩa Anh–Anh (chuẩn R&W Part 1)
                     </p>
-                    <p className="text-sm text-slate-800 leading-relaxed">
+                    <p className="text-base text-slate-900 leading-relaxed">
                       {currentWord.definitionEn}
                     </p>
                   </div>
 
-                  <div className="p-4 bg-amber-50/70 rounded-xl space-y-1">
+                  <div className="p-4 bg-amber-50/70 rounded-xl space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-amber-800">Câu ví dụ</p>
+                      <p className="text-sm font-semibold text-amber-900">Câu ví dụ</p>
                       <button
                         type="button"
                         onClick={() => speakWord(currentWord.exampleEn)}
-                        className="text-xs font-semibold text-amber-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        className="text-sm font-bold text-amber-900 hover:underline inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Volume2 className="w-4 h-4" aria-hidden="true" />
                         Nghe câu
                       </button>
                     </div>
-                    <p className="text-sm text-slate-800">{currentWord.exampleEn}</p>
+                    <p className="text-base text-slate-900 leading-relaxed">{currentWord.exampleEn}</p>
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => {
                     setFlipped(false);
                     setCardIndex((i) => (i > 0 ? i - 1 : stage.words.length - 1));
                   }}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-bold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   <span>Trước</span>
@@ -1126,14 +1171,14 @@ function StageWorkspace({
                     playSfx(isMastered ? 'click' : 'correct', progress.muted);
                     onToggleMastered(currentWord.id);
                   }}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                     isMastered
                       ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                      : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'
+                      : 'bg-slate-100 text-slate-800 hover:bg-emerald-50 hover:text-emerald-700'
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                  <span>{isMastered ? 'Đã thuộc từ này' : 'Đánh dấu đã thuộc'}</span>
+                  <span>{isMastered ? 'Đã thuộc' : 'Đánh dấu thuộc'}</span>
                 </button>
 
                 <button
@@ -1142,7 +1187,7 @@ function StageWorkspace({
                     setFlipped(false);
                     setCardIndex((i) => (i + 1) % stage.words.length);
                   }}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-bold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span>Tiếp</span>
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -1152,9 +1197,9 @@ function StageWorkspace({
           </div>
 
           {/* Quick Word List */}
-          <div className="lg:col-span-5 storybook-card p-5 space-y-3">
-            <h3 className="font-display text-base font-bold text-slate-900">
-              Danh sách từ trong chặng ({stage.words.length} từ)
+          <div className="lg:col-span-5 storybook-card p-4 sm:p-5 space-y-3">
+            <h3 className="font-display text-lg font-bold text-slate-900">
+              Danh sách từ ({stage.words.length} từ)
             </h3>
             <div className="divide-y divide-slate-100 max-h-[380px] overflow-y-auto pr-1">
               {stage.words.map((w, idx) => {
@@ -1168,18 +1213,18 @@ function StageWorkspace({
                       setFlipped(false);
                       speakWord(w.word);
                     }}
-                    className={`w-full py-2.5 px-2.5 rounded-lg text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    className={`w-full min-h-[52px] py-2.5 px-3 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       idx === cardIndex ? 'bg-sky-50' : 'hover:bg-slate-50'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-900 truncate">
-                        {w.emoji} {w.word} <span className="font-normal text-slate-500">· {w.meaningVi}</span>
+                      <p className="text-[15px] font-bold text-slate-900 truncate">
+                        {w.emoji} {w.word} <span className="font-medium text-slate-600">· {w.meaningVi}</span>
                       </p>
-                      <p className="font-mono text-[11px] text-slate-400">{w.ipa}</p>
+                      <p className="font-mono text-[13px] text-slate-500">{w.ipa}</p>
                     </div>
                     {done && (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-label="Đã thuộc" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-label="Đã thuộc" />
                     )}
                   </button>
                 );
@@ -1305,8 +1350,8 @@ function VocabChoicePractice({
         {questions.map((q, idx) => {
           const picked = answers[q.target.id];
           return (
-            <div key={q.target.id} className="storybook-card p-5 space-y-3">
-              <p className="text-sm font-semibold text-slate-900">
+            <div key={q.target.id} className="storybook-card p-4 sm:p-5 space-y-3">
+              <p className="text-base font-bold text-slate-900 leading-snug">
                 Câu {idx + 1}:{' '}
                 {mode === 'vi' ? (
                   <span className="text-sky-800">“{q.target.meaningVi}”</span>
@@ -1315,19 +1360,19 @@ function VocabChoicePractice({
                 )}
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                 {q.options.map((opt) => {
                   const isSelected = picked === opt.id;
                   const isCorrectOpt = opt.id === q.target.id;
                   let style = 'bg-white border-slate-200 text-slate-800 hover:border-sky-300';
                   if (submitted) {
                     if (isCorrectOpt) {
-                      style = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                      style = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
                     } else if (isSelected && !isCorrectOpt) {
                       style = 'bg-rose-50 border-rose-400 text-rose-900';
                     }
                   } else if (isSelected) {
-                    style = 'bg-sky-50 border-sky-600 text-sky-900 font-semibold';
+                    style = 'bg-sky-50 border-sky-600 text-sky-900 font-bold';
                   }
 
                   return (
@@ -1339,14 +1384,14 @@ function VocabChoicePractice({
                         playSfx('click', muted);
                         setAnswers((prev) => ({ ...prev, [q.target.id]: opt.id }));
                       }}
-                      className={`px-3 py-2.5 rounded-xl border text-sm transition-colors text-left flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default ${style}`}
+                      className={`min-h-[46px] px-3.5 py-2.5 rounded-xl border text-[15px] font-semibold transition-colors text-left flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default ${style}`}
                     >
                       <span>{opt.word}</span>
                       {submitted && isCorrectOpt && (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
                       )}
                       {submitted && isSelected && !isCorrectOpt && (
-                        <XCircle className="w-4 h-4 text-rose-600 shrink-0" aria-hidden="true" />
+                        <XCircle className="w-5 h-5 text-rose-600 shrink-0" aria-hidden="true" />
                       )}
                     </button>
                   );
@@ -1432,9 +1477,9 @@ function VocabContextPractice({
           const ok = isAnswerCorrect(val, [w.word]);
           const [before, after] = w.exampleBlank.split('___');
           return (
-            <div key={w.id} className="storybook-card p-5 space-y-2">
-              <div className="text-sm text-slate-800 leading-relaxed flex flex-wrap items-center gap-1.5">
-                <span className="font-semibold text-slate-500">{idx + 1}.</span>
+            <div key={w.id} className="storybook-card p-4 sm:p-5 space-y-2">
+              <div className="text-base text-slate-900 leading-relaxed flex flex-wrap items-center gap-1.5">
+                <span className="font-bold text-slate-500">{idx + 1}.</span>
                 <span>{before}</span>
                 <input
                   type="text"
@@ -1443,7 +1488,7 @@ function VocabContextPractice({
                   onChange={(e) => setInputs((prev) => ({ ...prev, [w.id]: e.target.value }))}
                   placeholder="Gõ từ..."
                   aria-label={`Điền từ cho câu ${idx + 1}`}
-                  className={`px-3 py-1.5 w-36 rounded-lg border text-sm font-semibold focus:outline-none ${
+                  className={`px-3 py-2 w-40 rounded-lg border text-base font-semibold focus:outline-none ${
                     submitted
                       ? ok
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
@@ -1453,9 +1498,9 @@ function VocabContextPractice({
                 />
                 <span>{after}</span>
               </div>
-              <p className="text-xs text-slate-500">Gợi ý nghĩa: {w.meaningVi}</p>
+              <p className="text-sm text-slate-600">Gợi ý nghĩa: {w.meaningVi}</p>
               {submitted && !ok && (
-                <p className="text-xs font-semibold text-emerald-700">
+                <p className="text-sm font-semibold text-emerald-700">
                   Đáp án đúng: {w.word}
                 </p>
               )}

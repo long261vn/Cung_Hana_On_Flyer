@@ -634,7 +634,7 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
           {/* Mobile Compact Horizontal Flight Track (<= 72px tall so entire game fits in 1 screen!) */}
           <div className="lg:hidden rounded-2xl border-2 border-indigo-200 bg-gradient-to-r from-indigo-950 via-indigo-900 to-sky-800 px-3.5 py-2.5 text-white space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-bold text-sky-200">
+            <div className="flex items-center justify-between text-xs font-bold text-sky-200">
               <span>Đường bay tới Hành tinh Khiên Vàng 🪐</span>
               <span className="font-mono tabular-nums text-amber-300">
                 {altitude}/{TOTAL_PLANETS} ({rocketPct}%)
@@ -732,8 +732,8 @@ export function VocabRocketRaceGame({ progress, onFinish, onBack }: MiniGameProp
                     onClick={() => handleChoose(ch)}
                     className={`p-3 sm:p-4 rounded-xl border-2 text-left transition-colors cursor-pointer ${cls}`}
                   >
-                    <p className="font-display text-sm sm:text-lg font-bold leading-snug break-words">{ch.word}</p>
-                    <p className="text-[11px] sm:text-xs font-mono text-slate-500 truncate">{ch.ipa}</p>
+                    <p className="font-display text-base sm:text-lg font-bold leading-snug break-words">{ch.word}</p>
+                    <p className="text-xs font-mono text-slate-500 truncate">{ch.ipa}</p>
                   </button>
                 );
               })}

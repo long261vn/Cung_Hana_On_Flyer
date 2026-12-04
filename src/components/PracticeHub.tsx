@@ -64,22 +64,22 @@ export default function PracticeHub({
   ];
 
   return (
-    <div className="space-y-3.5 sm:space-y-5">
-      {/* Compact Header & Horizontal 3-Column Skill Switcher */}
-      <div className="space-y-2.5 sm:space-y-3">
+    <div className="space-y-4 sm:space-y-5">
+      {/* Crisp Header & Horizontal 3-Column Skill Switcher */}
+      <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
             Luyện thi 4 kỹ năng
           </h1>
-          <span className="text-[11px] sm:text-xs font-bold text-sky-700">
-            16 Part · A2 Flyers
+          <span className="text-sm font-bold text-sky-700 shrink-0">
+            16 Part
           </span>
         </div>
 
         <div
           role="tablist"
           aria-label="Chọn kỹ năng luyện thi"
-          className="grid grid-cols-3 gap-1 sm:gap-2 p-1 bg-slate-100 rounded-xl sm:rounded-2xl w-full"
+          className="grid grid-cols-3 gap-1.5 sm:gap-2 p-1 bg-slate-100 rounded-2xl w-full"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -91,19 +91,19 @@ export default function PracticeHub({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveSkill(tab.id)}
-                className={`px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-center sm:text-left transition-colors cursor-pointer flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 ${
+                className={`min-h-[54px] px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl text-center sm:text-left transition-colors cursor-pointer flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 ${
                   isSelected
                     ? 'bg-white text-sky-800 shadow-xs font-bold'
                     : 'text-slate-600 hover:text-slate-900 font-semibold'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <div className="min-w-0 leading-tight">
-                  <p className="text-[11px] sm:text-sm whitespace-nowrap">
+                  <p className="text-sm whitespace-nowrap">
                     <span className="sm:hidden">{tab.mobileLabel}</span>
                     <span className="hidden sm:inline">{tab.label}</span>
                   </p>
-                  <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono tabular-nums">
+                  <p className="text-[13px] text-slate-500 font-mono tabular-nums">
                     {tab.meta} phần
                   </p>
                 </div>

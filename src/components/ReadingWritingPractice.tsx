@@ -28,13 +28,13 @@ export default function ReadingWritingPractice({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-fit">
+      <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1 sm:gap-1.5 p-1 bg-slate-100 rounded-xl w-full sm:w-fit">
         {([1, 2, 3, 4, 5, 6, 7] as const).map((p) => (
           <button
             key={p}
             type="button"
             onClick={() => setPart(p)}
-            className={`px-3 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 py-2.5 sm:py-2 text-[13px] sm:text-xs font-bold sm:font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
               part === p ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -730,7 +730,7 @@ function RwPart7StoryStudio({
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-600">
                 Gợi ý từ vựng: {pic.vocabHints.join(' · ')}
               </p>
             </figcaption>

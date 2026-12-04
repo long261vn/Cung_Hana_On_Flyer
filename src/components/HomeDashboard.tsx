@@ -210,42 +210,42 @@ export default function HomeDashboard({
   };
 
   return (
-    <div className="space-y-3.5 sm:space-y-6">
-      {/* Compact, Cheerful Storybook Welcome Strip */}
-      <section className="storybook-card p-3 sm:p-5 border-2 border-amber-200/80 bg-gradient-to-r from-sky-50/90 via-[#FFFDF7] to-amber-50/90 space-y-2.5 sm:space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+    <div className="space-y-4 sm:space-y-6">
+      {/* Cheerful Storybook Welcome Strip */}
+      <section className="storybook-card p-3.5 sm:p-5 border-2 border-amber-200/80 bg-gradient-to-r from-sky-50/90 via-[#FFFDF7] to-amber-50/90 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             {!heroImgFailed ? (
               <img
                 src={hanaMascotImg}
                 alt="Bạn đồng hành Hana đeo ba lô vàng"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
-                className="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl object-cover border-2 border-amber-300 shadow-xs shrink-0"
+                className="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-amber-300 shadow-xs shrink-0"
               />
             ) : (
-              <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-sky-100 border-2 border-amber-300 flex items-center justify-center text-xl sm:text-2xl shrink-0">
+              <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-sky-100 border-2 border-amber-300 flex items-center justify-center text-2xl shrink-0">
                 <span aria-hidden="true">🌟</span>
               </div>
             )}
 
-            <div className="min-w-0 flex-1 space-y-1">
-              <h1 className="font-display text-base sm:text-2xl font-extrabold text-slate-900 leading-tight">
-                Chào bạn! Cùng chinh phục 15 Khiên nhé!
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <h1 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                Chào bạn! Cùng chinh phục 15 Khiên!
               </h1>
 
-              {/* Sleek Inline Explorer Rank Bar */}
+              {/* Explorer Rank Bar */}
               <div className="flex items-center gap-2 max-w-md">
-                <span className="text-[11px] sm:text-xs font-bold text-slate-800 whitespace-nowrap">
+                <span className="text-sm font-bold text-slate-800 whitespace-nowrap">
                   <span aria-hidden="true">{rankInfo.badgeEmoji}</span> {rankInfo.titleVi}
                 </span>
-                <div className="h-1.5 sm:h-2 flex-1 bg-amber-100 rounded-full overflow-hidden min-w-[48px]">
+                <div className="h-2 flex-1 bg-amber-100 rounded-full overflow-hidden min-w-[40px]">
                   <div
                     className="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-sky-500 rounded-full transition-all duration-500"
                     style={{ width: `${Math.max(8, rankInfo.progressPercent)}%` }}
                   />
                 </div>
-                <span className="text-[11px] sm:text-xs font-bold text-amber-800 font-mono tabular-nums whitespace-nowrap">
+                <span className="text-sm font-bold text-amber-800 font-mono tabular-nums whitespace-nowrap">
                   {rankInfo.nextStars !== null ? `${progress.stars}/${rankInfo.nextStars}` : progress.stars} ⭐
                 </span>
               </div>
@@ -253,85 +253,86 @@ export default function HomeDashboard({
           </div>
 
           {/* Primary Playful Actions */}
-          <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('vocabulary')}
-              className="btn-3d px-3.5 sm:px-4 py-2 sm:py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="btn-3d min-h-[44px] px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-[15px] font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>Học ngay</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('games')}
-              className="btn-3d px-3.5 sm:px-4 py-2 sm:py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="btn-3d min-h-[44px] px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-[15px] font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Gamepad2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+              <Gamepad2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Chơi game</span>
             </button>
           </div>
         </div>
 
-        {/* Sleek Single-Row 4-Stat Strip */}
+        {/* Readable 2x2 (Mobile) / 4-Col (Desktop) Stat Strip */}
         <div
           aria-label="Thành tích hiện tại"
-          className="grid grid-cols-4 gap-1.5 sm:gap-2.5 pt-2 border-t border-amber-200/60"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-amber-200/60"
         >
-          <div className="px-2 py-1 sm:px-3 sm:py-2 rounded-xl bg-white/90 border border-amber-200/70 flex items-center justify-center sm:justify-between gap-1">
-            <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" aria-hidden="true" />
-            <div className="text-center sm:text-right leading-tight">
-              <p className="font-mono text-[11px] sm:text-sm font-extrabold text-slate-900 tabular-nums">
-                {latestMock ? `${latestMock.totalShields}/15` : '0/15'}
-              </p>
-              <p className="text-[10px] font-semibold text-slate-500 hidden sm:block">Khiên thi</p>
-            </div>
+          <div className="px-3 py-2 rounded-xl bg-white/95 border border-amber-200/80 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
+              <Shield className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
+              <span>Khiên</span>
+            </span>
+            <span className="font-mono text-sm font-extrabold text-slate-900 tabular-nums">
+              {latestMock ? `${latestMock.totalShields}/15` : '0/15'}
+            </span>
           </div>
 
-          <div className="px-2 py-1 sm:px-3 sm:py-2 rounded-xl bg-white/90 border border-sky-200/70 flex items-center justify-center sm:justify-between gap-1">
-            <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500 shrink-0" aria-hidden="true" />
-            <div className="text-center sm:text-right leading-tight">
-              <p className="font-mono text-[11px] sm:text-sm font-extrabold text-slate-900 tabular-nums">
-                {masteredCount}/{ALL_LEVEL_VOCAB_WORDS.length}
-              </p>
-              <p className="text-[10px] font-semibold text-slate-500 hidden sm:block">Từ đã thuộc</p>
-            </div>
+          <div className="px-3 py-2 rounded-xl bg-white/95 border border-sky-200/80 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
+              <BookOpen className="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true" />
+              <span>Đã thuộc</span>
+            </span>
+            <span className="font-mono text-sm font-extrabold text-slate-900 tabular-nums">
+              {masteredCount}/{ALL_LEVEL_VOCAB_WORDS.length}
+            </span>
           </div>
 
-          <div className="px-2 py-1 sm:px-3 sm:py-2 rounded-xl bg-white/90 border border-orange-200/70 flex items-center justify-center sm:justify-between gap-1">
-            <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 shrink-0" aria-hidden="true" />
-            <div className="text-center sm:text-right leading-tight">
-              <p className="font-mono text-[11px] sm:text-sm font-extrabold text-slate-900 tabular-nums whitespace-nowrap">
-                {progress.streakDays} ngày
-              </p>
-              <p className="text-[10px] font-semibold text-slate-500 hidden sm:block">Chuỗi học</p>
-            </div>
+          <div className="px-3 py-2 rounded-xl bg-white/95 border border-orange-200/80 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
+              <Flame className="w-4 h-4 text-orange-500 shrink-0" aria-hidden="true" />
+              <span>Chuỗi</span>
+            </span>
+            <span className="font-mono text-sm font-extrabold text-slate-900 tabular-nums whitespace-nowrap">
+              {progress.streakDays} ngày
+            </span>
           </div>
 
-          <div className="px-2 py-1 sm:px-3 sm:py-2 rounded-xl bg-white/90 border border-violet-200/70 flex items-center justify-center sm:justify-between gap-1">
-            <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 fill-amber-400 shrink-0" aria-hidden="true" />
-            <div className="text-center sm:text-right leading-tight">
-              <p className="font-mono text-[11px] sm:text-sm font-extrabold text-slate-900 tabular-nums">
-                {progress.stars}
-              </p>
-              <p className="text-[10px] font-semibold text-slate-500 hidden sm:block">Ngôi sao</p>
-            </div>
+          <div className="px-3 py-2 rounded-xl bg-white/95 border border-violet-200/80 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
+              <Star className="w-4 h-4 text-amber-500 fill-amber-400 shrink-0" aria-hidden="true" />
+              <span>Sao</span>
+            </span>
+            <span className="font-mono text-sm font-extrabold text-slate-900 tabular-nums">
+              {progress.stars}
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Main Attraction: 6 Visual Storybook Learning Lands (Compact thumbnails on mobile!) */}
-      <section aria-label="6 vùng đất ôn luyện" className="space-y-2.5 sm:space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-base sm:text-2xl font-extrabold text-slate-900">
+      {/* Main Attraction: 6 Visual Storybook Learning Lands (Compact thumbnails + Large legible titles) */}
+      <section aria-label="6 vùng đất ôn luyện" className="space-y-3">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900 whitespace-nowrap">
             6 Vùng Đất Ôn Luyện
           </h2>
-          <span className="text-[11px] sm:text-xs font-bold text-sky-700">
-            Starters · Movers · Flyers
+          <span className="text-[13px] sm:text-sm font-bold text-sky-700 shrink-0 whitespace-nowrap">
+            <span className="sm:hidden">3 cấp độ</span>
+            <span className="hidden sm:inline">Starters · Movers · Flyers</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
           {lands.map((land) => {
             const imgFailed = Boolean(failedLandIds[land.id]);
             return (
@@ -359,21 +360,21 @@ export default function HomeDashboard({
                   )}
                 </div>
 
-                <div className="px-2.5 py-2 sm:p-4 flex items-center justify-between gap-1.5 sm:gap-2">
+                <div className="px-3 py-2.5 sm:p-4 flex items-center justify-between gap-1.5 sm:gap-2">
                   <div className="min-w-0">
-                    <h3 className={`font-display text-xs sm:text-lg font-extrabold leading-tight truncate ${land.titleColor}`}>
+                    <h3 className={`font-display text-base sm:text-lg font-extrabold leading-tight truncate ${land.titleColor}`}>
                       {land.title}
                     </h3>
-                    <p className="text-[10px] sm:text-xs font-semibold text-slate-500 mt-0.5 truncate">
+                    <p className="text-[13px] sm:text-sm font-semibold text-slate-600 mt-0.5 truncate">
                       <span className="sm:hidden">{land.mobileSubtitle}</span>
                       <span className="hidden sm:inline">{land.subtitle}</span>
                     </p>
                   </div>
                   <span
-                    className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${land.arrowBg}`}
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${land.arrowBg}`}
                     aria-hidden="true"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
               </button>
@@ -382,44 +383,44 @@ export default function HomeDashboard({
         </div>
       </section>
 
-      {/* Compact Daily Quests Strip */}
+      {/* Readable Daily Quests Strip */}
       <section
         aria-label="Nhiệm vụ hôm nay"
-        className="storybook-card p-3 sm:p-4 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/60 border-2 border-amber-200/70 space-y-2.5"
+        className="storybook-card p-3.5 sm:p-4 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/60 border-2 border-amber-200/70 space-y-2.5"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+          <h2 className="font-display text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
             <span aria-hidden="true">🎯</span>
             <span>Nhiệm vụ hôm nay</span>
           </h2>
-          <span className="text-xs font-bold text-emerald-700 font-mono tabular-nums">
+          <span className="text-sm font-bold text-emerald-700 font-mono tabular-nums">
             {completedQuestsCount}/3
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
           {dailyQuests.map((q) => (
             <button
               key={q.id}
               type="button"
               onClick={q.action}
-              className={`p-2.5 sm:p-3 rounded-xl border-2 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 transition-all cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border-2 text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${
                 q.done
                   ? 'bg-emerald-50/90 border-emerald-300'
                   : 'bg-white border-slate-200 hover:border-sky-300 hover:bg-sky-50/40'
               }`}
             >
-              <div className="flex items-center gap-1.5 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 {q.done ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Circle className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+                  <Circle className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
                 )}
-                <span className="text-[11px] sm:text-xs font-bold text-slate-900 leading-tight whitespace-nowrap">
+                <span className="text-[15px] font-bold text-slate-900 leading-snug">
                   {q.title}
                 </span>
               </div>
-              <span className="text-[11px] font-mono font-bold text-slate-500 shrink-0">
+              <span className="text-sm font-mono font-bold text-slate-600 shrink-0">
                 {q.progressText}
               </span>
             </button>
@@ -427,14 +428,14 @@ export default function HomeDashboard({
         </div>
       </section>
 
-      {/* Sleek Footer Quick Links & Collapsible Settings */}
-      <section className="storybook-card p-3 sm:p-4 space-y-3">
+      {/* Footer Quick Links & Collapsible Settings */}
+      <section className="storybook-card p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onOpenInfoTab('guide')}
-              className="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Info className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
               <span>Cách thi Flyers</span>
@@ -442,10 +443,10 @@ export default function HomeDashboard({
             <button
               type="button"
               onClick={() => onOpenInfoTab('pdf')}
-              className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <FolderOpen className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
-              <span>Thư mục PDF Drive</span>
+              <span>Thư mục PDF</span>
             </button>
           </div>
 
@@ -453,14 +454,14 @@ export default function HomeDashboard({
             type="button"
             onClick={() => setShowSettings((prev) => !prev)}
             aria-expanded={showSettings}
-            className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Settings2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <Settings2 className="w-4 h-4" aria-hidden="true" />
             <span>Âm thanh & Sao lưu</span>
             {showSettings ? (
-              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChevronUp className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -471,16 +472,16 @@ export default function HomeDashboard({
               <button
                 type="button"
                 onClick={() => onUpdateSettings({ muted: !progress.muted })}
-                className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 {progress.muted ? (
                   <>
-                    <VolumeX className="w-3.5 h-3.5 text-rose-600" aria-hidden="true" />
+                    <VolumeX className="w-4 h-4 text-rose-600" aria-hidden="true" />
                     <span>Đang tắt tiếng</span>
                   </>
                 ) : (
                   <>
-                    <Volume2 className="w-3.5 h-3.5 text-sky-600" aria-hidden="true" />
+                    <Volume2 className="w-4 h-4 text-sky-600" aria-hidden="true" />
                     <span>Âm thanh: Bật</span>
                   </>
                 )}
@@ -493,7 +494,7 @@ export default function HomeDashboard({
                     speechRate: progress.speechRate === 'normal' ? 'slow' : 'normal',
                   })
                 }
-                className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
+                className="min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
               >
                 Tốc độ đọc: {progress.speechRate === 'slow' ? 'Chậm (0.8×)' : 'Bình thường'}
               </button>
@@ -501,18 +502,18 @@ export default function HomeDashboard({
               <button
                 type="button"
                 onClick={handleExport}
-                className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Xuất sao lưu</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3.5 py-2 text-sm font-bold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                <Upload className="w-4 h-4" aria-hidden="true" />
                 <span>Nhập sao lưu</span>
               </button>
               <input
@@ -526,7 +527,7 @@ export default function HomeDashboard({
             </div>
 
             {backupMessage && (
-              <p className="text-xs font-semibold text-emerald-700">{backupMessage}</p>
+              <p className="text-sm font-semibold text-emerald-700">{backupMessage}</p>
             )}
           </div>
         )}

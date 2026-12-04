@@ -48,7 +48,7 @@ export default function LayoutShell({ activeSection, onNavigate, children }: Lay
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-sky-700 transition-colors cursor-pointer flex items-center gap-2"
+            className="font-display text-[17px] sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-sky-700 transition-colors cursor-pointer flex items-center gap-2"
           >
             <span
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-sm ring-1 ring-sky-200/80 shrink-0"
@@ -111,21 +111,22 @@ export default function LayoutShell({ activeSection, onNavigate, children }: Lay
             <button
               type="button"
               onClick={() => onNavigate('mock-test')}
-              className={`btn-3d px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold rounded-xl whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
+              className={`btn-3d px-3 sm:px-4 py-2 text-sm font-bold rounded-xl whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
                 activeSection === 'mock-test'
                   ? 'bg-amber-500 text-white'
                   : 'bg-sky-600 text-white hover:bg-sky-700'
               }`}
             >
-              <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
-              <span>Thi thử 15 Khiên</span>
+              <Shield className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="sm:hidden">Thi thử</span>
+              <span className="hidden sm:inline">Thi thử 15 Khiên</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-8 pb-20 md:pb-12">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-8 pb-24 md:pb-12">
         {children}
       </main>
 
@@ -137,10 +138,10 @@ export default function LayoutShell({ activeSection, onNavigate, children }: Lay
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation Bar (<= 15% sticky height, >= 48px touch targets) */}
+      {/* Mobile Bottom Navigation Bar (<= 15% sticky height, >= 52px touch targets) */}
       <nav
         aria-label="Điều hướng di động"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-t border-slate-200 px-1 py-1"
       >
         <div className="grid grid-cols-6 gap-0.5">
           {MOBILE_NAV_ITEMS.map((item) => {
@@ -151,11 +152,11 @@ export default function LayoutShell({ activeSection, onNavigate, children }: Lay
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer ${
-                  isActive ? 'text-sky-700 bg-sky-50 font-bold' : 'text-slate-600'
+                className={`min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] leading-tight font-bold transition-colors cursor-pointer ${
+                  isActive ? 'text-sky-700 bg-sky-50' : 'text-slate-600'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span className="truncate max-w-full px-0.5">{item.label}</span>
               </button>
             );

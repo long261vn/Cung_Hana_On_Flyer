@@ -124,27 +124,27 @@ export default function InfoAndLibrarySection({
   }, [initialTab]);
 
   return (
-    <div className="space-y-3 sm:space-y-5">
-      {/* Compact Header + Segmented Switch */}
-      <div className="space-y-2.5 sm:space-y-3">
+    <div className="space-y-4 sm:space-y-5">
+      {/* Crisp Header + Segmented Switch */}
+      <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="font-display text-lg sm:text-3xl font-extrabold text-slate-900">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
             Tài liệu & Cẩm nang
           </h1>
-          <span className="text-xs font-semibold text-amber-700 shrink-0">A2 Flyers · 15 Khiên</span>
+          <span className="text-sm font-bold text-amber-700 shrink-0">A2 Flyers</span>
         </div>
 
         <div
           role="tablist"
           aria-label="Chọn mục cẩm nang hoặc thư mục PDF"
-          className="grid grid-cols-2 gap-1.5 p-1 bg-amber-100/80 rounded-xl sm:rounded-2xl max-w-xl"
+          className="grid grid-cols-2 gap-1.5 p-1 bg-amber-100/80 rounded-2xl max-w-xl"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'guide'}
             onClick={() => setActiveTab('guide')}
-            className={`px-3 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+            className={`min-h-[44px] px-3 py-2.5 rounded-xl text-[15px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'guide'
                 ? 'bg-white text-sky-800 shadow-sm'
                 : 'text-slate-700 hover:text-slate-900'
@@ -158,7 +158,7 @@ export default function InfoAndLibrarySection({
             role="tab"
             aria-selected={activeTab === 'pdf'}
             onClick={() => setActiveTab('pdf')}
-            className={`px-3 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+            className={`min-h-[44px] px-3 py-2.5 rounded-xl text-[15px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'pdf'
                 ? 'bg-white text-sky-800 shadow-sm'
                 : 'text-slate-700 hover:text-slate-900'
@@ -179,9 +179,9 @@ function FlyersExamInfoView() {
   return (
     <div className="space-y-3.5 sm:space-y-6">
       {/* Young Learners Pathway Ladder */}
-      <section className="storybook-card p-3.5 sm:p-6 space-y-2.5 sm:space-y-4">
+      <section className="storybook-card p-4 sm:p-6 space-y-3 sm:space-y-4">
         <div>
-          <h2 className="font-display text-base sm:text-xl font-bold text-slate-900">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900">
             Lộ trình 3 cấp độ Cambridge
           </h2>
           <p className="hidden sm:block text-sm text-slate-600 mt-1">
@@ -190,25 +190,25 @@ function FlyersExamInfoView() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4">
-          <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-50/80 border-2 border-amber-200 space-y-0.5 sm:space-y-1">
-            <p className="text-[11px] sm:text-xs font-bold text-amber-800">Bậc 1 · Pre A1 Starters</p>
-            <h3 className="font-display text-sm sm:text-lg font-bold text-slate-900">Khởi động nền tảng</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-200 space-y-1">
+            <p className="text-sm font-bold text-amber-800">Bậc 1 · Pre A1 Starters</p>
+            <h3 className="font-display text-base sm:text-lg font-bold text-slate-900">Khởi động nền tảng</h3>
+            <p className="text-sm text-slate-700 leading-relaxed">
               6–8 tuổi · Từ vựng cơ bản, màu sắc, số đếm, Hiện tại đơn & tiếp diễn.
             </p>
           </div>
-          <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-emerald-50/80 border-2 border-emerald-200 space-y-0.5 sm:space-y-1">
-            <p className="text-[11px] sm:text-xs font-bold text-emerald-800">Bậc 2 · A1 Movers</p>
-            <h3 className="font-display text-sm sm:text-lg font-bold text-slate-900">Tăng tốc phản xạ</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-50/80 border-2 border-emerald-200 space-y-1">
+            <p className="text-sm font-bold text-emerald-800">Bậc 2 · A1 Movers</p>
+            <h3 className="font-display text-base sm:text-lg font-bold text-slate-900">Tăng tốc phản xạ</h3>
+            <p className="text-sm text-slate-700 leading-relaxed">
               8–10 tuổi · Quá khứ đơn, So sánh, Must/Have to, kể truyện tranh.
             </p>
           </div>
-          <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-sky-50/90 border-2 border-sky-400 space-y-0.5 sm:space-y-1">
-            <p className="text-[11px] sm:text-xs font-bold text-sky-800">Bậc 3 · A2 Flyers (Mục tiêu)</p>
-            <h3 className="font-display text-sm sm:text-lg font-bold text-slate-900">Chinh phục 15 Khiên</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-sky-50/90 border-2 border-sky-400 space-y-1">
+            <p className="text-sm font-bold text-sky-800">Bậc 3 · A2 Flyers (Mục tiêu)</p>
+            <h3 className="font-display text-base sm:text-lg font-bold text-slate-900">Chinh phục 15 Khiên</h3>
+            <p className="text-sm text-slate-700 leading-relaxed">
               Trình độ A2 · Đọc hiểu, viết truyện 3 tranh và giao tiếp tự nhiên.
             </p>
           </div>
@@ -216,12 +216,12 @@ function FlyersExamInfoView() {
       </section>
 
       {/* 3 Exam Papers Detailed Structure */}
-      <section className="space-y-2.5 sm:space-y-4">
-        <h2 className="font-display text-base sm:text-xl font-bold text-slate-900">
+      <section className="space-y-3 sm:space-y-4">
+        <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900">
           3 bài thi A2 Flyers (~75 phút)
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-5">
           {EXAM_PAPERS.map((paper) => {
             const Icon = paper.icon;
             return (
@@ -569,7 +569,7 @@ function DriveFolderExplorerView() {
               <FolderOpen className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h2 className="font-display text-sm sm:text-lg font-bold text-slate-900 truncate">
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 truncate">
                 Kho PDF<span className="hidden sm:inline"> Flyers</span>
               </h2>
               <p className="hidden sm:block text-xs text-slate-500">
@@ -749,7 +749,7 @@ function DriveFolderExplorerView() {
               />
             </div>
             {!loading && !error && !fallbackEmbedFolderId && (
-              <span className="text-[11px] font-semibold text-slate-500 whitespace-nowrap">
+              <span className="text-sm font-semibold text-slate-600 whitespace-nowrap">
                 {folderCount > 0 && `${folderCount} thư mục`}
                 {folderCount > 0 && fileCount > 0 && ' · '}
                 {fileCount > 0 && `${fileCount} tệp`}
@@ -827,23 +827,23 @@ function DriveFolderExplorerView() {
                 return (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-2 px-2.5 sm:px-4 py-2 sm:py-3 hover:bg-sky-50/60 transition-colors"
+                    className="flex items-center justify-between gap-2.5 px-3 sm:px-4 py-3 hover:bg-sky-50/60 transition-colors"
                   >
                     <button
                       type="button"
                       onClick={() => (item.isFolder ? handleOpenFolder(item) : setSelectedFile(item))}
-                      className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 text-left cursor-pointer group"
+                      className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer group"
                     >
                       <div
-                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${meta.iconBg}`}
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${meta.iconBg}`}
                       >
-                        <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" aria-hidden="true" />
+                        <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-sky-800 truncate">
+                        <p className="text-[15px] font-bold text-slate-900 group-hover:text-sky-800 truncate">
                           {item.name}
                         </p>
-                        <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                        <p className="text-[13px] text-slate-500 flex items-center gap-1.5">
                           <span>{item.isFolder ? 'Thư mục' : meta.label}</span>
                           {item.lastModified && (
                             <>
@@ -860,19 +860,19 @@ function DriveFolderExplorerView() {
                         <button
                           type="button"
                           onClick={() => handleOpenFolder(item)}
-                          className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-[40px] px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-bold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <span>Mở</span>
-                          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
                         </button>
                       ) : (
                         <>
                           <button
                             type="button"
                             onClick={() => setSelectedFile(item)}
-                            className="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="min-h-[40px] px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold inline-flex items-center gap-1 cursor-pointer"
                           >
-                            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                            <Eye className="w-4 h-4" aria-hidden="true" />
                             <span>Xem</span>
                           </button>
                           <a
@@ -880,9 +880,9 @@ function DriveFolderExplorerView() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Mở tệp trên Google Drive"
-                            className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600"
+                            className="min-h-[40px] min-w-[40px] p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ExternalLink className="w-4 h-4" aria-hidden="true" />
                           </a>
                         </>
                       )}
@@ -921,12 +921,12 @@ function DriveFolderExplorerView() {
                         </div>
                       )}
                     </div>
-                    <div className="p-2.5 sm:p-3 space-y-1 flex-1 flex flex-col justify-between">
-                      <p className="text-xs font-bold text-slate-900 group-hover:text-sky-800 line-clamp-2 break-words">
+                    <div className="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                      <p className="text-sm font-bold text-slate-900 group-hover:text-sky-800 line-clamp-2 break-words">
                         {item.name}
                       </p>
-                      <p className="text-[11px] font-semibold text-slate-500">
-                        {item.isFolder ? 'Thư mục · Bấm để mở' : meta.label}
+                      <p className="text-[13px] font-semibold text-slate-500">
+                        {item.isFolder ? 'Thư mục · Bấm mở' : meta.label}
                       </p>
                     </div>
                   </button>

@@ -25,17 +25,17 @@ export default function SpeakingPractice({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-fit">
+        <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1 sm:gap-1.5 p-1 bg-slate-100 rounded-xl w-full sm:w-fit">
           {([1, 2, 3, 4] as const).map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setPart(p)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-2 sm:px-3.5 py-2.5 sm:py-2 text-[13px] sm:text-xs font-bold sm:font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
                 part === p ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Speaking Part {p}
+              <span className="hidden sm:inline">Speaking </span>Part {p}
             </button>
           ))}
         </div>
@@ -464,8 +464,8 @@ function SpeakingPart3View({
               <div className="text-4xl py-2" aria-hidden="true">
                 {panel.emoji}
               </div>
-              <h3 className="font-display text-sm font-bold text-slate-900">{panel.title}</h3>
-              <p className="text-[11px] text-slate-500">{panel.keywords.join(' · ')}</p>
+              <h3 className="font-display text-base font-bold text-slate-900">{panel.title}</h3>
+              <p className="text-xs text-slate-600">{panel.keywords.join(' · ')}</p>
             </div>
             {showModels && (
               <p className="text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200 leading-relaxed">

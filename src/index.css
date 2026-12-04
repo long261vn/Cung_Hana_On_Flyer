@@ -6,12 +6,35 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Mobile Readability Floor (< 640px): ensure secondary & body text never drops below 14px–15px */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.875rem;
+    --text-xs--line-height: 1.45;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.5;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
     background-color: #FFFDF7;
     color: #1E293B;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
   }
 
   h1, h2, h3, .font-display {

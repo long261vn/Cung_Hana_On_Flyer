@@ -584,13 +584,13 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
         </div>
       ) : current ? (
         <div className="storybook-card p-3.5 sm:p-7 max-w-2xl mx-auto space-y-3.5 sm:space-y-5">
-          {/* Compact Timer bar */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-slate-500 tabular-nums">
+          {/* Timer bar */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-mono text-slate-600 tabular-nums">
               <span>Câu {idx + 1}/{rounds.length}</span>
               <span>{(timeLeftMs / 1000).toFixed(1)}s</span>
             </div>
-            <div className="h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className={`h-full transition-all duration-200 ${
                   timePct > 40 ? 'bg-sky-500' : timePct > 20 ? 'bg-amber-500' : 'bg-rose-500'
@@ -600,15 +600,15 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
             </div>
           </div>
 
-          <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-1">
-            <p className="text-[11px] sm:text-xs font-semibold text-violet-700">Cambridge Flyers Definition</p>
-            <h3 className="font-display text-sm sm:text-xl font-bold text-slate-900 leading-snug">
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-1.5">
+            <p className="text-xs font-semibold text-violet-700">Cambridge Flyers Definition</p>
+            <h3 className="font-display text-base sm:text-xl font-bold text-slate-900 leading-snug">
               “{current.target.definitionEn}”
             </h3>
           </div>
 
-          {/* Compact 2x2 Choices so all 4 fit cleanly on 1 mobile viewport */}
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          {/* Readable 1-col (mobile) / 2-col (sm+) Choices */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             {current.choices.map((choice) => {
               const isCorrect = choice.id === current.target.id;
               const isPicked = answerState?.pickedId === choice.id;
@@ -623,15 +623,15 @@ export function DefinitionRushGame({ progress, onFinish, onBack }: MiniGameProps
                   type="button"
                   disabled={Boolean(answerState)}
                   onClick={() => handlePick(choice)}
-                  className={`p-2.5 sm:p-4 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-center justify-between gap-1.5 sm:gap-3 ${cls}`}
+                  className={`min-h-[54px] px-4 py-3 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 sm:gap-3 ${cls}`}
                 >
                   <div className="min-w-0">
-                    <p className="font-display text-sm sm:text-base font-bold leading-snug break-words">
+                    <p className="font-display text-base font-bold leading-snug break-words">
                       {choice.word}
                     </p>
-                    <p className="text-[10px] sm:text-xs font-mono text-slate-500 truncate">{choice.ipa}</p>
+                    <p className="text-xs font-mono text-slate-500 truncate">{choice.ipa}</p>
                   </div>
-                  <span className="text-lg sm:text-2xl shrink-0" aria-hidden="true">
+                  <span className="text-2xl shrink-0" aria-hidden="true">
                     {choice.emoji}
                   </span>
                 </button>
