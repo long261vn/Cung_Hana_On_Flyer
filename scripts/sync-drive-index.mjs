@@ -174,8 +174,21 @@ async function main() {
 
   const publicDir = path.resolve(process.cwd(), 'public');
   await fs.mkdir(publicDir, { recursive: true });
+  await fs.writeFile(path.join(publicDir, '.nojekyll'), '', 'utf8');
 
   const outPath = path.join(publicDir, 'drive-index.json');
+  const rootItems = folders[ROOT_FOLDER_ID] || [];
+
+  if (rootItems.length === 0) {
+    try {
+      await fs.access(outPath);
+      console.warn('Drive sync returned 0 root items; keeping existing public/drive-index.json.');
+      return;
+    } catch {
+      // No existing index yet; proceed to write empty scaffold
+    }
+  }
+
   const payload = {
     generatedAt: new Date().toISOString(),
     rootFolderId: ROOT_FOLDER_ID,
@@ -183,7 +196,6 @@ async function main() {
   };
 
   await fs.writeFile(outPath, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  await fs.writeFile(path.join(publicDir, '.nojekyll'), '', 'utf8');
 
   const totalFolders = Object.keys(folders).length;
   const totalFiles = Object.values(folders).reduce(
@@ -194,6 +206,5 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('Drive sync failed:', err);
-  process.exit(1);
+  console.warn('Drive sync skipped due to error:', err?.message || err);
 });

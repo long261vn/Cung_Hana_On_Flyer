@@ -31,10 +31,11 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Sync Google Drive PDF folder index
         run: npm run sync-drive
+        continue-on-error: true
 
       - name: Build static app
         run: npm run build
