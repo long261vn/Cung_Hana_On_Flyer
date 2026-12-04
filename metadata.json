@@ -1,0 +1,6 @@
+{
+  "name": "Cùng Hana ôn Flyer",
+  "description": "Ứng dụng ôn luyện chứng chỉ Cambridge A2 Flyers dành cho học sinh tiểu học: 10 chặng từ vựng, 18 chủ điểm ngữ pháp, luyện 4 kỹ năng, thi thử 15 khiên và kho 6 trò chơi tương tác 0 token AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
