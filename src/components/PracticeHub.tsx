@@ -35,50 +35,51 @@ export default function PracticeHub({
 
   const tabs: {
     id: PracticeSkill;
+    mobileLabel: string;
     label: string;
     meta: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
     {
       id: 'listening',
+      mobileLabel: 'Nghe',
       label: 'Listening (P1–5)',
-      meta: `${listeningDone}/5 phần`,
+      meta: `${listeningDone}/5`,
       icon: Headphones,
     },
     {
       id: 'reading-writing',
+      mobileLabel: 'Đọc & Viết',
       label: 'Reading & Writing (P1–7)',
-      meta: `${rwDone}/7 phần`,
+      meta: `${rwDone}/7`,
       icon: FileCheck2,
     },
     {
       id: 'speaking',
+      mobileLabel: 'Nói',
       label: 'Speaking (P1–4)',
-      meta: `${speakingDone}/4 phần`,
+      meta: `${speakingDone}/4`,
       icon: Mic,
     },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Header & Skill Switcher */}
-      <div className="space-y-4">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold text-sky-700">
-            Luyện đề theo đúng 16 Part chính thức của Cambridge A2 Flyers
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-            Luyện kỹ năng từng Part
+    <div className="space-y-3.5 sm:space-y-5">
+      {/* Compact Header & Horizontal 3-Column Skill Switcher */}
+      <div className="space-y-2.5 sm:space-y-3">
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900">
+            Luyện thi 4 kỹ năng
           </h1>
-          <p className="text-sm text-slate-600">
-            Chọn kỹ năng bé muốn rèn luyện hôm nay: Nghe 2 giọng đọc, Đọc & Viết truyện 3 tranh hoặc Tập nói có ghi âm.
-          </p>
+          <span className="text-[11px] sm:text-xs font-bold text-sky-700">
+            16 Part · A2 Flyers
+          </span>
         </div>
 
         <div
           role="tablist"
           aria-label="Chọn kỹ năng luyện thi"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-2xl w-full"
+          className="grid grid-cols-3 gap-1 sm:gap-2 p-1 bg-slate-100 rounded-xl sm:rounded-2xl w-full"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -90,17 +91,20 @@ export default function PracticeHub({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveSkill(tab.id)}
-                className={`px-4 py-2.5 rounded-xl text-left transition-colors cursor-pointer flex items-center gap-3 ${
+                className={`px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-center sm:text-left transition-colors cursor-pointer flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 ${
                   isSelected
-                    ? 'bg-white text-sky-800 shadow-sm font-semibold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-sky-800 shadow-xs font-bold'
+                    : 'text-slate-600 hover:text-slate-900 font-semibold'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm leading-tight whitespace-nowrap">{tab.label}</p>
-                  <p className="text-[11px] text-slate-500 font-sans">
-                    <span className="font-mono tabular-nums">{tab.meta.split(' ')[0]}</span> phần
+                <div className="min-w-0 leading-tight">
+                  <p className="text-[11px] sm:text-sm whitespace-nowrap">
+                    <span className="sm:hidden">{tab.mobileLabel}</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
+                  </p>
+                  <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono tabular-nums">
+                    {tab.meta} phần
                   </p>
                 </div>
               </button>

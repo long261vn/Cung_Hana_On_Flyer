@@ -55,41 +55,39 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <div className="space-y-1 sm:space-y-2">
-        <p className="text-[11px] sm:text-xs font-semibold text-emerald-700">
-          Lộ trình 3 cấp độ: Starters (5) · Movers (5) · Flyers (18)
-        </p>
-        <h1 className="font-display text-xl sm:text-3xl font-bold text-slate-900">
-          28 chủ điểm Ngữ pháp Starters → Flyers
+    <div className="space-y-3 sm:space-y-5">
+      <div className="flex items-baseline justify-between gap-2">
+        <h1 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900">
+          Ngữ pháp 3 cấp
         </h1>
-        <p className="hidden sm:block text-sm text-slate-600">
-          Ôn chắc nền tảng Starters & Movers rồi chinh phục toàn bộ 18 chủ điểm A2 Flyers với công thức tiếng Việt dễ nhớ và bài tập chấm ngay.
-        </p>
+        <span className="text-[11px] sm:text-xs font-bold text-emerald-700">
+          28 bài · Starters → Flyers
+        </span>
       </div>
 
-      {/* Compact Level Switcher + Category Filter */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3">
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-amber-100/70 rounded-xl w-fit">
+      {/* Compact Single-Row Level Switcher + Scrollable Category Filter */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div className="grid grid-cols-4 sm:flex items-center gap-1 p-1 bg-amber-100/70 rounded-xl">
           {(
             [
-              { id: 'all', label: 'Tất cả (28)' },
-              { id: 'starters', label: '⭐ Starters' },
-              { id: 'movers', label: '🚀 Movers' },
-              { id: 'flyers', label: '🛡️ Flyers' },
+              { id: 'all', mobileLabel: 'Tất cả', desktopLabel: 'Tất cả (28)' },
+              { id: 'starters', mobileLabel: '⭐ Starters', desktopLabel: '⭐ Starters' },
+              { id: 'movers', mobileLabel: '🚀 Movers', desktopLabel: '🚀 Movers' },
+              { id: 'flyers', mobileLabel: '🛡️ Flyers', desktopLabel: '🛡️ Flyers' },
             ] as const
           ).map((lv) => (
             <button
               key={lv.id}
               type="button"
               onClick={() => setSelectedLevel(lv.id)}
-              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-1.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap text-center ${
                 selectedLevel === lv.id
-                  ? 'bg-white text-sky-800 shadow-sm'
+                  ? 'bg-white text-sky-800 shadow-xs'
                   : 'text-slate-700 hover:text-slate-900'
               }`}
             >
-              {lv.label}
+              <span className="sm:hidden">{lv.mobileLabel}</span>
+              <span className="hidden sm:inline">{lv.desktopLabel}</span>
             </button>
           ))}
         </div>
@@ -100,9 +98,9 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 selectedCategory === cat
-                  ? 'bg-white text-sky-700 shadow-sm'
+                  ? 'bg-white text-sky-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -112,7 +110,7 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
         {filteredUnits.map((unit) => {
           const score = progress.grammarUnitScores[unit.id] ?? 0;
           const levelKey = unit.level ?? 'flyers';
@@ -122,36 +120,35 @@ export default function GrammarSection({ progress, onCompleteUnit }: GrammarSect
               key={unit.id}
               type="button"
               onClick={() => setActiveUnitId(unit.id)}
-              className="storybook-card p-3.5 sm:p-5 text-left hover:border-sky-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 sm:gap-4 cursor-pointer"
+              className="storybook-card p-2.5 sm:p-4 text-left hover:border-sky-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-2.5 sm:gap-3 cursor-pointer"
             >
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs text-slate-500 gap-2">
-                  <span className={`font-semibold ${meta.textClass}`}>
-                    {meta.emoji} {meta.label} · Bài {unit.number}
+                <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-500 gap-1">
+                  <span className={`font-bold truncate ${meta.textClass}`}>
+                    {meta.emoji} Bài {unit.number}
                   </span>
                   <span
-                    className={`font-mono font-semibold tabular-nums ${
+                    className={`font-mono font-bold tabular-nums shrink-0 ${
                       score >= 75 ? 'text-emerald-700' : 'text-sky-700'
                     }`}
                   >
-                    {score}/100
+                    {score}đ
                   </span>
                 </div>
-                <h2 className="font-display text-base font-bold text-slate-900">
-                  {unit.titleEn}
+                <h2 className="font-display text-xs sm:text-base font-extrabold text-slate-900 leading-snug line-clamp-2">
+                  {unit.titleVi}
                 </h2>
-                <p className="text-sm font-medium text-sky-800">{unit.titleVi}</p>
-                <p className="text-xs text-slate-600 line-clamp-2 pt-1">{unit.summaryVi}</p>
+                <p className="text-[10px] sm:text-xs font-medium text-sky-700 truncate">
+                  {unit.titleEn}
+                </p>
+                <p className="hidden sm:line-clamp-2 text-xs text-slate-500 pt-0.5">{unit.summaryVi}</p>
               </div>
 
-              <div className="space-y-1">
-                <p className="text-[11px] text-slate-500">{unit.category}</p>
-                <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${score >= 75 ? 'bg-emerald-500' : meta.barClass}`}
-                    style={{ width: `${score}%` }}
-                  />
-                </div>
+              <div className="h-1.5 sm:h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  className={`h-full rounded-full ${score >= 75 ? 'bg-emerald-500' : meta.barClass}`}
+                  style={{ width: `${score}%` }}
+                />
               </div>
             </button>
           );

@@ -224,35 +224,35 @@ export default function VocabularySection({
   const flyersCount = ALL_LEVEL_VOCAB_STAGES.filter((s) => (s.level ?? 'flyers') === 'flyers').length;
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* Header */}
-      <div className="storybook-card p-4 sm:p-6 bg-gradient-to-br from-sky-50/90 via-white to-amber-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1">
-          <h1 className="font-display text-xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
-            Kho Từ vựng 3 cấp: Starters · Movers · Flyers
+    <div className="space-y-3 sm:space-y-5">
+      {/* Compact Header */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
+            Từ vựng 3 cấp
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-            <strong>{ALL_LEVEL_VOCAB_STAGES.length} chặng ({ALL_LEVEL_VOCAB_WORDS.length} từ)</strong> kèm IPA, loa phát âm và chế độ <strong>ôn 1 bài, ghép nhiều bài hoặc ôn tất cả</strong>.
+          <p className="text-[11px] sm:text-xs font-semibold text-slate-500">
+            {ALL_LEVEL_VOCAB_STAGES.length} chặng · {ALL_LEVEL_VOCAB_WORDS.length} từ
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setBuilderOpen((o) => !o)}
-            className="btn-3d px-3.5 sm:px-4 py-2 sm:py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="btn-3d px-3 sm:px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{builderOpen ? 'Đóng chọn nhiều bài' : 'Ôn nhiều bài / Tất cả'}</span>
+            <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>{builderOpen ? 'Đóng' : 'Ôn nhiều bài'}</span>
           </button>
 
           {mistakeWords.length > 0 && (
             <button
               type="button"
               onClick={() => setShowMistakesOnly(true)}
-              className="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+              className="px-2.5 sm:px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
             >
-              Ôn {mistakeWords.length} từ sai
+              {mistakeWords.length} từ sai
             </button>
           )}
         </div>
@@ -412,15 +412,19 @@ export default function VocabularySection({
         </section>
       )}
 
-      {/* Level Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Lọc từ vựng theo cấp độ">
+      {/* Compact Single-Row Level Tabs + Quick Review */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div
+          className="grid grid-cols-4 sm:flex items-center gap-1 p-1 bg-amber-100/70 rounded-xl"
+          role="tablist"
+          aria-label="Lọc từ vựng theo cấp độ"
+        >
           {(
             [
-              { id: 'all', label: `Tất cả (${ALL_LEVEL_VOCAB_STAGES.length} chặng)` },
-              { id: 'starters', label: `⭐ Pre A1 Starters (${startersCount})` },
-              { id: 'movers', label: `🚀 A1 Movers (${moversCount})` },
-              { id: 'flyers', label: `🛡️ A2 Flyers (${flyersCount})` },
+              { id: 'all', mobileLabel: 'Tất cả', desktopLabel: `Tất cả (${ALL_LEVEL_VOCAB_STAGES.length})` },
+              { id: 'starters', mobileLabel: '⭐ Starters', desktopLabel: `⭐ Starters (${startersCount})` },
+              { id: 'movers', mobileLabel: '🚀 Movers', desktopLabel: `🚀 Movers (${moversCount})` },
+              { id: 'flyers', mobileLabel: '🛡️ Flyers', desktopLabel: `🛡️ Flyers (${flyersCount})` },
             ] as const
           ).map((tab) => {
             const active = levelFilter === tab.id;
@@ -431,19 +435,19 @@ export default function VocabularySection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setLevelFilter(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border-2 ${
+                className={`px-1.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap text-center ${
                   active
-                    ? 'bg-sky-600 border-sky-600 text-white shadow-sm'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-sky-300 hover:text-sky-800'
+                    ? 'bg-white text-sky-800 shadow-xs'
+                    : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                {tab.label}
+                <span className="sm:hidden">{tab.mobileLabel}</span>
+                <span className="hidden sm:inline">{tab.desktopLabel}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Quick 1-click full review of current level */}
         <button
           type="button"
           onClick={() => {
@@ -454,17 +458,17 @@ export default function VocabularySection({
                 : `Ôn tổng hợp cấp độ ${LEVEL_META[levelFilter].shortLabel}`;
             launchCustomQuiz(ids, label);
           }}
-          className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          className="px-3 py-1.5 sm:py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
         >
-          <Flame className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
+          <Flame className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
           <span>
-            Thi thử nhanh {levelFilter === 'all' ? 'cả 3 cấp độ' : LEVEL_META[levelFilter].shortLabel}
+            Thi nhanh {levelFilter === 'all' ? '3 cấp' : LEVEL_META[levelFilter].shortLabel}
           </span>
         </button>
       </div>
 
-      {/* Stage Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Compact 2-Column Stage Grid on Mobile */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
         {visibleStages.map((stage) => {
           const level = stage.level ?? 'flyers';
           const meta = LEVEL_META[level];
@@ -473,7 +477,7 @@ export default function VocabularySection({
           ).length;
           const bestScore = progress.vocabStageScores[stage.id] ?? 0;
           const pct = Math.round((masteredInStage / stage.words.length) * 100);
-          const previewEmojis = stage.words.slice(0, 4).map((w) => w.emoji).join(' ');
+          const previewEmojis = stage.words.slice(0, 3).map((w) => w.emoji).join(' ');
 
           return (
             <button
@@ -482,34 +486,35 @@ export default function VocabularySection({
               onClick={() => setSelectedStageId(stage.id)}
               className={`storybook-card overflow-hidden text-left border-2 border-slate-200/90 ${meta.borderHover} transition-all flex flex-col justify-between cursor-pointer group`}
             >
-              <div className={`px-5 py-2.5 ${meta.headerBg} border-b border-slate-100 flex items-center justify-between gap-2`}>
-                <span className={`text-xs font-bold ${meta.accentText}`}>
-                  {meta.emoji} {meta.shortLabel} · Chặng {stage.number} ({stage.words.length} từ)
+              <div className={`px-2.5 sm:px-4 py-1.5 sm:py-2 ${meta.headerBg} border-b border-slate-100 flex items-center justify-between gap-1`}>
+                <span className={`text-[10px] sm:text-xs font-bold truncate ${meta.accentText}`}>
+                  {meta.emoji} Chặng {stage.number}
                 </span>
-                <span className="text-base tracking-wide" aria-hidden="true">
+                <span className="text-xs sm:text-sm tracking-tight shrink-0" aria-hidden="true">
                   {previewEmojis}
                 </span>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <h2 className="font-display text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
-                      {stage.titleEn} — {stage.titleVi}
-                    </h2>
-                    <span className="font-mono tabular-nums text-xs text-sky-700 font-bold shrink-0 pt-1">
-                      {bestScore}/100
-                    </span>
-                  </div>
-                  <p className="text-sm text-slate-600">{stage.subtitle}</p>
+              <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
+                <div className="space-y-0.5">
+                  <h2 className="font-display text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-sky-700 leading-snug line-clamp-2">
+                    {stage.titleVi}
+                  </h2>
+                  <p className="text-[10px] sm:text-xs font-medium text-slate-500 truncate">
+                    {stage.titleEn}
+                  </p>
                 </div>
 
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span>Đã thuộc {masteredInStage}/{stage.words.length} từ</span>
-                    <span className="font-mono tabular-nums font-semibold">{pct}%</span>
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-500">
+                    <span className="font-mono tabular-nums">
+                      {masteredInStage}/{stage.words.length} từ
+                    </span>
+                    <span className="font-mono tabular-nums font-bold text-sky-700">
+                      {bestScore > 0 ? `${bestScore}đ` : `${pct}%`}
+                    </span>
                   </div>
-                  <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div className="h-1.5 sm:h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full ${meta.barBg} rounded-full transition-all`}
                       style={{ width: `${pct}%` }}
